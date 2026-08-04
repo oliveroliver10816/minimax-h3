@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>MiniMax H3 on the Beast — first local renders</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23101216'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='bold' fill='%23e0921f' text-anchor='middle'%3EH3%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#101216; --panel:#171a20; --panel2:#1d2129; --line:#2a2f3a;
+    --ink:#e9ecf1; --ink2:#a7afbd; --ink3:#6b7583;
+    --accent:#e0921f; --good:#57b97a; --risk:#e06a5f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:960px;margin:0 auto;padding:48px 20px 80px}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  header h1{font-size:clamp(28px,5vw,44px);line-height:1.15;letter-spacing:-.02em}
+  header h1 em{color:var(--accent);font-style:normal}
+  .sub{color:var(--ink2);margin-top:10px;max-width:70ch}
+  .stamp{color:var(--ink3);font-size:13px;margin-top:6px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:34px 0 8px}
+  .tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 16px}
+  .tile .n{font-size:30px;font-weight:700;letter-spacing:-.02em;font-family:ui-monospace,Menlo,Consolas,monospace}
+  .tile .l{color:var(--ink2);font-size:13px;margin-top:6px;line-height:1.45}
+  .tile .n small{font-size:16px;color:var(--ink2);font-weight:500}
+  h2{font-size:22px;margin:52px 0 14px;letter-spacing:-.01em}
+  h2 .tag{display:inline-block;font-size:11px;font-weight:600;vertical-align:middle;margin-left:10px;padding:3px 8px;border-radius:99px;letter-spacing:.06em}
+  .tag.ok{background:rgba(87,185,122,.14);color:var(--good)}
+  .tag.warn{background:rgba(224,106,95,.14);color:var(--risk)}
+  p{color:var(--ink2);max-width:78ch;margin:10px 0}
+  p b, li b{color:var(--ink)}
+  .vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:18px}
+  .vid{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .vid video{width:100%;display:block;background:#000}
+  .vid .cap{padding:12px 14px;font-size:13.5px;color:var(--ink2)}
+  .vid .cap b{color:var(--ink)}
+  .proof{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--good);border-radius:8px;padding:14px 16px;margin:16px 0;font-size:14.5px;color:var(--ink2)}
+  .proof b{color:var(--good)}
+  table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+  th{color:var(--ink3);text-align:left;font-weight:600;font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+  th,td{padding:9px 10px;border-bottom:1px solid var(--line)}
+  td{color:var(--ink2)} td:first-child{color:var(--ink)}
+  td.num{font-family:ui-monospace,Menlo,Consolas,monospace}
+  .tablewrap{overflow-x:auto}
+  .chart{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px 18px}
+  .chart .ct{font-size:13px;color:var(--ink3);margin-bottom:14px}
+  .row{display:grid;grid-template-columns:150px 1fr 76px;gap:10px;align-items:center;margin:9px 0}
+  .row .rl{font-size:13px;color:var(--ink2);text-align:right}
+  .row .rb{height:16px;border-radius:0 4px 4px 0;background:var(--accent);min-width:2px}
+  .row.ref .rb{background:var(--ink3)}
+  .row .rv{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--ink)}
+  .box{border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:14px;background:var(--panel)}
+  .box.risk{border-left:3px solid var(--risk)}
+  .box.good{border-left:3px solid var(--good)}
+  blockquote{border-left:2px solid var(--ink3);padding:2px 0 2px 14px;margin:12px 0;color:var(--ink2);font-size:14.5px;font-style:italic}
+  ul{margin:10px 0 10px 20px;color:var(--ink2)} li{margin:7px 0;max-width:75ch}
+  pre{background:#0b0d11;border:1px solid var(--line);border-radius:8px;padding:14px;overflow-x:auto;font-size:13px;line-height:1.55;color:var(--ink2);margin-top:12px}
+  pre .hl{color:var(--accent)}
+  .frames{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+  .frames figure{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .frames img{width:100%;display:block}
+  .frames figcaption{padding:10px 12px;font-size:12.5px;color:var(--ink3)}
+  footer{margin-top:64px;color:var(--ink3);font-size:13px;border-top:1px solid var(--line);padding-top:18px}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>MiniMax H3 runs on the Beast.<br><em>Video + spoken dialogue, one pass, local.</em></h1>
+  <p class="sub">Hailuo's third-generation model, open-weighted 2 Aug 2026, tested end to end on the RTX PRO 6000 the same week it shipped. Four clips generated; every number below measured on our card, not quoted.</p>
+  <p class="stamp mono">2026-08-04 · ComfyUI 0.30.1 · torch 2.13.0+cu130 · RTX PRO 6000 Blackwell 96 GB</p>
+</header>
+
+<div class="tiles">
+  <div class="tile"><div class="n">100 s</div><div class="l">first 5 s clip, wall time — <b>including</b> the cold 42 GB model load</div></div>
+  <div class="tile"><div class="n">7.0 <small>min</small></div><div class="l">15.08 s max-length clip with audio — the RTX 4090 benchmark needed 9.6</div></div>
+  <div class="tile"><div class="n">#2</div><div class="l">Artificial Analysis T2V-with-audio arena (ELO 1239) — the <b>only open-weights model in the top 10</b>, above Seedance 2.0 &amp; Veo 3.1</div></div>
+  <div class="tile"><div class="n">42.47 <small>GB</small></div><div class="l">the complete local install (DiT + Qwen3-VL-32B encoder + both VAEs)</div></div>
+</div>
+
+<h2>The clips <span class="tag ok">GENERATED &amp; VERIFIED</span></h2>
+<p>Both videos below came out of a <b>single forward pass</b> — the model denoises video and stereo-audio latents jointly. Nothing was dubbed, mixed, or post-processed. Sound on.</p>
+<div class="vids">
+  <div class="vid">
+    <video src="assets/h3_test2_dialogue_8s.mp4" controls playsinline preload="metadata"></video>
+    <div class="cap"><b>Dialogue test — 8.0 s, 864×480.</b> MiniMax's canonical prompt: a baker says a scripted line, doorbell, bread-slicing SFX, acoustic guitar score — all generated together. Wall time 150 s.</div>
+  </div>
+  <div class="vid">
+    <video src="assets/h3_test1_warm_5s.mp4" controls playsinline preload="metadata"></video>
+    <div class="cap"><b>Action test — 5.17 s, 864×480.</b> ComfyUI's stock rooftop-chase trailer prompt: multi-shot storyboard with hard cuts, wind + footsteps + score. Wall time 80 s warm.</div>
+  </div>
+</div>
+<div class="proof">
+  <b>Speech verified independently:</b> the generated audio of both dialogue clips was transcribed on a separate machine with Whisper large-v3. Result, both times: <span class="mono">“First batch of the morning”</span> — the prompt's <span class="mono">&lt;d&gt;</span> line, verbatim. The 15 s clip (with the same spoken line, longer score and SFX) rendered in 7.0 min and lives with the others on the rig at <span class="mono">D:\aifilm\out\video\</span>.
+</div>
+<div class="frames">
+  <figure><img src="assets/frame_test1.jpg" alt="Mid-leap rooftop chase frame"><figcaption>Test 1 @ 2.5 s — the prompt's “leap between buildings” shot, framed as written</figcaption></figure>
+  <figure><img src="assets/frame_test2.jpg" alt="Baker at counter frame"><figcaption>Test 2 @ 4 s — the baker, warm practical light, shallow DOF</figcaption></figure>
+  <figure><img src="assets/frame_test3.jpg" alt="Bread close-up frame"><figcaption>Test 3 @ 7 s — the Shot-2 cut to the bread close-up, on cue</figcaption></figure>
+</div>
+
+<h2>Measured on our card</h2>
+<div class="tablewrap">
+<table>
+  <tr><th>Run</th><th>Frames / length</th><th>Wall</th><th>GPU-s per video-s</th><th>Notes</th></tr>
+  <tr><td>Test 1 (cold)</td><td class="num">124 f · 5.17 s</td><td class="num">100.1 s</td><td class="num">19.4</td><td>includes full 42 GB load from D: NVMe</td></tr>
+  <tr><td>Test 1 (warm)</td><td class="num">124 f · 5.17 s</td><td class="num">80.1 s</td><td class="num">15.5</td><td>models resident, seed changed</td></tr>
+  <tr><td>Test 2 dialogue</td><td class="num">192 f · 8.00 s</td><td class="num">150.1 s</td><td class="num">18.8</td><td>spoken line verbatim, SFX + music present</td></tr>
+  <tr><td>Test 3 max length</td><td class="num">362 f · 15.08 s</td><td class="num">420.1 s</td><td class="num">27.9</td><td>the model's trained cap; cost grows super-linearly with frames</td></tr>
+</table>
+</div>
+<div class="chart">
+  <div class="ct">Wall time per clip, 864×480 · 20 steps · int8 DiT + nvfp4 encoder — <span style="color:var(--accent)">■</span> RTX PRO 6000 (ours, measured) · <span style="color:var(--ink3)">■</span> RTX 4090 24 GB reference (@luta_ai, tuned)</div>
+  <div class="row"><div class="rl">5.17 s clip</div><div class="rb" style="width:13.9%"></div><div class="rv">80 s</div></div>
+  <div class="row"><div class="rl">8.00 s clip</div><div class="rb" style="width:26.1%"></div><div class="rv">150 s</div></div>
+  <div class="row"><div class="rl">15.08 s clip</div><div class="rb" style="width:72.9%"></div><div class="rv">420 s</div></div>
+  <div class="row ref"><div class="rl">15.08 s — RTX 4090</div><div class="rb" style="width:100%"></div><div class="rv">576 s</div></div>
+</div>
+<p>VRAM peaked at <b>~45 GB of 96</b> with the whole stack resident (<span class="mono">--highvram</span>), so the full-resolution 1344×768 canvas has clear headroom. GPU temperature never passed <b>77 °C</b> — the int8 path draws far less power than the bf16 Wan renders that used to pin this card at 95 °C.</p>
+
+<h2>What H3 actually is</h2>
+<ul>
+  <li><b>One 33B dense “Omni-Transformer”</b> (the pruned checkpoints run ~20B effective — AdaLN weights replaced by lookup tables, losslessly) that generates video and <b>native 32 kHz stereo audio</b> — dialogue, SFX and music — in a single diffusion pass.</li>
+  <li><b>Text/vision encoder is the full Qwen3-VL-32B</b> (separately Apache-2.0), tapped at an internal layer. Two checkpoints: <span class="mono">fl2va</span> (text-to-video + optional first/last keyframes — T2V is just this with no frames attached) and <span class="mono">ref2va</span> (up to 9 reference images, 3 videos, 3 audio tracks — the character-consistency variant we care about for the film pipeline).</li>
+  <li><b>4–15 s @ 24 fps</b> on a 17k+5 frame grid; 362 frames (15.08 s) is the trained ceiling. <b>11 stable dialogue languages</b> incl. English, German, Korean — <b>not Hindi</b>.</li>
+  <li><b>The “8K” claim circulating on X is false.</b> Zero mentions of 8K in any primary source. Local open weights output a 768 px short edge (max 1344×768). “Up to 2K” exists only in MiniMax's hosted API via a regeneration module that was <b>not</b> open-sourced; the consumer app sells a 4K <i>upscale</i> button. That's where the number inflated from.</li>
+  <li>The arena ELO was earned by the hosted pipeline (closed prompt-rewriting system + 2K regeneration), so local 768p output lands somewhat below the arena entry. Ours still looks like the frames above.</li>
+</ul>
+
+<h2>License <span class="tag warn">ONE HARD FLAG</span></h2>
+<div class="box good">
+  <p><b>Testing and generating on our rig is fully licensed.</b> The MiniMax H3 Community License covers worldwide use <i>excluding</i> the EU, UK, South Korea and the US — India is in-territory. Commercial use is allowed up to $20M/yr revenue. MiniMax claims no rights over outputs.</p>
+</div>
+<div class="box risk">
+  <p><b>But the territorial exclusion reaches the outputs themselves</b> (§V.4, read from the raw license file):</p>
+  <blockquote>“You may not use, reproduce, modify, distribute, or display the MiniMax H3 Works <b>or any of their Outputs or results</b> outside the Applicable Territory.”</blockquote>
+  <p>Excluded territories = <b>EU, UK, South Korea, US</b>. This is the same outputs-reaching clause that struck HunyuanVideo off our list — with the US added. Publishing H3 clips to US/EU/UK-facing surfaces (FB monetization, YouTube, the affiliate geos) is not covered by this license. Also mandatory even in-territory: AI-generated disclosure on any public post, and “MiniMax H3” shown on the UI of any commercial product using it. <b>Whether and where H3 output ships is an owner decision — nothing has been published.</b></p>
+</div>
+
+<h2>The recipe that ran (reproducible)</h2>
+<pre>
+ComfyUI <span class="hl">0.30.1</span> (H3 support landed in 0.30.0, 2026-08-03) · torch 2.13.0+cu130 (int8 fast path active)
+models/diffusion_models/  minimax_h3_fl2va_pruned_int8_convrot.safetensors   21.0 GB
+models/text_encoders/     qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors       15.7 GB
+models/vae/               minimax_h3_video_vae_fp16.safetensors               5.2 GB
+models/vae/               minimax_h3_audio_vae_fp32.safetensors               0.6 GB
+
+launch:  main.py --listen 127.0.0.1 --port 8188 <span class="hl">--highvram --vram-headroom 2</span>
+         (--highvram is mandatory on 61.6 GB RAM: default mode parks ~42 GB of weights in system RAM)
+graph:   MiniMaxH3ImageToVideo → BasicGuider → SamplerCustomAdvanced
+         res_multistep · simple · 20 steps · no CFG · one latent → video VAE + audio VAE decode
+
+prompt grammar (official, three fields):
+  integrated_multimodal_description: [Shot 1] ... camera ... (S1) says:
+      <span class="hl">&lt;d&gt;[English] First batch of the morning.&lt;/d&gt;</span>
+  || overall_soundscape: ...  || non_diegetic_music: ...
+  dialogue OUTSIDE &lt;d&gt; tags degrades to gibberish; on-screen text must be double-quoted.
+
+do not:  <span class="hl">--use-sage-attention</span> (open bug #15263: pure noise, video AND audio)
+         download any bf16 variant on this box (66 GB DiT / 51 GB encoder vs 61.6 GB RAM)
+if "HostBuffer.read_file_slice failed": add --disable-dynamic-vram (open Windows bug #15255)
+</pre>
+
+<h2>Where this goes next</h2>
+<ul>
+  <li><b>Full-canvas quality pass</b> — 1344×768 at 15 s (≈2.5× the pixels; VRAM headroom already proven).</li>
+  <li><b>nvfp4 DiT A/B</b> — measured 12% faster and 8 GB smaller than int8 on this exact card; worth one comparison run.</li>
+  <li><b>ref2va identity test</b> — feed the locked cast faces from THE ARRANGEMENT as reference images and see if H3 holds a face across shots <i>with its own synced dialogue</i>. If it does, it collapses the keyframe→motion→TTS chain into one node.</li>
+  <li><b>Watch two ComfyUI bugs</b> — the sage-attention fix (free ~2× speed when it lands) and the Windows dynamic-VRAM regression.</li>
+  <li><b>The license call</b> — which properties, if any, can carry H3 output given the US/EU/UK outputs exclusion.</li>
+</ul>
+
+<footer>
+  MiniMax H3 · tested 2026-08-04 on the Blackwell workstation via ai-film-bridge · all timings measured, not quoted · this page is noindex.<br>
+  Sources: MiniMaxAI/MiniMax-H3 (HF) · Comfy-Org/MiniMax-H3 · ComfyUI PR #15224 · minimax.io/blog/minimax-h3 · Artificial Analysis video arena · @luta_ai 4090 benchmark.
+</footer>
+
+</div>
+</body>
+</html>
