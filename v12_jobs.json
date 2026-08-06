@@ -1,0 +1,70 @@
+[
+ {
+  "id": 365,
+  "label": "v12-precheck"
+ },
+ {
+  "id": 366,
+  "label": "v12-hand-plane"
+ },
+ {
+  "id": 367,
+  "label": "qa12-hand-plane"
+ },
+ {
+  "id": 368,
+  "label": "cool-hand-plane"
+ },
+ {
+  "id": 369,
+  "label": "v12-window-squeegee"
+ },
+ {
+  "id": 370,
+  "label": "qa12-window-squeegee"
+ },
+ {
+  "id": 371,
+  "label": "cool-window-squeegee"
+ },
+ {
+  "id": 372,
+  "label": "v12-machine-polish"
+ },
+ {
+  "id": 373,
+  "label": "qa12-machine-polish"
+ },
+ {
+  "id": 374,
+  "label": "cool-machine-polish"
+ },
+ {
+  "id": 375,
+  "label": "v12-forge-hammer"
+ },
+ {
+  "id": 376,
+  "label": "qa12-forge-hammer"
+ },
+ {
+  "id": 377,
+  "label": "cool-forge-hammer"
+ },
+ {
+  "id": 378,
+  "label": "v12-door-sand"
+ },
+ {
+  "id": 379,
+  "label": "qa12-door-sand"
+ },
+ {
+  "id": 380,
+  "label": "cool-door-sand"
+ },
+ {
+  "id": 381,
+  "label": "v12-process"
+ }
+]

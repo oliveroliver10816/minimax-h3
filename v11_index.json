@@ -1,0 +1,62 @@
+[
+ {
+  "key": "demo-sledge",
+  "wf": "wf_v11_demo-sledge.json",
+  "seed": 74830,
+  "prompt_chars": 11187
+ },
+ {
+  "key": "trench-dig",
+  "wf": "wf_v11_trench-dig.json",
+  "seed": 16926,
+  "prompt_chars": 11244
+ },
+ {
+  "key": "hand-plane",
+  "wf": "wf_v11_hand-plane.json",
+  "seed": 23494,
+  "prompt_chars": 11342
+ },
+ {
+  "key": "window-squeegee",
+  "wf": "wf_v11_window-squeegee.json",
+  "seed": 6363,
+  "prompt_chars": 11066
+ },
+ {
+  "key": "felt-torch",
+  "wf": "wf_v11_felt-torch.json",
+  "seed": 20565,
+  "prompt_chars": 11242
+ },
+ {
+  "key": "lawn-edge",
+  "wf": "wf_v11_lawn-edge.json",
+  "seed": 49766,
+  "prompt_chars": 11158
+ },
+ {
+  "key": "machine-polish",
+  "wf": "wf_v11_machine-polish.json",
+  "seed": 16045,
+  "prompt_chars": 11257
+ },
+ {
+  "key": "silicone-bead",
+  "wf": "wf_v11_silicone-bead.json",
+  "seed": 1530,
+  "prompt_chars": 11174
+ },
+ {
+  "key": "loft-insulate",
+  "wf": "wf_v11_loft-insulate.json",
+  "seed": 85894,
+  "prompt_chars": 11186
+ },
+ {
+  "key": "forge-hammer",
+  "wf": "wf_v11_forge-hammer.json",
+  "seed": 98806,
+  "prompt_chars": 11625
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "key": "hand-plane",
+  "wf": "wf_v12_hand-plane.json",
+  "seed": 31118,
+  "prompt_chars": 13756
+ },
+ {
+  "key": "window-squeegee",
+  "wf": "wf_v12_window-squeegee.json",
+  "seed": 59571,
+  "prompt_chars": 13493
+ },
+ {
+  "key": "machine-polish",
+  "wf": "wf_v12_machine-polish.json",
+  "seed": 48255,
+  "prompt_chars": 13690
+ },
+ {
+  "key": "forge-hammer",
+  "wf": "wf_v12_forge-hammer.json",
+  "seed": 50752,
+  "prompt_chars": 14061
+ },
+ {
+  "key": "door-sand",
+  "wf": "wf_v12_door-sand.json",
+  "seed": 97175,
+  "prompt_chars": 15104
+ }
+]

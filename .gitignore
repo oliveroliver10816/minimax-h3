@@ -1,3 +1,4 @@
 CLAUDE.md
 driver.py
 wf_*.json
+.claude/worktrees/

@@ -1,0 +1,234 @@
+[
+ {
+  "n": 1,
+  "stem": "h3_test1_t2v_5s",
+  "role": "TEST",
+  "new": "H3_TEST_0001.mp4",
+  "src_dir": "video",
+  "src": "h3_test1_t2v_5s_00001_.mp4"
+ },
+ {
+  "n": 2,
+  "stem": "h3_test1_warm",
+  "role": "TEST",
+  "new": "H3_TEST_0002.mp4",
+  "src_dir": "video",
+  "src": "h3_test1_warm_00001_.mp4"
+ },
+ {
+  "n": 3,
+  "stem": "h3_test2_dialogue_8s",
+  "role": "TEST",
+  "new": "H3_TEST_0003.mp4",
+  "src_dir": "video",
+  "src": "h3_test2_dialogue_8s_00001_.mp4"
+ },
+ {
+  "n": 4,
+  "stem": "h3_test3_15s",
+  "role": "TEST",
+  "new": "H3_TEST_0004.mp4",
+  "src_dir": "video",
+  "src": "h3_test3_15s_00001_.mp4"
+ },
+ {
+  "n": 5,
+  "stem": "h3_persona_electrician",
+  "role": "ELECTRICIAN",
+  "new": "H3_ELECTRICIAN_0005.mp4",
+  "src_dir": "video",
+  "src": "h3_persona_electrician_00001_.mp4"
+ },
+ {
+  "n": 6,
+  "stem": "h3_persona_plumber",
+  "role": "PLUMBER",
+  "new": "H3_PLUMBER_0006.mp4",
+  "src_dir": "video",
+  "src": "h3_persona_plumber_00001_.mp4"
+ },
+ {
+  "n": 7,
+  "stem": "h3_roofer_b",
+  "role": "ROOFER",
+  "new": "H3_ROOFER_0007.mp4",
+  "src_dir": "reels",
+  "src": "0804_roofer_25s.mp4"
+ },
+ {
+  "n": 8,
+  "stem": "h3_mason_a",
+  "role": "MASON",
+  "new": "H3_MASON_0008.mp4",
+  "src_dir": "reels",
+  "src": "0804_mason_15s.mp4"
+ },
+ {
+  "n": 9,
+  "stem": "h3_carpenter_hl",
+  "role": "CARPENTER",
+  "new": "H3_CARPENTER_0009.mp4",
+  "src_dir": "reels",
+  "src": "0804_carpenter_15s.mp4"
+ },
+ {
+  "n": 10,
+  "stem": "h3_driller_hl",
+  "role": "DRILLER",
+  "new": "H3_DRILLER_0010.mp4",
+  "src_dir": "reels",
+  "src": "0804_driller_15s.mp4"
+ },
+ {
+  "n": 11,
+  "stem": "h3_paver_hl",
+  "role": "PAVER",
+  "new": "H3_PAVER_0011.mp4",
+  "src_dir": "reels",
+  "src": "0804_paver_15s.mp4"
+ },
+ {
+  "n": 12,
+  "stem": "h3_rebar_v3",
+  "role": "REBAR",
+  "new": "H3_REBAR_0012.mp4",
+  "src_dir": "reels",
+  "src": "0804_rebar_15s.mp4"
+ },
+ {
+  "n": 13,
+  "stem": "h3_asphalt_v3",
+  "role": "ASPHALT",
+  "new": "H3_ASPHALT_0013.mp4",
+  "src_dir": "reels",
+  "src": "0804_asphalt_15s.mp4"
+ },
+ {
+  "n": 14,
+  "stem": "h3_driller_v4",
+  "role": "DRILLER",
+  "new": "H3_DRILLER_0014.mp4",
+  "src_dir": "reels",
+  "src": "0804_driller_v4_15s.mp4"
+ },
+ {
+  "n": 15,
+  "stem": "h3_painter_v4",
+  "role": "PAINTER",
+  "new": "H3_PAINTER_0015.mp4",
+  "src_dir": "reels",
+  "src": "0804_painter_15s.mp4"
+ },
+ {
+  "n": 16,
+  "stem": "h3_tiler_v4",
+  "role": "TILER",
+  "new": "H3_TILER_0016.mp4",
+  "src_dir": "reels",
+  "src": "0804_tiler_15s.mp4"
+ },
+ {
+  "n": 17,
+  "stem": "h3_night_concrete",
+  "role": "CONCRETE",
+  "new": "H3_CONCRETE_0017.mp4",
+  "src_dir": "reels",
+  "src": "0804_night_concrete_15s.mp4"
+ },
+ {
+  "n": 18,
+  "stem": "h3_night_tyre",
+  "role": "TYRE",
+  "new": "H3_TYRE_0018.mp4",
+  "src_dir": "reels",
+  "src": "0804_night_tyre_15s.mp4"
+ },
+ {
+  "n": 19,
+  "stem": "h3_welder_v6",
+  "role": "WELDER",
+  "new": "H3_WELDER_0019.mp4",
+  "src_dir": "reels",
+  "src": "0804_welder_15s.mp4"
+ },
+ {
+  "n": 20,
+  "stem": "h3_tyre-roadside_v7",
+  "role": "TYRE",
+  "new": "H3_TYRE_0020.mp4",
+  "src_dir": "reels",
+  "src": "0805_tyre-roadside_15s.mp4"
+ },
+ {
+  "n": 21,
+  "stem": "h3_concrete-slab_v7",
+  "role": "CONCRETE",
+  "new": "H3_CONCRETE_0021.mp4",
+  "src_dir": "reels",
+  "src": "0805_concrete-slab_15s.mp4"
+ },
+ {
+  "n": 22,
+  "stem": "h3_welder-grind_v7",
+  "role": "WELDER",
+  "new": "H3_WELDER_0022.mp4",
+  "src_dir": "reels",
+  "src": "0805_welder-grind_15s.mp4"
+ },
+ {
+  "n": 23,
+  "stem": "h3_jackhammer_v7",
+  "role": "JACKHAMMER",
+  "new": "H3_JACKHAMMER_0023.mp4",
+  "src_dir": "reels",
+  "src": "0805_jackhammer_15s.mp4"
+ },
+ {
+  "n": 24,
+  "stem": "h3_scaffolder_v7",
+  "role": "SCAFFOLDER",
+  "new": "H3_SCAFFOLDER_0024.mp4",
+  "src_dir": "reels",
+  "src": "0805_scaffolder_15s.mp4"
+ },
+ {
+  "n": 25,
+  "stem": "h3_glazier_v7",
+  "role": "GLAZIER",
+  "new": "H3_GLAZIER_0025.mp4",
+  "src_dir": "reels",
+  "src": "0805_glazier_15s.mp4"
+ },
+ {
+  "n": 26,
+  "stem": "h3_arborist_v7",
+  "role": "ARBORIST",
+  "new": "H3_ARBORIST_0026.mp4",
+  "src_dir": "reels",
+  "src": "0805_arborist_15s.mp4"
+ },
+ {
+  "n": 27,
+  "stem": "h3_signfitter_v7",
+  "role": "SIGNFITTER",
+  "new": "H3_SIGNFITTER_0027.mp4",
+  "src_dir": "reels",
+  "src": "0805_signfitter_15s.mp4"
+ },
+ {
+  "n": 28,
+  "stem": "h3_floor-sander_v7",
+  "role": "FLOORSANDER",
+  "new": "H3_FLOORSANDER_0028.mp4",
+  "src_dir": "reels",
+  "src": "0805_floor-sander_15s.mp4"
+ },
+ {
+  "n": 29,
+  "stem": "h3_cable-puller_v7",
+  "role": "CABLEPULLER",
+  "new": "H3_CABLEPULLER_0029.mp4",
+  "src_dir": "reels",
+  "src": "0805_cable-puller_15s.mp4"
+ }
+]
