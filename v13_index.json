@@ -1,0 +1,62 @@
+[
+ {
+  "key": "furniture-strip",
+  "wf": "wf_v13_furniture-strip.json",
+  "seed": 75569,
+  "prompt_chars": 14382
+ },
+ {
+  "key": "machine-polish",
+  "wf": "wf_v13_machine-polish.json",
+  "seed": 71682,
+  "prompt_chars": 15233
+ },
+ {
+  "key": "forge-hammer",
+  "wf": "wf_v13_forge-hammer.json",
+  "seed": 70306,
+  "prompt_chars": 15115
+ },
+ {
+  "key": "window-squeegee",
+  "wf": "wf_v13_window-squeegee.json",
+  "seed": 59345,
+  "prompt_chars": 14956
+ },
+ {
+  "key": "demo-sledge",
+  "wf": "wf_v13_demo-sledge.json",
+  "seed": 5273,
+  "prompt_chars": 15408
+ },
+ {
+  "key": "headlight-restore",
+  "wf": "wf_v13_headlight-restore.json",
+  "seed": 20323,
+  "prompt_chars": 14861
+ },
+ {
+  "key": "pressure-wash",
+  "wf": "wf_v13_pressure-wash.json",
+  "seed": 71814,
+  "prompt_chars": 14560
+ },
+ {
+  "key": "pipe-solder",
+  "wf": "wf_v13_pipe-solder.json",
+  "seed": 85573,
+  "prompt_chars": 14277
+ },
+ {
+  "key": "wallpaper-strip",
+  "wf": "wf_v13_wallpaper-strip.json",
+  "seed": 15097,
+  "prompt_chars": 13589
+ },
+ {
+  "key": "shoe-shine",
+  "wf": "wf_v13_shoe-shine.json",
+  "seed": 21223,
+  "prompt_chars": 13924
+ }
+]

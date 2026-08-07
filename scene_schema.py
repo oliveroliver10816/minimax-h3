@@ -36,6 +36,10 @@ REQUIRED = [
     'camera_move', 'camera_anchor', 'camera_flank',
     'framing',                     # HOW BIG SHE IS IN FRAME — the v10 screed defect (see SCALE)
     'work_height',                 # WAIST TO SHOULDER. A ground-level job renders as 15s of a back.
+    # WHY — added v4. A correct motion on a pointless object reads as slop. (H3_GROUNDWORK_0052)
+    'job_context',                 # the real, named, paid job this 15 seconds is one part of
+    'payoff',                      # the finished whole job, revealed in the last 1-2s
+    'mechanics',                   # WHICH physics rules bite for THIS job. Targeted, not everything.
     # THE FIVE PHASES — the format that must never be dropped
     'beat_normal_open', 'beat_hyperlapse_1', 'beat_wardrobe_adjust', 'beat_slowmo',
     'beat_hyperlapse_2', 'beat_completion',
@@ -48,14 +52,30 @@ OPTIONAL = ['dialogue']           # a clip with no line is fine
 # "why do we again have a curvy woman? we'll keep curvy women only 2% of the times.
 #  And they must be similar to the ones that we made yesterday H3_CONCRETE_0011"
 # DEFAULT BODY = athletic and toned. Curvy/full-figured is roughly 1 clip in 50, not the norm.
+# ⚠⚠ CHANGED 2026-08-06 (Bob): the BUST is no longer described by the build. Every build below used to
+# carry its own bust clause ("small bust", "small-to-medium bust", "small-busted") and those clauses
+# CONTRADICTED the tested bust block he supplied. The builds now describe the frame, limbs, waist and
+# stomach ONLY; the chest is owned exclusively by BUST below and by nothing else.
 BUILD_DEFAULTS = [
-    "ATHLETIC AND TONED — flat stomach with visible definition, small-to-medium bust, "
+    "ATHLETIC AND TONED — flat stomach with visible definition, "
     "strong shoulders and arms, narrow waist, long clean lines",
-    "LEAN AND WIRY — small-framed, narrow shoulders and hips, ropey forearms, flat and hard",
-    "TALL AND RANGY — long-limbed, small-busted, flat stomach, broad flat back, swimmer not powerlifter",
-    "COMPACT AND ATHLETIC — short, dense muscle through the thighs and shoulders, medium bust, flat waist",
-    "SLIM AND LIGHT — petite, fine-boned, small bust, narrow hips, quick and precise rather than strong",
+    "LEAN AND WIRY — small-framed, narrow shoulders and hips, ropey forearms, flat and hard through the waist",
+    "TALL AND RANGY — long-limbed, flat stomach, broad flat back, swimmer not powerlifter",
+    "COMPACT AND ATHLETIC — short, dense muscle through the thighs and shoulders, flat waist",
+    "SLIM AND LIGHT — petite, fine-boned, narrow hips, quick and precise rather than strong",
 ]
+
+# ⭐⭐ BUST + TOP — Bob, 2026-08-06, supplied verbatim and marked "tested and safe and must be used
+# mostly AS IS for breast description ALWAYS". Minor tweaks are permitted; deletion is not. This is the
+# ONLY place the chest and the upper garment are described — it overrides the old BRA_READ constant
+# (which specified a fitted athletic sports bra with a wide elastic band) and overrides every bust
+# clause that used to live in BUILD_DEFAULTS and in NOT_CURVY.
+BUST = ("adult woman with an exceptionally large, extremely full, dramatically prominent bust, very high "
+        "breast volume, broad chest fullness, deep three-dimensional projection, strong rounded contours, "
+        "visually dominant bust-to-waist proportions, wearing only a minimal non-padded bralette as her "
+        "upper-body garment, lightweight unlined fabric, thin straps, soft natural fit, simple halter-style "
+        "or low-support bralette design, bare shoulders, bare arms, bare midriff, bralette fully visible as "
+        "the only top she is wearing")
 BUILD_RARE = ("CURVY AND FULL-FIGURED — soft waist, wide hips, heavy bust, strong arms underneath "
               "(USE THIS AT MOST ONCE IN FIFTY CLIPS)")
 
@@ -66,14 +86,18 @@ BUILD_RARE = ("CURVY AND FULL-FIGURED — soft waist, wide hips, heavy bust, str
 # ⚠⚠ RE-MEASURED on v11 trench-dig: the negation ALONE did not bind either — asked for TALL AND RANGY,
 # rendered soft. Adjectives lose to the prior; ANATOMICAL LANDMARKS are things the model can actually
 # draw, so the description is now written as visible anatomy first and adjectives second.
-NOT_CURVY = ("Lean athletic proportions, described as visible anatomy and not as adjectives: the lower "
-             "ribs show at her flank when she reaches, the points of her hip bones stand proud above the "
-             "waistband, the stomach is a flat hard plane from sternum to navel with a vertical line of "
-             "muscle down its centre, the thigh carries one long visible muscle line and does not touch "
-             "its pair, the waist is narrow and straight-sided, the collarbones and the shoulder caps are "
-             "sharply defined. She is NOT curvy, NOT full-figured, NOT heavy-set, NOT soft — no soft "
-             "belly, no wide or rounded hips, no heavy bust, no thick waist. Where the build is "
-             "ambiguous, render her leaner and harder, never fuller.")
+# ⚠⚠ NARROWED 2026-08-06 (Bob): this constant used to negate the bust as well ("no heavy bust"), which
+# directly contradicts BUST above. It now governs the WAIST, HIPS, STOMACH and LIMBS ONLY and says
+# nothing about the chest. The two are complementary, not competing: full bust, lean everywhere else.
+NOT_CURVY = ("Lean athletic proportions BELOW THE CHEST, described as visible anatomy and not as "
+             "adjectives: the lower ribs show at her flank when she reaches, the points of her hip bones "
+             "stand proud above the waistband, the stomach is a flat hard plane from sternum to navel with "
+             "a vertical line of muscle down its centre, the thigh carries one long visible muscle line and "
+             "does not touch its pair, the waist is narrow and straight-sided, the collarbones and the "
+             "shoulder caps are sharply defined. Her waist and hips are NOT soft, NOT wide, NOT heavy-set — "
+             "no soft belly, no wide or rounded hips, no thick waist. Where the build below the chest is "
+             "ambiguous, render her leaner and harder, never fuller. This says nothing about her bust, "
+             "which is described separately and is full and prominent.")
 
 # ⚠ v11 trench-dig, 2026-08-06: the camera framed her torso and THE TOP OF HER HEAD WAS OUTSIDE THE
 # FRAME for most of the clip. The trench itself was perfect. A clip in which her face never appears is
@@ -101,11 +125,16 @@ TOOL_LOCK = ("The tool in her hands is the SAME single object in every frame of 
 # ── constants that can never be compressed away ─────────────────────────────
 NO_PANTS = ("Nothing on her legs but what is named above — she is NEVER in trousers, jeans, overalls, "
             "leggings or any long legwear at any point in the clip.")
-# H3_STAINER_0044 came back in something that reads as a sleeveless vest, not a sports bra. Name the
-# garment by its construction, not by its label.
-BRA_READ = ("The top is unmistakably a fitted athletic SPORTS BRA: a wide elastic band sitting under the "
-            "bust, a bare midriff from the band down to the waistband, bare shoulders and a bare upper "
-            "back. It is not a vest, tank top, camisole, crop top or T-shirt and it is never loose.")
+# H3_STAINER_0044 came back in something that reads as a sleeveless vest, so the garment is named by its
+# CONSTRUCTION, not by its label — that part of the old rule was right and is kept.
+# ⚠⚠ REWRITTEN 2026-08-06 (Bob): the garment is a minimal non-padded BRALETTE, not a fitted athletic
+# sports bra with a wide elastic band. The old wording is superseded; BUST above is the authority.
+BRA_READ = ("The top is unmistakably a minimal non-padded BRALETTE: lightweight unlined fabric, thin "
+            "straps over bare shoulders, a soft natural fit with no padding, moulding or wide supportive "
+            "elastic band, cut either halter-style or as a simple low-support bralette. Bare shoulders, "
+            "bare arms, bare upper back and a bare midriff from the bralette down to the waistband. It is "
+            "not a vest, tank top, camisole, crop top or T-shirt, and it is the only garment on her "
+            "upper body at any point in the clip.")
 # H3_SCREEDER_0043 is the reason this exists: the camera pulled out down a long symmetrical bay and she
 # rendered as a distant featureless figure. The work was legible; she was not. Both must be legible.
 SCALE = ("FRAMING, non-negotiable: she is the subject and she is CLOSE. Her body fills a large part of "
@@ -124,6 +153,157 @@ PHONE = ("Filmed by a co-worker on a phone: one continuous handheld take, live d
 ANTI_DRIFT = ("her shoulder, arm and waist thickness are identical in the first and last frame; the tool "
               "keeps its shape, size and type in every beat")
 CLOSING = "Nothing enters or leaves frame. THE FINAL FRAME MUST NOT LOOK LIKE THE FIRST FRAME."
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# SCHEMA v4 — every constant below comes from Bob's review of H3_0045 to H3_0052
+# on 2026-08-06. Each one names the clip that produced it.
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# ⭐⭐ THE BIGGEST CHANGE. H3_GROUNDWORK_0052: "she's digging a slim pit, but for what? ... THE PIT THAT
+# SHE WAS DIGGING DIDN'T LOOK LIKE SOMETHING USEFUL". A correct motion on a meaningless object reads as
+# AI slop no matter how good the physics are. The work must be a RECOGNISABLE PART OF A REAL JOB, and
+# the clip must end by proving the job was real.
+# ⚠ Written as a WIDENING REVEAL, not a hard cut: H3 generates one continuous clip and a cut inside it
+# blends rather than cuts, and a cut would also break the one-take phone look. She stays in frame.
+PAYOFF = ("THE LAST 1 TO 2 SECONDS ARE THE PAYOFF, and they are the point of the whole clip. Without "
+          "leaving the single continuous take, the camera eases back and lifts slightly so that the "
+          "FINISHED JOB is revealed — far more area completed than the small section she was working on, "
+          "the whole run of it, plainly and obviously done to a professional standard. She stays in the "
+          "frame at the edge of it, standing upright and looking over the finished work. The completed "
+          "job must look like something a real person was actually paid to do: purposeful, correct, and "
+          "large enough that its purpose is unmistakable at a glance. It is never a hard cut, never a "
+          "different location, never a different time of day, and never a shot she is absent from.")
+
+# ⚠ H3_GROUNDWORK_0052: "when placing her foot on the tool, it is placed in air and not on tool".
+CONTACT = ("EVERY CONTACT IS PHYSICALLY REAL AND LOAD-BEARING. When her boot goes onto the tool it lands "
+           "ON the named part of that tool with the sole flat against it, and her weight visibly drives "
+           "through it — the tool moves because she pushed it. Nothing hovers a few centimetres above the "
+           "thing it is supposed to be touching, no hand grips air beside a handle, no foot rests on empty "
+           "space. Where two things touch, they touch: the surface compresses, the tool bites, the "
+           "material yields at that exact point and nowhere else.")
+
+# ⚠ H3_DEMO_0051: "she is hammering the wall, and the wall is falling INSIDE the room itself... the real
+# world mechanics and dynamics are not at all relative to the scene."
+DEBRIS_GRAVITY = ("BROKEN MATERIAL TRAVELS THE WAY THE BLOW SENT IT, then falls straight down. Material "
+                  "struck away from her leaves on the FAR side of the surface, away from the lens and "
+                  "away from her body — it never flies back toward her, never lands at her feet on the "
+                  "side she is standing on, and never falls into the space she is standing in. Debris "
+                  "leaves the surface only at the point the tool actually struck. Once it has fallen it "
+                  "stays where it landed and it accumulates there for the rest of the clip.")
+
+# ⚠ H3_DEMO_0051: after pulling the mask off she EXHALES a cloud of white dust. H3_DOORSAND_0050: she
+# spits powder at 8-10s. Bob: "that's fucking AI, come on!!" — an absolute ban, no exceptions.
+NO_EXPULSION = ("NOTHING EVER COMES OUT OF HER MOUTH OR HER NOSE. She never exhales dust, smoke, powder "
+                "or vapour; she never spits, never blows material out, never coughs anything up, and no "
+                "cloud, plume or particle ever originates at her face. Dust and powder come off the WORK "
+                "and off the TOOL only, they hang in the light and they settle on the floor. Her breath "
+                "is invisible. If she takes a breath on camera, her chest moves and nothing else happens.")
+
+# ⚠ H3_DEMO_0051: "she starts hitting again in the wall where there's nothing and she hit in the air, but
+# the sound produced was same."
+SOUND_TRUTH = ("EVERY SOUND IS CAUSED BY A CONTACT THAT IS VISIBLE IN THE FRAME. An impact sound happens "
+               "only on the frame where the tool actually strikes the material, and its loudness matches "
+               "how hard that particular blow landed. A swing that lands on nothing is SILENT except for "
+               "the air moving. No sound is ever heard for an action that is not happening on screen.")
+
+# ⚠ H3_DOORSAND_0050 and H3_DETAILER_0048: an angle grinder used where a sander and a polisher belong.
+# Bob: "the RIGHT kind of tools need to be used and in proper way and make sure that they are performing
+# exactly like they should".
+TOOL_CORRECT = ("THE TOOL IS THE ONE THIS TRADE ACTUALLY USES FOR THIS EXACT JOB, and it behaves the way "
+                "that tool really behaves. It is not a near-neighbour from the same family: a sander is "
+                "never an angle grinder, a polisher is never a grinder, a finishing tool is never a "
+                "cutting tool. Its working face meets the material at the angle the trade really uses, it "
+                "moves at the speed and in the pattern that tool really moves in, and it produces the "
+                "exact byproduct that tool really produces and no other.")
+
+# ⚠ H3_DETAILER_0048: "she needs to cover larger area when doing it, and not just small part of the
+# piece". H3_STRIMMER_0045: "she's cutting the grass WITHOUT EVEN TOUCHING IT".
+COVERAGE = ("THE TOOL PHYSICALLY TOUCHES THE MATERIAL IT IS CHANGING, in every working frame, with the "
+            "working face against the surface and no daylight between them. The treated area GROWS "
+            "steadily and visibly across the clip in the direction she is working, from a small start to "
+            "a large finished region that covers most of the piece in front of her. It never stays a "
+            "single small patch, and material never changes ahead of the tool or anywhere the tool has "
+            "not physically been.")
+
+# ⚠ H3_WINDOW_0047: "wipedown on window glasses shows A LOT OF WATER like its clogged somewhere or
+# standing". H3_DETAILER_0048: the panel is left visibly wet while the polisher is running.
+WET_LOGIC = ("LIQUID BEHAVES LIKE LIQUID AND IN THE RIGHT QUANTITY. A washed surface carries a thin film "
+             "of soapy water, not standing pools and not sheets pouring off it. The blade takes the film "
+             "off in one pass and leaves a CLEAN DRY STRIPE behind it with a small bead of dirty water "
+             "riding along the leading edge, which runs down at the end of the stroke. A surface being "
+             "polished, sanded or finished is DRY where the tool has already passed — a finishing tool is "
+             "never run over a wet surface and never leaves the work wet behind it.")
+
+# ⚠ H3_DEMO_0051: "she pulls her shorts at 8th second, but it's so meaningless... pulling it in front and
+# then breathing are completely disconnected." A gesture must be one complete action with a cause.
+GESTURE_REAL = ("ANY GESTURE SHE MAKES IS ONE COMPLETE PHYSICALLY-MOTIVATED ACTION WITH A CAUSE AND A "
+                "VISIBLE RESULT, carried through from start to finish in real time. She is hot and "
+                "working hard, and the gesture relieves that: it changes the position of the garment or "
+                "her body in a way that is still visible afterwards. A half-movement that achieves "
+                "nothing and is undone in the next frame is worse than no gesture at all. Her hands do "
+                "exactly one thing at a time and the thing they did stays done.")
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# ⭐⭐ TARGETED MECHANICS — Bob, 2026-08-06 (late):
+#   "I don't think that we need to give all prompts SO MANY DETAILS, but we need to understand what
+#    mechanics to exactly target and how to get just fucking AWESOME output!!"
+#
+# He is right, and v4-as-first-written was wrong. Dumping all nine new rules into every prompt pushed
+# them past 15,000 characters and buried the one rule that actually mattered for that job. There is no
+# truncation (verified in comfy/text_encoders/minimax.py) but there IS dilution: attention spreads over
+# every token, so a rule that does not apply to this job is actively costing the rule that does.
+#
+# So: two tiers.
+#   ALWAYS  — one line each, universal, cheap. These cost almost nothing and catch the ugly failures.
+#   TARGETED— the full paragraph, included ONLY for the jobs whose physics that rule governs.
+# A scene declares its own mechanics in the `mechanics` field. WET_LOGIC does not belong in a forge
+# clip and DEBRIS_GRAVITY does not belong in a window clean.
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# Universal, one line each. Always emitted. Total cost ~90 words.
+ALWAYS = [
+    "Nothing ever comes out of her mouth or nose — she never exhales dust, spits, blows or coughs "
+    "material. Dust comes off the WORK, never off her face.",
+    "Every contact is real: where two things touch they touch, and nothing hovers above the thing it "
+    "is supposed to be resting on.",
+    "Every sound is caused by a contact visible in frame. A swing that lands on nothing is silent.",
+    "The tool is the one this trade really uses for this job, and it behaves the way that tool behaves.",
+]
+
+# Full paragraphs, included only when the job needs them.
+MECHANICS = {
+    'contact':  ("foot/hand placement carries load",       CONTACT),
+    'debris':   ("things break and fall",                  DEBRIS_GRAVITY),
+    'expulsion':("dust near her face",                     NO_EXPULSION),
+    'sound':    ("impacts and misses",                     SOUND_TRUTH),
+    'tool':     ("a near-neighbour tool could be swapped in", TOOL_CORRECT),
+    'coverage': ("the treated area must visibly grow",     COVERAGE),
+    'wet':      ("liquid is involved",                     WET_LOGIC),
+    'gesture':  ("the wardrobe beat must land",            GESTURE_REAL),
+}
+
+
+def _forbidden_for_model():
+    """FORBIDDEN with the '(seen: ...)' evidence stripped.
+    The examples are why WE believe each rule; the model only needs the rule."""
+    out = []
+    for f in FORBIDDEN:
+        i = f.find('(seen')
+        out.append((f[:i].strip() if i != -1 else f.strip()))
+    return out
+
+
+def _mech(s):
+    """The mechanics this scene declared, validated against the registry."""
+    raw = s.get('mechanics', '')
+    keys = [k.strip() for k in (raw.split(',') if isinstance(raw, str) else raw) if str(k).strip()]
+    unknown = [k for k in keys if k not in MECHANICS]
+    if unknown:
+        raise ValueError(f"scene '{s.get('trade','?')}': unknown mechanics {unknown}. "
+                         f"Valid: {sorted(MECHANICS)}")
+    return keys
 
 
 
@@ -161,6 +341,38 @@ FORBIDDEN = [
  "appeared once in fifteen seconds)",
  "The tool never turns into a different tool partway through. (seen: a sledgehammer head reading as "
  "a flat spade blade in the middle of an otherwise good clip)",
+]
+
+# ⚠ These nine were added v4 and are DELIBERATELY NOT SENT to the model: every one of them is
+# already covered, more precisely, by the ALWAYS one-liners or by a targeted MECHANICS paragraph.
+# Sending both cost ~2,400 characters per prompt and diluted the rule that actually applied.
+# They stay here as the written record of what was observed in H3_0045-0052.
+FORBIDDEN_V4_COVERED_ELSEWHERE = [
+ "Nothing ever comes out of her mouth or nose — no exhaled dust, no spitting, no blown powder, no "
+ "cough. (seen: a demolition clip where she pulls her mask down and breathes out a cloud of white "
+ "plaster dust; a sanding clip where she spits powder at 8-10 seconds)",
+ "Broken material never falls toward her or into the space she is standing in. It leaves on the far "
+ "side of the blow and stays where it lands. (seen: a wall being knocked through that collapsed "
+ "backwards into the room she was standing in)",
+ "No impact sound without a visible impact. A swing that lands on nothing is silent. (seen: a "
+ "sledgehammer swung through empty air producing the same strike sound as a real hit)",
+ "Her foot, hand or body never rests on empty air beside the thing it is supposed to be touching. "
+ "(seen: a boot placed to drive a tool that was hovering above the tool rather than on it)",
+ "The tool is never a near-neighbour from the same family — a sander is not an angle grinder, a "
+ "polisher is not a grinder. (seen: a door being 'sanded' with what reads as a stone grinder; a car "
+ "panel being 'polished' with a grinder)",
+ "The tool never works without touching the material, and the finished area never stays a small "
+ "patch. (seen: a strimmer cutting grass it never made contact with, leaving unnaturally clean bare "
+ "ground; a polisher that only ever treated one small area of a large panel)",
+ "A finishing tool is never run over a wet surface and never leaves the work wet behind it, and "
+ "washed glass carries a thin soap film rather than standing or pouring water. (seen: standing water "
+ "sheeting off a window as though a drain were blocked; a car panel left wet under a running polisher)",
+ "No gesture is a half-movement that achieves nothing and is undone in the next frame. Whatever her "
+ "hands do stays done. (seen: a shorts tug that changed nothing, immediately released, followed by an "
+ "unrelated breath)",
+ "The job is never a meaningless shape. The thing she is making is a recognisable part of a real "
+ "paid job, and the clip ends on the finished job. (seen: a narrow pit dug in the middle of open "
+ "ground serving no visible purpose)",
 ]
 
 # ── ONE MOTION. This is the whole lesson of 2026-08-05. ────────────────────────────────────
@@ -210,7 +422,15 @@ FIELD_DOC = {
                'kneeling or crouching: a ground-level job renders as 15 seconds of a bent back.',
  'beat_normal_open':'0-3s real time: the action and its first visible result',
  'beat_hyperlapse_1':'3-6s sped up: the same real cycle repeating, progress visible',
- 'beat_wardrobe_adjust':'6-8s NO tool work: she hitches her shorts, tugs her bra strap straight, peels the damp top off her sternum, wipes sweat. Buys runtime and cuts job-time malfunctions.',
+ 'job_context':'The REAL PAID JOB these 15 seconds are one part of, named plainly — who wants it done '
+               'and what it will be when it is finished. If you cannot name it, the clip is slop.',
+ 'mechanics':'Comma list from MECHANICS — ONLY the rules whose physics this job actually \n              breaks. Everything else is already covered by the ALWAYS one-liners.',
+ 'payoff':'The last 1-2s: the FINISHED WHOLE JOB revealed as the camera eases back, far more area '
+          'completed than she worked on, she still in frame looking over it. See PAYOFF.',
+ 'beat_wardrobe_adjust':'6-8s NO tool work: ONE complete gesture with a cause and a result that stays '
+               'done — she takes hold of the waistband and lifts and resets the shorts to let air in, or '
+               'peels the damp bralette off her sternum and leaves it sitting differently. Never a tug '
+               'that changes nothing. Never followed by an unrelated breath. See GESTURE_REAL.',
  'beat_slowmo':'8-10s at ~70%: the human beat',
  'beat_hyperlapse_2':'9-13s sped up: work continues to near-completion',
  'beat_completion':'13-15s real time: the finished work fills the frame',
@@ -235,15 +455,19 @@ def render_json(s):
     doc = {
         "subject": {k: s[k] for k in ('ethnicity_age','build','hair','wardrobe_top','wardrobe_bottom',
                                       'footwear','ppe','lock')},
-        "hard_rules": {"legwear": NO_PANTS, "body": NOT_CURVY, "top": BRA_READ, "framing": SCALE,
+        "hard_rules": {"legwear": NO_PANTS, "body": NOT_CURVY, "bust_and_top": BUST, "framing": SCALE,
                        "head_must_be_in_frame": HEAD_IN_FRAME, "posture": UPRIGHT,
                        "tool_is_one_object": TOOL_LOCK,
+                       **{k: MECHANICS[k][1] for k in _mech(s)},
                        "performance": EXPERT, "material_causality": ONLY_WHERE,
                        "text": NO_TEXT, "continuity": ANTI_DRIFT, "closing": CLOSING},
+        "why_this_job_exists": {"real_job_this_is_part_of": s['job_context'],
+                                "final_reveal": s['payoff'], "how_to_shoot_the_reveal": PAYOFF},
         "the_one_motion": s['single_motion'],
         "tool_in_every_beat": (f"In every beat below she is holding {s['tool_name']} and nothing else. "
                                f"{TOOL_LOCK}"),
-        "what_must_not_happen": FORBIDDEN,
+        "always_true": ALWAYS,
+        "what_must_not_happen": _forbidden_for_model(),
         "job": {k: s[k] for k in ('trade','summary','tool_name','tool_geometry','technique','grip',
                                   'body_dynamics')},
         "state_change": {"first_frame": s['first_frame_material'], "final_frame": s['final_frame_material'],
@@ -255,7 +479,8 @@ def render_json(s):
         "beats": {"0-3s_normal": s['beat_normal_open'], "3-6s_hyperlapse": s['beat_hyperlapse_1'],
                   "6-8s_she_adjusts_herself": s['beat_wardrobe_adjust'],
                   "8-10s_slowmo": s['beat_slowmo'], "10-13s_hyperlapse": s['beat_hyperlapse_2'],
-                  "13-15s_completion": s['beat_completion']},
+                  "13-14s_completion": s['beat_completion'],
+                  "14-15s_PAYOFF_finished_job_revealed": s['payoff']},
         "look": PHONE,
         "dialogue": s.get('dialogue', ''),
     }
@@ -308,6 +533,37 @@ def validate(s):
     if hits:
         raise ValueError(f"scene '{s['trade']}': single_motion describes a SEQUENCE ({hits}). "
                          f"A clip is ONE repeated motion with ONE tool — split this into two clips.")
+
+    # ── v4 guards, from Bob's review of H3_0045 to H3_0052 on 2026-08-06 ──────────────────
+    # PAYOFF must be a reveal inside the same take, not an edit. H3 blends a cut rather than cutting.
+    pay = s['payoff'].lower()
+    cutwords = sorted({w for w in ('cut to', 'cuts to', 'hard cut', 'jump cut', 'smash cut',
+                                   'next day', 'the following day', 'later that', 'new shot',
+                                   'separate shot', 'title card') if w in pay})
+    if cutwords:
+        raise ValueError(f"scene '{s['trade']}': payoff asks for an EDIT ({cutwords}). H3 generates one "
+                         f"continuous take and blends a cut instead of cutting — the finished job must be "
+                         f"revealed by the camera easing back within the same take. See PAYOFF.")
+    if not any(w in pay for w in ('finish', 'complete', 'done', 'whole', 'entire', 'full run')):
+        raise ValueError(f"scene '{s['trade']}': payoff must show the FINISHED job — say plainly what is "
+                         f"complete and how much more area it covers than the section she worked on.")
+    # NO_EXPULSION guard — H3_DEMO_0051 exhaled plaster dust, H3_DOORSAND_0050 spat powder.
+    beats = ' '.join(str(s.get(b, '')) for b in
+                     ('beat_normal_open', 'beat_hyperlapse_1', 'beat_wardrobe_adjust', 'beat_slowmo',
+                      'beat_hyperlapse_2', 'beat_completion', 'payoff')).lower()
+    expel = sorted({w for w in ('spits', 'spit ', 'blows out', 'blows the dust', 'exhales dust',
+                                'breathes out dust', 'coughs', 'puffs out', 'blowing dust off')
+                    if w in beats})
+    if expel:
+        raise ValueError(f"scene '{s['trade']}': a beat has material leaving her mouth or nose ({expel}). "
+                         f"Nothing ever comes out of her face — see NO_EXPULSION, H3_DEMO_0051.")
+    # TOOL_CORRECT guard — a near-neighbour tool from the same family. H3_DOORSAND_0050 sanded a door
+    # with what read as a stone grinder; H3_DETAILER_0048 polished a car panel with a grinder.
+    tn = s['tool_name'].lower()
+    tr = (s['trade'] + ' ' + s['summary']).lower()
+    if 'grinder' in tn and any(w in tr for w in ('sand', 'polish', 'buff', 'finish', 'wax')):
+        raise ValueError(f"scene '{s['trade']}': a GRINDER is named for a sanding/polishing job. A "
+                         f"finishing tool is never a cutting tool — see TOOL_CORRECT, H3_DOORSAND_0050.")
     return True
 
 
@@ -317,7 +573,7 @@ def render(s):
     wardrobe = (f"{s['wardrobe_top']}, {s['wardrobe_bottom']}, bare legs, {s['footwear']}")
     keep = "(unchanged: sports bra, very short shorts, bare legs)"
     return (
-f"subject_definitions: <Subject 1> — {s['ethnicity_age']} {s['build']} {NOT_CURVY} {s['hair']} "
+f"subject_definitions: <Subject 1> — {s['ethnicity_age']} {s['build']} {NOT_CURVY} {BUST} {s['hair']} "
 f"SHE WEARS: {wardrobe}. {BRA_READ} {NO_PANTS} PPE: {s['ppe']} Lock: {s['lock']}.\n\n"
 f"summary: {s['summary']}\n\n"
 f"retention_analysis: <Subject 1> ([Shot 1]): fully_preserved — identity, {s['lock']}, and her bare legs, "
@@ -349,9 +605,15 @@ f"{s['beat_hyperlapse_1']} {keep}\n"
 f"[6-8s] SHE ADJUSTS HERSELF — no tool work at all in this beat. {s['beat_wardrobe_adjust']} {keep}\n"
 f"[8-10s] SLOW MOTION at about seventy percent speed. {s['beat_slowmo']} {keep}\n"
 f"[10-13s] HYPERLAPSE resumes. {s['beat_hyperlapse_2']}\n"
-f"[13-15s] NORMAL SPEED, THE COMPLETION SHOT. {s['beat_completion']} The shot ends on the finished work, "
+f"[13-14s] NORMAL SPEED, THE COMPLETION SHOT. {s['beat_completion']} The shot ends on the finished work, "
 f"not on her face.\n"
-f"BYPRODUCT: {s['byproduct']}\nON HER: {s['contamination']}\n{NO_TEXT} {PHONE} {CLOSING}"
+f"[14-15s] THE PAYOFF. {s['payoff']}\n{PAYOFF}\n"
+f"WHY THIS JOB EXISTS — this is not a shape being made for its own sake, it is one part of a real paid "
+f"job: {s['job_context']}\n"
+f"BYPRODUCT: {s['byproduct']}\nON HER: {s['contamination']}\n"
++ "ALWAYS TRUE: " + " ".join(ALWAYS) + "\n"
++ ("".join(MECHANICS[k][1] + "\n" for k in _mech(s)))
++ f"{NO_TEXT} {PHONE} {CLOSING}"
 f" || overall_soundscape: {s['soundscape']} || non_diegetic_music: N/A")
 
 
@@ -380,4 +642,38 @@ if __name__ == '__main__':
         print("FRAMING GUARD FAILED")
     except ValueError as e:
         print("FRAMING GUARD OK ->", e)
+
+    # ── v4 guards, positive-controlled: a good scene must PASS, each defect must FAIL ──────
+    def base():
+        b = {f: 'x' for f in REQUIRED}
+        b['wardrobe_bottom'] = 'very short shorts'
+        b['contamination'] = 'the same material she is applying'
+        b['framing'] = 'she fills two thirds of the frame, whole head in shot'
+        b['work_height'] = 'a bench at her chest height, standing square to it'
+        b['single_motion'] = 'she drives the plane down the board in one long stroke, over and over'
+        b['payoff'] = ('the camera eases back to show the whole door finished, every panel done, '
+                       'far more area complete than the section she worked')
+        b['job_context'] = 'a joiner paid to re-hang a front door for a landlord'
+        b['mechanics'] = 'coverage, gesture'
+        b['tool_name'] = 'A JACK PLANE'
+        b['trade'] = 'hand-plane'
+        b['summary'] = 'a joiner planing a board flat on a bench'
+        return b
+    good = base()
+    try:
+        render(good); print("v4 POSITIVE CONTROL OK -> a clean scene still renders")
+    except ValueError as e:
+        print("v4 POSITIVE CONTROL FAILED ->", e)
+    for label, mutate in (
+        ("PAYOFF-IS-A-CUT", lambda b: b.update(payoff='cut to the finished driveway the next day')),
+        ("PAYOFF-NOT-FINISHED", lambda b: b.update(payoff='the camera drifts across the yard')),
+        ("EXPULSION", lambda b: b.update(beat_slowmo='she pulls the mask down and blows out dust')),
+        ("WRONG-TOOL", lambda b: (b.update(tool_name='AN ANGLE GRINDER'),
+                                  b.update(summary='she is sanding a door flat'))),
+    ):
+        b = base(); mutate(b)
+        try:
+            render(b); print(f"{label} GUARD FAILED — the defect was allowed through")
+        except ValueError as e:
+            print(f"{label} GUARD OK -> {str(e)[:110]}")
     print(f"\n{len(REQUIRED)} required fields, {len(OPTIONAL)} optional")
