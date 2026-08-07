@@ -1,0 +1,62 @@
+[
+ {
+  "key": "net-mend",
+  "wf": "wf_v15_net-mend.json",
+  "seed": 86078,
+  "prompt_chars": 16118
+ },
+ {
+  "key": "razor-hone",
+  "wf": "wf_v15_razor-hone.json",
+  "seed": 29231,
+  "prompt_chars": 15793
+ },
+ {
+  "key": "latte-art",
+  "wf": "wf_v15_latte-art.json",
+  "seed": 2740,
+  "prompt_chars": 15936
+ },
+ {
+  "key": "wheel-true",
+  "wf": "wf_v15_wheel-true.json",
+  "seed": 26733,
+  "prompt_chars": 16211
+ },
+ {
+  "key": "flower-bind",
+  "wf": "wf_v15_flower-bind.json",
+  "seed": 19235,
+  "prompt_chars": 15379
+ },
+ {
+  "key": "violin-varnish",
+  "wf": "wf_v15_violin-varnish.json",
+  "seed": 35747,
+  "prompt_chars": 15852
+ },
+ {
+  "key": "fly-tie",
+  "wf": "wf_v15_fly-tie.json",
+  "seed": 1165,
+  "prompt_chars": 15127
+ },
+ {
+  "key": "glass-engrave",
+  "wf": "wf_v15_glass-engrave.json",
+  "seed": 78323,
+  "prompt_chars": 15855
+ },
+ {
+  "key": "candle-dip",
+  "wf": "wf_v15_candle-dip.json",
+  "seed": 29192,
+  "prompt_chars": 15674
+ },
+ {
+  "key": "guitar-fret-polish",
+  "wf": "wf_v15_guitar-fret-polish.json",
+  "seed": 53262,
+  "prompt_chars": 15859
+ }
+]

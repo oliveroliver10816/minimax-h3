@@ -1793,3 +1793,330 @@ J(key='spoon-carve', family='carpentry', grade='A',
        'lens. Flat blank to deep hollowed bowl is a big form change and the curls are beautiful. '
        'Replaced dough-shape in v14 — dough NEEDS bench friction to build skin, so it would have '
        'rendered as the lean-over-a-bench framing this batch exists to avoid.')
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# ⭐ HELD-WORK + STRONG PLACE — added 2026-08-07. Bob asked for environmental sound that matches the
+# location, so every job below was chosen partly for the SOUND OF ITS PLACE: a harbour, a barbershop,
+# a café, a roadside workshop, a flower market. The `place` field feeds scene_schema's `ambience`.
+# ⚠ Background voices must be distant, overlapping and UNINTELLIGIBLE — H3 renders speech from the
+# <d> tag and unscripted speech comes out as gibberish (the fault in H3_DETAILER_0048's opening line).
+# ═══════════════════════════════════════════════════════════════════════════════
+
+J(key='net-mend', family='marine', grade='A',
+  trade='mending a torn fishing net',
+  job_context='a net mender paid by a trawler skipper to repair the cod end before the boat sails on '
+              'the evening tide, because a hole that size empties the whole haul',
+  tool_name='A WOODEN NETTING NEEDLE',
+  tool_geometry='a flat wooden shuttle about the length of her hand with a forked tongue at one end '
+                'and a notch at the other, wound with orange twine, worn smooth and pale',
+  technique='Real net mending. She reads the tear first to find the direction of the mesh, because a '
+            'net is only repairable if the new meshes follow the old rows exactly. Every knot is a '
+            'sheet bend tied into the existing mesh bar, pulled down hard onto the knot below so the '
+            'mesh keeps its exact size — an oversized mesh lets fish out and the repair is worthless. '
+            'She works from one side of the hole across to the other, never round it.',
+  grip='her right hand holds the needle and throws each knot, her left thumb and forefinger pinch the '
+       'mesh bar to hold the loop open, the net held up at chest height on a hook in front of her',
+  single_motion='she throws a sheet bend into the open mesh with the needle and pulls it down hard, '
+                'knot after knot across the hole',
+  first='a green net hanging on the hook with a large ragged hole torn right through it, the loose '
+        'mesh bars swinging free',
+  final='the hole completely closed with a patch of fresh orange mesh knotted into the green, every '
+        'mesh the same size as the ones around it, the net whole again',
+  byproduct='cut ends of orange twine drop away and gather on the quay stones at her feet and stay',
+  ppe='none; hands bare and salt-dried',
+  work_height='the net hung on a hook at her chest height, standing square to it',
+  payoff='the camera eases back to reveal the whole net hanging mended down the quay, every hole '
+         'closed along its full length, far more than the one tear she was working',
+  banned='no fish, no boat engine parts, no floats being fitted, no winch',
+  mechanics='held, contact, gesture',
+  place='a working harbour: water slapping against the hull and the quay wall, gulls calling overhead, '
+        'halyards ticking against masts, a diesel engine idling somewhere out of shot, and the distant '
+        'overlapping murmur of crew on another boat with no word ever clear',
+  note='⭐⭐ Bob asked specifically for "if she is like in a ship, then sound of waters". This is that '
+       'clip. Orange into green is a strong colour change and the hole closing is unmistakable.')
+
+J(key='razor-hone', family='leather', grade='A',
+  trade='honing a straight razor on a strop',
+  job_context='a barber paid to keep the shop\'s razors shaving-sharp, stropping each one before the '
+              'first client of the day',
+  tool_name='A LEATHER STROP',
+  tool_geometry='a long hanging strip of thick dark leather with a brass swivel at the top and a '
+                'canvas backing strip behind it, the leather burnished almost black down its centre',
+  technique='Real stropping practice. The razor is drawn SPINE FIRST along the leather, never edge '
+            'first, because edge-first would slice the strop and roll the edge over instantly. She '
+            'flips the blade over its SPINE at the end of each pass, never over its edge. The strop is '
+            'kept under steady tension with the free hand — a slack strop bellies up and rounds the '
+            'bevel, which is the single most common way a beginner ruins a razor.',
+  grip='her right hand holds the razor by its tang between thumb and forefinger with the blade laid '
+       'flat, her LEFT HAND PULLS THE STROP TAUT at chest height, both hands in frame',
+  single_motion='she draws the razor spine-first along the taut strop and flips it over its spine at '
+                'the end of the pass, stroke after stroke',
+  first='a straight razor with a dull grey edge that catches no light along its length',
+  final='a bright mirror edge throwing a hard white line, the whole bevel polished and reflective',
+  byproduct='a faint grey line of metal polish builds along the centre of the strop and stays',
+  ppe='none; hands bare',
+  work_height='a strop hanging at her chest height, standing square to it',
+  payoff='the camera eases back to reveal the whole row of razors laid open along the barber counter, '
+         'every edge bright and ready, far more than the single blade she was honing',
+  banned='no client in the chair, no lather, no clippers running, no whetstone',
+  mechanics='held, contact, gesture',
+  place='a working barbershop: clippers buzzing at another chair, a radio playing low, scissors '
+        'snipping, the door bell going, and the constant overlapping murmur of men talking with no '
+        'word ever clear',
+  note='⭐⭐ Bob asked for "people talking if the environment is such" — a barbershop is the most '
+       'natural talking room there is. ⚠ The spine-first rule is the realism tell; get it backwards '
+       'and every barber watching knows instantly.')
+
+J(key='latte-art', family='food-trade', grade='A',
+  trade='pouring latte art',
+  job_context='a barista paid to work the morning rush in a busy café, finishing every flat '
+              'white on the bar before it goes out to the tables',
+  tool_name='A STAINLESS MILK JUG',
+  tool_geometry='a small polished stainless jug with a sharp pointed spout and a rolled handle, '
+                'beaded with condensation, holding glossy white steamed milk',
+  technique='Real latte art. She starts pouring from HIGH with a thin stream so the milk sinks under '
+            'the crema and does not mark the surface, then drops the spout close to the cup and lets '
+            'the flow widen — only then does the white bloom on top. The pattern comes from the jug '
+            'wiggling side to side as she draws back, and the finish is a single line pulled straight '
+            'through the middle. Milk that has sat for even a minute separates and will not pour.',
+  grip='her right hand holds the jug by its rolled handle with the thumb over the top, her left hand '
+       'cradles the cup tilted toward her, both raised at chest height',
+  single_motion='she pours from high, drops the spout to the surface and wiggles it back through the '
+                'crema, drawing the same pattern cup after cup',
+  first='a cup of flat dark brown espresso crema with nothing on its surface at all',
+  final='a sharp white rosetta with clean symmetrical leaves and a straight line pulled through the '
+        'middle, standing bright against the brown',
+  byproduct='a few drops of milk run down the outside of the jug onto the bar tray and stay there',
+  ppe='none; hands bare',
+  work_height='a cup held up in her left hand at chest height, standing square to the bar',
+  payoff='the camera eases back to reveal the whole pass filled with finished cups lined up along the '
+         'bar, every one carrying the same pattern, far more than the single cup she poured',
+  banned='no grinder running in her hands, no portafilter, no food, no till',
+  mechanics='held, wet, gesture',
+  place='a busy café at the morning rush: the espresso machine hissing and knocking, cups and saucers '
+        'clattering, a grinder running in bursts, and a constant wash of overlapping customer '
+        'conversation with no word ever clear',
+  note='⭐ The pattern appearing out of plain brown in about two seconds is one of the most watched '
+       'things on the internet. Perfect held-work framing and a naturally busy room.')
+
+J(key='wheel-true', family='automotive', grade='A',
+  trade='truing a bicycle wheel',
+  job_context='a bike mechanic in a roadside workshop paid to true a buckled wheel for a courier who '
+              'is waiting for it, because the rim is rubbing the brake and the bike is unrideable',
+  tool_name='A SPOKE WRENCH',
+  tool_geometry='a small flat red steel key about the size of a coin with a notched slot cut into its '
+                'edge, held between finger and thumb',
+  technique='Real wheel truing. She turns the nipple in quarter turns only and always works the pair '
+            'of spokes either side of the buckle — tighten on one side, loosen the opposite, so the '
+            'rim is pulled straight without the wheel losing its dish or the tension going uneven. She '
+            'spins the wheel and listens as much as looks: the rim ticking the gauge tells her where '
+            'the high spot still is. Big turns chase the buckle from side to side forever.',
+  grip='her right finger and thumb pinch the little wrench onto the nipple, her left hand steadies '
+       'the rim and spins it, the wheel standing in a truing stand at her chest',
+  single_motion='she gives a nipple a quarter turn and spins the wheel to check it against the gauge, '
+                'spoke after spoke round the rim',
+  first='a visibly buckled wheel wobbling side to side as it spins, the rim swinging past the gauge',
+  final='a dead-true wheel spinning with no visible movement at all, the rim running a perfect line '
+        'past the gauge',
+  byproduct='nothing comes off; her fingers blacken with rim grime and stay marked',
+  ppe='none; hands bare',
+  work_height='a wheel in a truing stand at her chest height, standing square to it',
+  payoff='the camera eases back to reveal the whole row of finished wheels hanging along the workshop '
+         'wall, every one true, far more than the single wheel she was working',
+  banned='no tyre, no inner tube, no chain, no brake pads being fitted',
+  mechanics='held, contact, sound, gesture',
+  place='a roadside workshop with the shutter up: traffic passing close outside, a horn, a scooter '
+        'accelerating away, a radio playing two doors down, and the occasional distant unintelligible '
+        'exchange between people out on the pavement',
+  note='⭐⭐ Bob asked for "if she is in a roadside workshop, then vehicle sounds". This is that clip. '
+       '⚠ The change is MOTION not colour — a wobble becoming still — so hold the camera steady on '
+       'the gauge and let the rim do the work.')
+
+J(key='flower-bind', family='upholstery', grade='A',
+  trade='binding a hand-tied bouquet',
+  job_context='a florist paid to make up the week\'s hand-tied bouquets for a shop, binding each one '
+              'before it goes into the bucket',
+  tool_name='A SPOOL OF WAXED BINDING TWINE',
+  tool_geometry='a spool of fine dark green waxed twine, and the bouquet itself held in her left fist '
+                'at the binding point',
+  technique='Real hand-tying. Every stem goes in at the SAME angle in the same direction, so the '
+            'stems spiral round a single binding point — that spiral is the only reason the bouquet '
+            'stands up on its own when it is set down. She keeps her left hand loose as a collar and '
+            'never grips, because a squeezed bouquet crushes the stems and the whole thing collapses. '
+            'The twine is bound at the point where the spiral crosses, and nowhere else.',
+  grip='her left fist forms a loose collar round the spiral of stems holding the bouquet up at chest '
+       'height, her right hand passes the twine round and round the binding point',
+  single_motion='she lays another stem into the spiral at the same angle and binds a turn of twine '
+                'round the binding point, stem after stem',
+  first='a loose scatter of cut stems lying separately on the bench with no shape at all',
+  final='a full round domed hand-tied bouquet with an even spiral of stems below it, bound tight and '
+        'standing on its own',
+  byproduct='cut leaves and stem ends drop away onto the bench and the floor and build a pile that stays',
+  ppe='none; hands bare and green-stained',
+  work_height='the bouquet held up in her left fist at chest height, standing square',
+  payoff='the camera eases back to reveal the whole shop bench filled with finished bouquets standing '
+         'in their buckets, far more than the single one she was tying',
+  banned='no cellophane, no ribbon bow, no vase, no scissors cutting to length',
+  mechanics='held, gesture',
+  place='a flower shop open to the street: the door bell going, buckets being moved on a wet tiled '
+        'floor, a van pulling away outside, and the overlapping murmur of customers browsing with no '
+        'word ever clear',
+  note='⭐ Loose scatter to a standing domed bouquet is a big form change, full of colour, and it is '
+       'held in the hand at chest the whole time.')
+
+J(key='violin-varnish', family='restoration', grade='A',
+  trade='varnishing a violin',
+  job_context='a luthier paid to finish a commissioned violin, laying the colour coats over the '
+              'sealed spruce before it is set up',
+  tool_name='A SOFT SQUIRREL-HAIR VARNISH BRUSH',
+  tool_geometry='a flat soft brush about a thumb wide with long pale hair and a plain wooden handle, '
+                'the tip loaded amber and translucent',
+  technique='Real varnishing. She lays the varnish on in one direction only, following the length of '
+            'the grain, and never brushes back over a stroke that has started to set — going back '
+            'drags the coat and leaves a mark that shows for the life of the instrument. Coats are '
+            'thin and many rather than thick and few. The brush is barely loaded and is drawn out to '
+            'nothing at the end of each stroke.',
+  grip='her right hand holds the brush handle like a pen with the index finger along the ferrule, her '
+       'left hand holds the violin by its neck and turns it to the light at chest height',
+  single_motion='she draws the loaded brush along the grain in one thin even stroke and lifts off at '
+                'the end, stroke after stroke across the belly',
+  first='a pale bare spruce violin belly, matt and chalky, with the grain flat and lifeless',
+  final='a deep glowing amber varnished surface with the flame in the maple and the grain of the '
+        'spruce lit up in three dimensions under the gloss',
+  byproduct='a faint smell-haze of spirit varnish and one or two stray brush hairs settle on the '
+            'bench and stay',
+  ppe='none; hands bare',
+  work_height='the violin held up by its neck in her left hand at chest height, standing square',
+  payoff='the camera eases back to reveal the whole row of finished instruments hanging from the '
+         'workshop beam, every one glowing amber, far more than the single violin she was varnishing',
+  banned='no strings, no bridge, no chin rest, no sandpaper',
+  mechanics='held, coverage, gesture',
+  place='a quiet upstairs workshop: almost nothing but the street below through the glass — a car '
+        'passing now and then, a bicycle bell, faint traffic — and the creak of the wooden floor',
+  note='⭐⭐ Chalky pale to glowing amber is a huge change and the flame in the maple appearing under '
+       'the varnish is spectacular. The quiet room is a deliberate contrast to the barbershop and café.')
+
+J(key='fly-tie', family='leather', grade='B',
+  trade='tying a fishing fly',
+  job_context='a fly tier paid to fill a shop\'s order of trout flies, tying each one on the vice '
+              'before it goes into the box',
+  tool_name='A BOBBIN HOLDER LOADED WITH TYING THREAD',
+  tool_geometry='a small sprung wire frame holding a spool of fine olive thread with a thin brass tube '
+                'at its top, hanging under its own weight from the hook',
+  technique='Real fly tying. The thread is wound in touching turns always in the same direction, and '
+            'the bobbin is allowed to hang so its own weight keeps the tension constant — that hanging '
+            'weight is the whole trick and is why a tier never grips the bobbin while wrapping. '
+            'Materials are tied in at the SAME point so the body stays slim; crowding the eye is the '
+            'error that makes a fly useless to cast.',
+  grip='her right hand walks the bobbin round the hook shank while her left thumb and forefinger pinch '
+       'the material in place, the vice standing at her chest',
+  single_motion='she walks the hanging bobbin round the hook shank in touching turns, wrap after wrap '
+                'down the body',
+  first='a bare bright hook clamped in the vice with nothing on it at all',
+  final='a finished fly with a slim tapered olive body, a soft hackle standing out all round and a '
+        'neat head, the bare hook completely dressed',
+  byproduct='trimmed ends of hackle and thread fall away onto the bench and the floor and stay',
+  ppe='none; hands bare',
+  work_height='a tying vice standing at her chest height, standing square to it',
+  payoff='the camera eases back to reveal the whole box of finished flies laid out in rows, every one '
+         'identical, far more than the single fly she was tying',
+  banned='no rod, no reel, no line, no fish',
+  mechanics='held, gesture',
+  place='a riverside cabin with the window open: water running over stones outside, birdsong, wind in '
+        'the trees, and a wooden floor creaking',
+  note='Grade B: the object is SMALL, so the camera must be close and the fly must fill the lower '
+       'third. Bare hook to a fully dressed fly is a good change if the scale reads.')
+
+J(key='glass-engrave', family='glass', grade='B',
+  trade='wheel-engraving a glass',
+  job_context='a glass engraver paid to cut a set of commissioned wine glasses for a restaurant, '
+              'engraving the pattern into each bowl',
+  tool_name='A COPPER ENGRAVING WHEEL ON A LATHE SPINDLE',
+  tool_geometry='a small flat copper disc the size of a coin spinning on a horizontal spindle, fed '
+                'with a drip of oil and abrasive, the wheel edge dark with slurry',
+  technique='Real wheel engraving. The GLASS is moved against the wheel, never the wheel against the '
+            'glass, and she works blind — the cut is happening on the far side of the glass from her '
+            'eye, so she reads it through the glass as it appears. Pressure is light and constant; '
+            'pushing harder chips the surface rather than cutting it. The wheel is dressed with '
+            'abrasive slurry and it is the slurry that cuts, not the copper.',
+  grip='both hands cradle the bowl of the glass from beneath with all the fingers spread underneath '
+       'it, presenting it up against the spinning wheel at chest height',
+  single_motion='she presses the glass up against the spinning copper wheel and draws it steadily '
+                'through, cut after cut building the pattern',
+  first='a plain clear wine glass with nothing on its bowl at all',
+  final='a deeply cut frosted pattern standing white against the clear glass all the way round the '
+        'bowl, catching the light in every facet',
+  byproduct='grey oily slurry runs off the wheel down the glass and onto the tray beneath and stays',
+  ppe='clear safety glasses',
+  work_height='a lathe spindle at her chest height, the glass presented up to it, standing square',
+  payoff='the camera eases back to reveal the whole set of engraved glasses standing on the bench, '
+         'every one carrying the same pattern, far more than the single glass she was cutting',
+  banned='no diamond burr, no sandblasting, no paint, no acid',
+  mechanics='held, wet, contact',
+  place='a small workshop: the steady hum of the lathe spindle, oil dripping into the tray, and faint '
+        'traffic through a high window',
+  note='Grade B: clear glass is hard to read. Light it against a dark background so the white frosted '
+       'cut stands out. The blind-cutting detail is the realism tell.')
+
+J(key='candle-dip', family='food-trade', grade='A',
+  trade='hand-dipping tapered candles',
+  job_context='a chandler paid to make a run of hand-dipped beeswax tapers for a shop, building each '
+              'pair up dip by dip',
+  tool_name='A WOODEN DIPPING FRAME',
+  tool_geometry='a simple wooden crossbar the width of her shoulders with pairs of wicks hanging from '
+                'it, held level in both hands, the wax on them thickening with every pass',
+  technique='Real chandlery. The wicks are lowered into the molten wax and drawn straight back out in '
+            'one smooth movement — held under for more than a second and the previous layer melts off '
+            'instead of building. Between dips she waits for the wax to go from glossy to matt, which '
+            'is the sign it has set enough to take the next layer. Dozens of dips make the taper, and '
+            'rushing makes a lumpy candle.',
+  grip='both hands hold the ends of the wooden crossbar level at chest height, wrists locked so the '
+       'wicks hang dead straight',
+  single_motion='she lowers the hanging wicks into the wax and draws them straight back out, dip after '
+                'dip, the tapers thickening each time',
+  first='thin bare white wicks hanging straight and almost invisible from the frame',
+  final='a matched row of smooth thick honey-coloured tapered candles hanging from the same frame, '
+        'even and glossy',
+  byproduct='wax drips run down each taper and drop back into the pot, and a few set on the bench and '
+            'stay',
+  ppe='none; hands bare',
+  work_height='the frame held level in both hands at chest height, standing square',
+  payoff='the camera eases back to reveal racks of finished tapers hanging the length of the room, '
+         'hundreds of them, far more than the single frame she was dipping',
+  banned='no moulds, no wicking needle, no lighter, no packaging',
+  mechanics='held, wet, gesture',
+  place='a quiet chandlery: the low roar of a burner under the wax pot, wax dripping, floorboards '
+        'creaking, and rain against a window',
+  note='⭐ Invisible thread to a thick honey taper is a big build-up change and the hyperlapse is the '
+       'perfect format for it — dozens of dips compressed. Both hands, chest height, face clear.')
+
+J(key='guitar-fret-polish', family='restoration', grade='A',
+  trade='polishing the frets of a guitar neck',
+  job_context='a guitar tech paid to set up a used guitar for resale, polishing the oxidised frets '
+              'back to mirror so the strings bend without dragging',
+  tool_name='A FRET RUBBER AND A SLOTTED STEEL FRET GUARD',
+  tool_geometry='a thin steel plate with a slot cut in it that drops over one fret to mask the wood, '
+                'and a small dark rubber block charged with abrasive held in her fingers',
+  technique='Real fret work. The guard drops over one fret at a time so the fingerboard wood is never '
+            'touched — abrasive on rosewood leaves a permanent grey scar. She works ALONG the fret, '
+            'never across it, so the polishing scratches run in the same direction the string will '
+            'move. Each fret is finished completely before the guard moves on.',
+  grip='her right hand works the rubber block along the fret with the fingers pressed on top of it, '
+       'her left hand holds the neck up at chest height and shifts the guard fret by fret',
+  single_motion='she rubs the block along the masked fret until it comes up bright, then moves the '
+                'guard down and does the next one, fret after fret',
+  first='a neck of dull grey oxidised frets, flat and lifeless against dark rosewood',
+  final='a full run of mirror-bright frets down the whole neck, each one throwing a hard line of '
+        'light, the grey completely gone',
+  byproduct='grey metal residue gathers on the guard and on her fingertips and marks the bench and stays',
+  ppe='none; hands bare',
+  work_height='a guitar neck held up in her left hand at chest height, standing square',
+  payoff='the camera eases back to reveal the whole finished guitar on the bench with every fret '
+         'gleaming down the neck, far more than the few frets she was working',
+  banned='no strings on the neck, no tuners being turned, no amplifier, no soldering iron',
+  mechanics='held, coverage, gesture',
+  place='a music shop workroom: someone testing an amplifier in the next room in short bursts, a '
+        'guitar being strummed briefly, a till, and low overlapping talk with no word ever clear',
+  note='⭐ A run of frets going from grey to mirror down a whole neck is a strongly patterned change '
+       'and the guard makes the craft legible. Music-shop ambience is distinctive.')

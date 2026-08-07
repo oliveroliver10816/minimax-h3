@@ -39,6 +39,7 @@ REQUIRED = [
     # WHY — added v4. A correct motion on a pointless object reads as slop. (H3_GROUNDWORK_0052)
     'job_context',                 # the real, named, paid job this 15 seconds is one part of
     'payoff',                      # the finished whole job, revealed in the last 1-2s
+    'ambience',                    # the sound of the PLACE, running under the work
     'mechanics',                   # WHICH physics rules bite for THIS job. Targeted, not everything.
     # THE FIVE PHASES — the format that must never be dropped
     'beat_normal_open', 'beat_hyperlapse_1', 'beat_wardrobe_adjust', 'beat_slowmo',
@@ -306,6 +307,87 @@ CASTING_BOOTMAKER = {
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
+# ⭐ CASTING ROSTER v2 — Bob, 2026-08-07: "more beautiful girls, more girls between 20-30 and more
+# between 30-40, redheads, filipino, mexican, brazilians, spanish and other nationalities, and of
+# course americans, britishers, irish girls too ... but don't drop the size and structure of the body
+# as per our default prompt ... keep changing colour of the clothes and make them prettier ...
+# don't do any over-makeup ... show them as if they are experts in their job"
+#
+# ⚠⚠ THIS BREAKS THE v14 RULE AS WRITTEN, SO THE RULE IS GENERALISED RATHER THAN DROPPED.
+# v14 said "a PALE bralette on WARM skin", from the bootmaker. But the mechanic underneath was never
+# "pale" — it was SEPARATION. Cream on olive separates; grey on pale turned furniture-strip to mush.
+# Redheads and Irish/British casting are pale, so a pale bralette on them would reproduce exactly the
+# defect the rule exists to prevent. So:
+#     WARM / olive / golden / brown skin  ->  PALE garment  (cream, ivory, oatmeal, sand, blush)
+#     FAIR / pale / freckled skin         ->  DEEP SATURATED garment (forest, burgundy, teal, rust)
+# Every entry below carries a garment already chosen for contrast against that specific skin.
+CONTRAST_RULE = ("The bralette colour must separate clearly from her skin tone: a pale garment on warm "
+                 "or olive skin, a deep saturated garment on fair or freckled skin. Her upper body must "
+                 "never blend into her own top.")
+
+# Body is UNCHANGED — BUST + BUILD_DEFAULTS[0] still govern, exactly as Bob instructed.
+# What varies here is nationality, age band, hair and garment colour only.
+FACE = ("Her face is bare and natural: clean skin with its own texture and colour, no heavy makeup, no "
+        "drawn or filled brows, no false lashes, no contouring, no lipstick and no gloss. She may be "
+        "flushed from the work with damp hair at her temples. She is genuinely beautiful in an "
+        "unstyled, un-retouched way, and she looks like someone who does this job every day: calm, "
+        "focused, unhurried, absolutely certain of what her hands are doing.")
+
+# 24 women. Age bands deliberately split across 20s and 30s as Bob asked.
+# (nationality/age/skin, hair, bralette chosen for contrast)
+ROSTER = [
+ # ── warm / olive / golden / brown skin -> PALE garment ──
+ ("Filipina, mid twenties, warm golden-brown skin", "black hair in a high sleek bun", "a cream bralette"),
+ ("Mexican, late twenties, warm brown skin", "dark hair in a low coiled knot", "an ivory bralette"),
+ ("Brazilian, early thirties, warm golden-brown skin", "dark curls gathered up into a loose topknot", "a pale oatmeal bralette"),
+ ("Spanish, mid twenties, golden olive skin", "dark chestnut hair in a low chignon", "a soft blush bralette"),
+ ("Italian, early thirties, olive skin", "dark hair in a low knot with strands loose at the temple", "a bone-white bralette"),
+ ("Greek, late twenties, warm olive skin", "near-black hair in a smooth low bun", "a pale sand bralette"),
+ ("Portuguese, mid thirties, warm olive skin", "dark hair in a soft twist with tendrils at the ears", "a milky off-white bralette"),
+ ("Colombian, mid twenties, warm brown skin", "black hair in a high tight bun", "a pale champagne bralette"),
+ ("Turkish, mid thirties, warm olive skin", "dark brown hair pinned up in a loose chignon", "a pale buttermilk bralette"),
+ ("Filipina, early thirties, warm golden skin", "black hair in a low centre-parted knot", "a soft ecru bralette"),
+ ("Mexican, mid thirties, warm brown skin", "dark hair in a braided crown pinned close", "a pale linen-white bralette"),
+ ("Brazilian, late twenties, deep golden-brown skin", "dark coiled hair gathered high off the neck", "a pale stone bralette"),
+ # ── fair / pale / freckled skin -> DEEP SATURATED garment ──
+ ("Irish, mid twenties, very fair freckled skin", "copper-red hair twisted up into a claw clip", "a deep forest-green bralette"),
+ ("Irish, early thirties, pale freckled skin", "dark auburn hair in a low knot", "a burgundy bralette"),
+ ("Scottish, late twenties, pale skin", "bright ginger hair in a high bun with loose strands", "a deep teal bralette"),
+ ("British, mid twenties, fair skin", "strawberry-blonde hair pinned up in a soft twist", "a rust-orange bralette"),
+ ("British, mid thirties, fair skin", "ash-brown hair in a smooth low bun", "a deep plum bralette"),
+ ("American, late twenties, fair freckled skin", "auburn hair in a loose low chignon", "a dark olive bralette"),
+ ("American, early thirties, light tan skin", "honey-blonde hair in a low knot", "a deep navy bralette"),
+ ("Dutch, mid twenties, pale skin", "strawberry-blonde hair in a high knot", "a deep rust bralette"),
+ ("Polish, early thirties, fair skin", "ash-blonde hair in a low twisted bun", "a dark emerald bralette"),
+ ("Australian, late twenties, lightly tanned freckled skin", "sun-bleached copper hair in a topknot", "a deep indigo bralette"),
+ ("Canadian, mid thirties, fair skin", "dark red hair in a low coiled knot", "a deep bottle-green bralette"),
+ ("Argentinian, mid twenties, warm olive skin", "dark hair in a sleek low ponytail knot", "a pale ivory-grey bralette"),
+]
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# ⭐ AMBIENCE — Bob, 2026-08-07: "lets also try to make some background noise about people talking if
+# the environment is such, or if she's like in a ship, then sound of waters, if she's in a roadside
+# workshop, then vehicle sounds etc. this will make it MORE NATURAL. Everything has to be well thought
+# according to the place and environment!!"
+#
+# ⚠ THE TRAP: H3 renders speech from the <d> tag. Ask for "people talking" and it will try to SAY
+# something, and unscripted speech comes out as gibberish — the defect that killed the opening line of
+# H3_DETAILER_0048. So background voices are specified as DELIBERATELY UNINTELLIGIBLE: far off,
+# overlapping, no word ever clear. That is both what a real room sounds like and what keeps H3 out of
+# the gibberish failure mode.
+AMBIENCE_RULE = ("The place has its own sound and it runs UNDER the work for the whole clip, quieter "
+                 "than the tool but always there, so the room sounds like somewhere real rather than a "
+                 "recording booth. ⚠ Any human voices in the background are DISTANT, OVERLAPPING AND "
+                 "COMPLETELY UNINTELLIGIBLE — a murmur with no word ever clear, never a line of dialogue, "
+                 "never a voice close to the lens, and nobody is ever seen. The ambience matches the "
+                 "place exactly: a harbour has water against a hull and gulls and halyards; a roadside "
+                 "workshop has traffic passing and a horn and a radio two doors down; a shop has "
+                 "overlapping customer murmur and a door bell; a quiet studio has almost nothing but "
+                 "the street through the glass.")
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
 # ⭐⭐ TARGETED MECHANICS — Bob, 2026-08-06 (late):
 #   "I don't think that we need to give all prompts SO MANY DETAILS, but we need to understand what
 #    mechanics to exactly target and how to get just fucking AWESOME output!!"
@@ -514,8 +596,9 @@ def render_json(s):
     validate(s)
     import json as _json
     doc = {
-        "subject": {k: s[k] for k in ('ethnicity_age','build','hair','wardrobe_top','wardrobe_bottom',
+        "subject": {**{k: s[k] for k in ('ethnicity_age','build','hair','wardrobe_top','wardrobe_bottom',
                                       'footwear','ppe','lock')},
+                    "face": FACE},
         "hard_rules": {"legwear": NO_PANTS, "body": NOT_CURVY, "bust_and_top": BUST, "framing": SCALE,
                        "head_must_be_in_frame": HEAD_IN_FRAME, "posture": UPRIGHT,
                        "tool_is_one_object": TOOL_LOCK,
@@ -546,7 +629,9 @@ def render_json(s):
         "dialogue": s.get('dialogue', ''),
     }
     return (_json.dumps(doc, indent=1, ensure_ascii=False)
-            + f"\n\n|| overall_soundscape: {s['soundscape']} || non_diegetic_music: N/A")
+            + f"\n\n|| overall_soundscape: {s['soundscape']}"
+            + f" || background_ambience_of_the_place: {s['ambience']} {AMBIENCE_RULE}"
+            + " || non_diegetic_music: N/A")
 
 
 def validate(s):
@@ -635,6 +720,7 @@ def render(s):
     keep = "(unchanged: sports bra, very short shorts, bare legs)"
     return (
 f"subject_definitions: <Subject 1> — {s['ethnicity_age']} {s['build']} {NOT_CURVY} {BUST} {s['hair']} "
+f"{FACE} "
 f"SHE WEARS: {wardrobe}. {BRA_READ} {NO_PANTS} PPE: {s['ppe']} Lock: {s['lock']}.\n\n"
 f"summary: {s['summary']}\n\n"
 f"retention_analysis: <Subject 1> ([Shot 1]): fully_preserved — identity, {s['lock']}, and her bare legs, "
@@ -675,7 +761,9 @@ f"BYPRODUCT: {s['byproduct']}\nON HER: {s['contamination']}\n"
 + "ALWAYS TRUE: " + " ".join(ALWAYS) + "\n"
 + ("".join(MECHANICS[k][1] + "\n" for k in _mech(s)))
 + f"{NO_TEXT} {PHONE} {CLOSING}"
-f" || overall_soundscape: {s['soundscape']} || non_diegetic_music: N/A")
+f" || overall_soundscape: {s['soundscape']}"
+f" || background_ambience_of_the_place: {s['ambience']} {AMBIENCE_RULE}"
+f" || non_diegetic_music: N/A")
 
 
 if __name__ == '__main__':
