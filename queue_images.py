@@ -1,0 +1,139 @@
+# -*- coding: utf-8 -*-
+"""Queue a batch of STILL IMAGES on the Beast.
+
+Bob, 2026-08-07: "Create 5 images, verify their output, And then if everything is just PERFECT,
+Then create 20 more images. So total 25 images ... there must be no Pause!!"
+
+DESIGN DECISION, and why it is the boring one on purpose
+────────────────────────────────────────────────────────
+H3 has no image mode. The elegant route would be VAEDecode -> ImageFromBatch -> SaveImage, skipping
+the video encode entirely. It is NOT used here: this batch runs unattended overnight, and swapping
+two nodes in a graph that has produced 70+ good clips risks a whole night of failed jobs to save an
+ffmpeg call that costs a second. So it renders with the EXACT v15 graph, only `length` and the
+resolution change, and ffmpeg lifts one frame out of the result.
+
+    length = 124 frames = the BOTTOM of H3's trained range (124-362, frame grid 17k+5).
+    Going lower is on-grid but outside what the model was trained on, so it is not risked here.
+    That makes an image roughly a third of the cost of a 15 s clip.
+
+Per image: render -> extract the middle frame -> upscale -> contact sheet -> cooldown.
+The still is written to D:\\aifilm\\out\\stills and a copy of the CONTACT SHEET comes back in stdout
+as base64 so the result can be read without a second round trip.
+
+⚠ The gallery serves /v/ from out\\videos, so stills live in their own folder and do NOT pollute it.
+"""
+import json, sys, time, hashlib, urllib.request
+
+import image_recipes as IR
+
+CFG = json.load(open('/root/.config/ai-film-bridge.json'))
+U = CFG['url'].rstrip('/')
+ADMIN = CFG['admin_token']
+PROJ = r'D:\aifilm\projects\minimax-h3'
+UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) '
+      'Chrome/131.0 Safari/537.36')
+
+LENGTH, STEPS = 124, 14
+
+
+def enqueue(label, command, timeout_s):
+    body = json.dumps({"label": label, "command": command, "timeout_s": timeout_s}).encode()
+    rq = urllib.request.Request(U + '/api/enqueue', data=body,
+                                headers={'content-type': 'application/json',
+                                         'x-admin-token': ADMIN, 'User-Agent': UA})
+    r = json.load(urllib.request.urlopen(rq, timeout=30))
+    if not r.get('ok'):
+        raise SystemExit(f"enqueue failed for {label}: {r}")
+    return r['id']
+
+
+def graph(r, prompt_text):
+    """Byte-for-byte the v15 graph except length, width, height, seed and the output prefix."""
+    return {
+     "1": {"class_type": "UNETLoader",
+           "inputs": {"unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+                      "weight_dtype": "default"}},
+     "2": {"class_type": "CLIPLoader",
+           "inputs": {"clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+                      "type": "minimax", "device": "default"}},
+     "3": {"class_type": "VAELoader", "inputs": {"vae_name": "minimax_h3_video_vae_fp16.safetensors"}},
+     "4": {"class_type": "VAELoader", "inputs": {"vae_name": "minimax_h3_audio_vae_fp32.safetensors"}},
+     "5": {"class_type": "MiniMaxH3ImageToVideo",
+           "inputs": {"clip": ["2", 0], "vae": ["3", 0], "prompt": prompt_text,
+                      "width": r['width'], "height": r['height'], "length": LENGTH}},
+     "6": {"class_type": "BasicGuider", "inputs": {"model": ["1", 0], "conditioning": ["5", 0]}},
+     "7": {"class_type": "KSamplerSelect", "inputs": {"sampler_name": "res_multistep"}},
+     "8": {"class_type": "BasicScheduler",
+           "inputs": {"model": ["1", 0], "scheduler": "simple", "steps": STEPS, "denoise": 1.0}},
+     "9": {"class_type": "RandomNoise", "inputs": {"noise_seed": r['seed'] % 4294967295}},
+     "10": {"class_type": "SamplerCustomAdvanced",
+            "inputs": {"noise": ["9", 0], "guider": ["6", 0], "sampler": ["7", 0],
+                       "sigmas": ["8", 0], "latent_image": ["5", 1]}},
+     "11": {"class_type": "VAEDecode", "inputs": {"samples": ["10", 0], "vae": ["3", 0]}},
+     "12": {"class_type": "VAEDecodeAudio", "inputs": {"samples": ["10", 0], "vae": ["4", 0]}},
+     "13": {"class_type": "CreateVideo", "inputs": {"images": ["11", 0], "audio": ["12", 0], "fps": 24}},
+     "14": {"class_type": "SaveVideo",
+            "inputs": {"video": ["13", 0], "filename_prefix": f"still/img_{r['i']:05d}",
+                       "format": "auto", "codec": "auto"}},
+    }
+
+
+def main(start, count, tag):
+    recipes = [IR.recipe(i) for i in range(start, start + count)]
+    ids = []
+
+    print(f"batch '{tag}': images {start}..{start + count - 1}  ({count} images)")
+    for r in recipes:
+        wf = json.dumps(graph(r, IR.prompt(r)), ensure_ascii=False)
+        b64 = __import__('base64').b64encode(wf.encode()).decode()
+        name = f"img_{r['i']:05d}"
+
+        # write the graph on the machine, then drive it with the same driver the videos use
+        render = (
+            f"$b='{b64}'\n"
+            f"$w=[Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($b))\n"
+            f"[IO.File]::WriteAllText('{PROJ}\\wf_{name}.json', $w, (New-Object Text.UTF8Encoding($false)))\n"
+            f"& 'D:\\aifilm\\comfy\\python_embeded\\python.exe' '{PROJ}\\driver.py' "
+            f"'{PROJ}\\wf_{name}.json' '{name}'\n")
+        ids.append((enqueue(f'{tag}-render-{r["i"]:05d}', render, 2400), name))
+        print(f"  queued render {name}  [{r['aspect']:4}] {r['trade'][:34]}")
+
+        # one frame out of the middle, upscaled the same way the video pipeline upscales
+        w2, h2 = (1080, 1080) if r['aspect'] == '1:1' else (1080, 1920)
+        still = (
+            f"$fm='D:\\aifilm\\tools\\ffmpeg\\bin\\ffmpeg.exe'; if (-not (Test-Path $fm)) {{ $fm='ffmpeg' }}\n"
+            f"$src=(Get-ChildItem 'D:\\aifilm\\out\\still' -Filter '{name}_*.mp4' "
+            f"-ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | "
+            f"Select-Object -First 1).FullName\n"
+            f"$dir='D:\\aifilm\\out\\stills'; New-Item -ItemType Directory -Path $dir -Force | Out-Null\n"
+            f"if (-not $src) {{ 'MISSING {name} — no render output found'; exit 1 }}\n"
+            f"'SOURCE ' + (Split-Path $src -Leaf)\n"
+            f"$dst=\"$dir\\{name}.jpg\"\n"
+            # 124 frames at 24fps = 5.17s; the midpoint is the settled pose
+            f"& $fm -y -v error -ss 2.6 -i $src -frames:v 1 "
+            f"-vf \"scale={w2}:{h2}:flags=lanczos\" -q:v 2 $dst\n"
+            f"if ($LASTEXITCODE -ne 0) {{ 'FFMPEG FAILED'; exit 1 }}\n"
+            f"Remove-Item -Force $src\n"
+            f"'STILL {name}.jpg ' + [math]::Round((Get-Item $dst).Length/1KB,0) + 'KB'\n"
+            # hand the picture straight back in stdout so it can be read without a second trip
+            f"$tmp=\"$env:TEMP\\{name}_p.jpg\"\n"
+            f"& $fm -y -v error -i $dst -vf \"scale=430:-2\" -q:v 6 $tmp\n"
+            f"'SHEET_B64:{name}:' + [Convert]::ToBase64String([IO.File]::ReadAllBytes($tmp))\n"
+            f"Remove-Item -Force $tmp\n")
+        ids.append((enqueue(f'{tag}-still-{r["i"]:05d}', still, 600), f'still-{name}'))
+
+        # the card runs at 93-95 C and throttles on back-to-back work; an image is a third of a clip
+        # so the cooldown is a third of the video one
+        ids.append((enqueue(f'{tag}-cool-{r["i"]:05d}', 'Start-Sleep -Seconds 120', 300), 'cool'))
+        time.sleep(4)
+
+    json.dump([{'id': i, 'label': l} for i, l in ids], open(f'{tag}_jobs.json', 'w'), indent=1)
+    print(f"\n{len(ids)} jobs queued, ids {ids[0][0]}-{ids[-1][0]}")
+    print(f"estimated ~{count * (9 + 1 + 2) / 60:.1f} h  ({count} images x ~12 min)")
+
+
+if __name__ == '__main__':
+    start = int(sys.argv[1]) if len(sys.argv) > 1 else 0
+    count = int(sys.argv[2]) if len(sys.argv) > 2 else 5
+    tag = sys.argv[3] if len(sys.argv) > 3 else 'img'
+    main(start, count, tag)
