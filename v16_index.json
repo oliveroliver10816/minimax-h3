@@ -1,0 +1,62 @@
+[
+ {
+  "key": "pointing-repoint",
+  "wf": "wf_v16_pointing-repoint.json",
+  "seed": 29898,
+  "prompt_chars": 15784
+ },
+ {
+  "key": "render-float",
+  "wf": "wf_v16_render-float.json",
+  "seed": 78137,
+  "prompt_chars": 14998
+ },
+ {
+  "key": "screed-level",
+  "wf": "wf_v16_screed-level.json",
+  "seed": 90826,
+  "prompt_chars": 15646
+ },
+ {
+  "key": "plaster-skim",
+  "wf": "wf_v16_plaster-skim.json",
+  "seed": 14457,
+  "prompt_chars": 14749
+ },
+ {
+  "key": "rust-strip",
+  "wf": "wf_v16_rust-strip.json",
+  "seed": 21206,
+  "prompt_chars": 15154
+ },
+ {
+  "key": "floor-sand",
+  "wf": "wf_v16_floor-sand.json",
+  "seed": 78287,
+  "prompt_chars": 15320
+ },
+ {
+  "key": "lead-dress",
+  "wf": "wf_v16_lead-dress.json",
+  "seed": 77753,
+  "prompt_chars": 15244
+ },
+ {
+  "key": "hedge-trim",
+  "wf": "wf_v16_hedge-trim.json",
+  "seed": 54885,
+  "prompt_chars": 15175
+ },
+ {
+  "key": "patina-brass",
+  "wf": "wf_v16_patina-brass.json",
+  "seed": 70225,
+  "prompt_chars": 14364
+ },
+ {
+  "key": "upholstery-tack",
+  "wf": "wf_v16_upholstery-tack.json",
+  "seed": 64217,
+  "prompt_chars": 14938
+ }
+]

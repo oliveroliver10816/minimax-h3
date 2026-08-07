@@ -91,7 +91,8 @@ J(key='pointing-repoint', family='masonry', grade='A',
   ppe='a pair of close-fitting grey nitrile-dipped gloves, because lime mortar burns bare skin',
   work_height='a wall face at her chest height, standing square to it on a scaffold board',
   payoff='the camera eases back to show the whole elevation repointed, course after course of crisp pale '
-         'joints running the full width of the wall, many times the area of the small patch she was on',
+         'joints running the full width of the wall — far more area finished than the small patch she '
+         'was on, the complete elevation rather than the section',
   banned='no tiles, no paint tins, no plasterboard — this is the pointing stage and nothing later exists',
   place='a residential street: traffic passing at the end of the road, a scaffold pole ringing when knocked, a radio on another scaffold lift, and the distant overlapping murmur of the crew above with no word ever clear',
   note='STRONG. Grey-on-red is a big colour change and the joint grid makes progress legible frame to '
@@ -185,6 +186,7 @@ J(key='screed-level', family='masonry', grade='A',
          'wall, a whole room of finished floor rather than one bay',
   banned='no tiles, no adhesive, no notched trowel, no underlay',
   place='a bare new-build interior with a hard concrete echo: a mixer running in the next bay, boots on grit, and voices two rooms away with no word ever clear',
+  mechanics='coverage, contact, gesture',
   note='PROVEN — H3_SCREEDER_0043 is one of the best clips shot. ⚠ It is also the clip that produced the '
        'SCALE rule: the camera pulled back down the bay until she was unreadable. Keep her close.')
 
@@ -630,6 +632,7 @@ J(key='rust-strip', family='automotive', grade='A',
          'clean, the complete body rather than the one wing',
   banned='no primer, no paint, no filler, no polish',
   place='a restoration workshop: an air compressor cycling, a hammer working on another car somewhere behind, and a radio between the two',
+  mechanics='coverage, tool, gesture',
   note='PROVEN in v10. Orange to silver is one of the biggest colour flips available. The rust plume is '
        'genuinely cinematic. Strong candidate for the restoration series.')
 
@@ -830,9 +833,10 @@ J(key='floor-sand', family='flooring', grade='A',
   work_height='⚠ SPECIAL CASE like screeding: the handle bar sits at her waist and she walks upright '
               'behind the machine, back straight, so a floor job still passes law 4',
   payoff='the camera eases back to reveal the whole room of boards sanded pale and even from wall to '
-         'wall, an entire floor finished',
+         'wall — far more area finished than the run she was on, an entire floor rather than the strip',
   banned='no varnish, no brush, no edging sander, no carpet',
   place="an emptied Victorian front room: a hard bright echo off bare walls, the drum machine's rising and falling load, and traffic through a sash window",
+  mechanics='coverage, contact, gesture',
   note='⭐ STRONG. Dark to pale across a whole floor is an enormous change and the machine is worked '
        'standing upright. One of the best law-4-compatible floor jobs.')
 
@@ -893,9 +897,10 @@ J(key='lead-dress', family='roofing', grade='A',
   ppe='heavy gloves — lead is worked gloved',
   work_height='a chimney stack at her chest, standing to it on a flat roof',
   payoff='the camera eases back to reveal the whole stack flashed all the way round and the finished '
-         'roof running away from it, the complete job',
+         'roof running away from it — far more than the one bay she was dressing, the complete job',
   banned='no mortar, no sealant gun, no tiles being laid',
   place="a rooftop: wind across the slates, pigeons, a distant siren, the whole town's traffic as a soft floor of sound far below",
+  mechanics='contact, sound, gesture',
   note='⭐ UNDERRATED. Lead going from a stiff flat sheet to something that follows every contour is a '
        'genuinely remarkable transformation, and the boxwood tool is visually unusual.')
 
@@ -1012,9 +1017,10 @@ J(key='hedge-trim', family='groundwork', grade='A',
   ppe='clear safety glasses, ear defenders, heavy gloves',
   work_height='a hedge face from her waist to above her head, standing to it',
   payoff='the camera eases back to reveal the entire hedge run cut flat and square from one end to the '
-         'other, hundreds of feet of it finished',
+         'other, hundreds of feet finished rather than the section she was on',
   banned='no rake, no barrow, no shears, no ladder',
   place='a country garden: birdsong under the machine, wind in the hedge itself, a dog barking two fields away, and gravel underfoot',
+  mechanics='debris, coverage, gesture',
   note='PROVEN in v8. Ragged-to-geometric is a strong form change and the flying clippings read '
        'beautifully in backlight.')
 
@@ -1389,9 +1395,10 @@ J(key='upholstery-tack', family='upholstery', grade='A',
   ppe='none; hands bare',
   work_height='a chair frame on a trestle at her waist, standing to it',
   payoff='the camera eases back to reveal the full set of chairs recovered and lined up, every seat '
-         'drum-tight, the complete set',
+         'drum-tight — far more than the one frame she was working, the complete set',
   banned='no staple gun, no foam being cut, no sewing machine',
   place='a small upholstery shop: a sewing machine running in bursts behind her, a radio, and the street door going now and then',
+  mechanics='contact, sound, gesture',
   note='⭐ Slack-to-taut is a real, satisfying form change and the strain in the pulling hand sells the '
        'physical effort. Standing, close, cheap set.')
 
