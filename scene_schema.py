@@ -246,6 +246,66 @@ GESTURE_REAL = ("ANY GESTURE SHE MAKES IS ONE COMPLETE PHYSICALLY-MOTIVATED ACTI
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
+# ⭐⭐ LAW 5 — THE WORK IS HELD IN HER HANDS. Bob, 2026-08-07, on H3_BOOTMAKER_0055:
+#   "I want women like the bootmaker, check the description and output of women in bootmaker video"
+#
+# MEASURED across three clips of the SAME batch, same BUST block, same bralette rule:
+#   shoe-shine       work HELD UP at chest, camera square + frontal, front-lit -> face and bust read
+#                    in nearly every frame. The clip he wants more of.
+#   furniture-strip  work FLAT ON A BENCH she leans over, camera in profile, side/back window ->
+#                    she is a silhouette, her face is rarely readable.
+#   pressure-wash    work ON THE GROUND over a large area -> the camera retreats and she renders about
+#                    a quarter of the frame height with no readable face at all. This is the
+#                    H3_SCREEDER_0043 defect returning on any large fixed surface.
+#
+# So this is a JOB-SELECTION law, like law 4, not a framing preference. A job whose work is a large
+# fixed surface pulls the camera back no matter what SCALE says. A job whose work is HELD keeps her
+# square, upright, close, and lit from the front.
+HELD_WORK = ("THE WORK IS HELD IN HER HANDS AND WORKED AT CHEST HEIGHT, not lying on a bench she leans "
+             "over and not spread across a surface in front of her. She stands SQUARE TO THE LENS with "
+             "her shoulders parallel to the camera and her face up, holding the piece she is working on "
+             "raised in front of her chest so that her face, her upper body and the work are all in the "
+             "same frame at the same time. The camera stays close and frontal and never falls to her "
+             "side or behind her.")
+
+# The casting that produced H3_BOOTMAKER_0055, as a reusable preset rather than a lucky accident.
+# ⚠ Pale garment on warm skin is doing real work: cream on olive separates, grey on pale does not.
+CASTING_BOOTMAKER = {
+    'skin': ["Italian, early thirties, olive skin",
+             "Greek, late twenties, warm olive skin",
+             "Lebanese, early thirties, warm olive skin",
+             "Spanish, late twenties, golden olive skin",
+             "Portuguese, early thirties, warm olive skin",
+             "Turkish, late twenties, warm olive skin",
+             "Brazilian, early thirties, warm golden-brown skin",
+             "Argentinian, late twenties, warm olive skin",
+             "Israeli, early thirties, olive skin",
+             "Croatian, late twenties, warm olive skin"],
+    # hair is ALWAYS up and off the face — the bootmaker's low knot is why her face reads every frame
+    'hair': ["dark hair in a low knot with a few strands loose at the temple",
+             "dark hair twisted into a smooth low bun at the nape",
+             "near-black hair in a high sleek bun with a soft hairline",
+             "dark brown hair pinned up in a loose chignon with loose strands at the ears",
+             "black hair in a low coiled knot held with a single pin",
+             "dark hair swept up into a soft twist with tendrils at the temples",
+             "dark chestnut hair in a low knot with a centre parting",
+             "black hair gathered into a low bun with a few loose waves at the front",
+             "dark hair in a smooth low knot, centre-parted and off the face",
+             "deep brown hair in a loose low bun with strands escaping at the neck"],
+    # PALE against warm skin. This is the contrast that made the bootmaker read.
+    'top': ["a cream bralette", "an ivory bralette", "a pale oatmeal bralette",
+            "a soft blush bralette", "a bone-white bralette", "a pale sand bralette",
+            "a milky off-white bralette", "a pale champagne bralette",
+            "a light stone-grey bralette", "a pale buttermilk bralette"],
+    'light': "a small window with soft low light DIRECTLY IN FRONT OF HER, lighting her face and chest "
+             "evenly with no hard shadow across her features",
+    'framing': "she fills two thirds of the frame standing square to the lens, with the work held up in "
+               "front of her chest in the lower third; her whole head is in shot with clear space above "
+               "her hair and her face is readable in almost every frame",
+}
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
 # ⭐⭐ TARGETED MECHANICS — Bob, 2026-08-06 (late):
 #   "I don't think that we need to give all prompts SO MANY DETAILS, but we need to understand what
 #    mechanics to exactly target and how to get just fucking AWESOME output!!"
@@ -282,6 +342,7 @@ MECHANICS = {
     'coverage': ("the treated area must visibly grow",     COVERAGE),
     'wet':      ("liquid is involved",                     WET_LOGIC),
     'gesture':  ("the wardrobe beat must land",            GESTURE_REAL),
+    'held':     ("the work is held, not lying down",       HELD_WORK),
 }
 
 

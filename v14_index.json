@@ -1,0 +1,62 @@
+[
+ {
+  "key": "silver-polish",
+  "wf": "wf_v14_silver-polish.json",
+  "seed": 33509,
+  "prompt_chars": 14924
+ },
+ {
+  "key": "brass-bell",
+  "wf": "wf_v14_brass-bell.json",
+  "seed": 77005,
+  "prompt_chars": 14644
+ },
+ {
+  "key": "gold-leaf",
+  "wf": "wf_v14_gold-leaf.json",
+  "seed": 1236,
+  "prompt_chars": 14492
+ },
+ {
+  "key": "hat-block",
+  "wf": "wf_v14_hat-block.json",
+  "seed": 32783,
+  "prompt_chars": 14740
+ },
+ {
+  "key": "knife-sharpen",
+  "wf": "wf_v14_knife-sharpen.json",
+  "seed": 51541,
+  "prompt_chars": 15141
+ },
+ {
+  "key": "sole-trim",
+  "wf": "wf_v14_sole-trim.json",
+  "seed": 57818,
+  "prompt_chars": 14645
+ },
+ {
+  "key": "saddle-stitch",
+  "wf": "wf_v14_saddle-stitch.json",
+  "seed": 39144,
+  "prompt_chars": 14235
+ },
+ {
+  "key": "copper-planish",
+  "wf": "wf_v14_copper-planish.json",
+  "seed": 87434,
+  "prompt_chars": 15123
+ },
+ {
+  "key": "leather-burnish",
+  "wf": "wf_v14_leather-burnish.json",
+  "seed": 78731,
+  "prompt_chars": 14225
+ },
+ {
+  "key": "spoon-carve",
+  "wf": "wf_v14_spoon-carve.json",
+  "seed": 89124,
+  "prompt_chars": 14665
+ }
+]

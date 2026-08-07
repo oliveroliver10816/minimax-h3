@@ -1,0 +1,130 @@
+[
+ {
+  "id": 420,
+  "label": "v14-precheck"
+ },
+ {
+  "id": 421,
+  "label": "v14-silver-polish"
+ },
+ {
+  "id": 422,
+  "label": "qa13-silver-polish"
+ },
+ {
+  "id": 423,
+  "label": "cool-silver-polish"
+ },
+ {
+  "id": 424,
+  "label": "v14-brass-bell"
+ },
+ {
+  "id": 425,
+  "label": "qa13-brass-bell"
+ },
+ {
+  "id": 426,
+  "label": "cool-brass-bell"
+ },
+ {
+  "id": 427,
+  "label": "v14-gold-leaf"
+ },
+ {
+  "id": 428,
+  "label": "qa13-gold-leaf"
+ },
+ {
+  "id": 429,
+  "label": "cool-gold-leaf"
+ },
+ {
+  "id": 430,
+  "label": "v14-hat-block"
+ },
+ {
+  "id": 431,
+  "label": "qa13-hat-block"
+ },
+ {
+  "id": 432,
+  "label": "cool-hat-block"
+ },
+ {
+  "id": 433,
+  "label": "v14-knife-sharpen"
+ },
+ {
+  "id": 434,
+  "label": "qa13-knife-sharpen"
+ },
+ {
+  "id": 435,
+  "label": "cool-knife-sharpen"
+ },
+ {
+  "id": 436,
+  "label": "v14-sole-trim"
+ },
+ {
+  "id": 437,
+  "label": "qa13-sole-trim"
+ },
+ {
+  "id": 438,
+  "label": "cool-sole-trim"
+ },
+ {
+  "id": 439,
+  "label": "v14-saddle-stitch"
+ },
+ {
+  "id": 440,
+  "label": "qa13-saddle-stitch"
+ },
+ {
+  "id": 441,
+  "label": "cool-saddle-stitch"
+ },
+ {
+  "id": 442,
+  "label": "v14-copper-planish"
+ },
+ {
+  "id": 443,
+  "label": "qa13-copper-planish"
+ },
+ {
+  "id": 444,
+  "label": "cool-copper-planish"
+ },
+ {
+  "id": 445,
+  "label": "v14-leather-burnish"
+ },
+ {
+  "id": 446,
+  "label": "qa13-leather-burnish"
+ },
+ {
+  "id": 447,
+  "label": "cool-leather-burnish"
+ },
+ {
+  "id": 448,
+  "label": "v14-spoon-carve"
+ },
+ {
+  "id": 449,
+  "label": "qa13-spoon-carve"
+ },
+ {
+  "id": 450,
+  "label": "cool-spoon-carve"
+ },
+ {
+  "id": 451,
+  "label": "v14-process"
+ }
+]

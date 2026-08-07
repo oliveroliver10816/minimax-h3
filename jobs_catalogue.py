@@ -1264,10 +1264,11 @@ J(key='leather-burnish', family='leather', grade='A',
   final='a hard glassy dark-burnished edge running the whole length of the belt, smooth and shining',
   byproduct='a little gum and fibre dust gathers along the edge and on the bench and stays',
   ppe='none; hands bare',
-  work_height='a bench at her waist, standing to it',
+  work_height='the strap held up taut between her hands at chest height over the bench, standing square',
   payoff='the camera eases back to reveal the whole run of belts finished and laid out on the bench, '
-         'every edge burnished dark, the complete order',
+         'every edge burnished dark, far more than the single strap she was working',
   banned='no dye, no buckle, no stitching pony, no knife',
+  mechanics='held, coverage, gesture',
   note='⭐ Beautiful, small, tactile, standing, and the change is dramatic in close-up. Pale furry to '
        'dark glassy is a genuine transformation.')
 
@@ -1444,3 +1445,351 @@ J(key='demo-sledge', family='masonry', grade='A',
        'outright, and the mask now stays ON. (3) SHE HIT EMPTY AIR AND THE SAME IMPACT SOUND PLAYED. '
        'He also noted there was NO HYPERLAPSE in that clip. ⭐ He liked the hammer hits and the falling '
        'pieces — "the hammer hitting and wall pieces falling look great" — so the job stays.')
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# ⭐⭐ HELD-WORK BENCH TRADES — added 2026-08-07 after H3_BOOTMAKER_0055.
+# Every job below is worked with the piece HELD UP IN HER HANDS at chest height, which is the
+# framing that made the bootmaker clip work (LAW 5, see scene_schema.HELD_WORK). Compare with
+# pressure-wash, where the work is a large fixed surface and the camera retreats until she is a
+# quarter of the frame with no readable face.
+# ═══════════════════════════════════════════════════════════════════════════════
+
+J(key='silver-polish', family='restoration', grade='A',
+  trade='polishing a tarnished silver teapot',
+  job_context='a silversmith paid to bring a family teapot back for a customer before an anniversary, '
+              'taking off decades of black tarnish',
+  tool_name='A SOFT POLISHING CLOTH CHARGED WITH SILVER ROUGE',
+  tool_geometry='a folded square of soft dark cloth, the working face already loaded pink-grey with '
+                'rouge, held over the pads of her fingers',
+  technique='Real silver practice. She works in small straight overlapping strokes following the shape '
+            'of the piece, never circles, because circles leave a swirl that catches the light on a '
+            'curved surface. The cloth blackens as the tarnish transfers — that blackening IS the '
+            'progress indicator. Raised decoration is worked last and lightly, so the dark stays in '
+            'the recesses where it belongs and the highlights come up bright.',
+  grip='her right hand holds the charged cloth over her fingertips with the thumb behind it, her left '
+       'hand cradles the teapot by its foot and turns it steadily against the cloth — the piece is '
+       'held up in front of her chest the whole time',
+  single_motion='she works the rouge cloth in short straight strokes over the silver, turning the pot '
+                'in her other hand as the bright region spreads',
+  first='a teapot almost black with tarnish, dull and dead, with no reflection anywhere on it',
+  final='a fully bright mirror-polished silver teapot reflecting the window and her own face, the '
+        'black gone from every raised surface',
+  byproduct='the cloth face turns from pink-grey to jet black as the tarnish lifts, and black smudges '
+            'mark her fingertips and stay',
+  ppe='none; hands bare',
+  work_height='the teapot held up in her hands in front of her chest, standing square',
+  payoff='the camera eases back to reveal the whole tea service polished and set out on the bench — '
+         'pot, jug, sugar bowl and tray all mirror bright, far more finished than the one pot she was '
+         'holding, the complete set rather than the single piece',
+  banned='no lacquer, no dip solution, no wire wool, no machine buffer',
+  mechanics='held, coverage, gesture',
+  note='⭐⭐ THE STRONGEST HELD-WORK JOB IN THE CATALOGUE. Black to mirror is the biggest colour flip '
+       'available, her reflection appears in the metal, and the cloth blackening gives the hyperlapse '
+       'something to show. Bootmaker framing exactly.')
+
+J(key='copper-planish', family='metalwork', grade='A',
+  trade='planishing a copper bowl smooth',
+  job_context='a coppersmith paid to raise a set of copper serving bowls for a restaurant, planishing '
+              'the hammer marks out of each one',
+  tool_name='A PLANISHING HAMMER, WORKED OVER A STEEL STAKE',
+  tool_geometry='a light hammer with a highly polished slightly domed round face and a slim springy '
+                'handle; the stake is a smooth mushroom-shaped steel head standing up from the bench',
+  technique='Real planishing practice. The bowl is held against the stake and the hammer falls in fast '
+            'light overlapping blows, each one landing exactly where the metal touches the stake — the '
+            'metal is trapped between hammer and stake and that is what flattens it. She rotates the '
+            'bowl continuously so the blows spiral outward. A polished hammer face is essential: any '
+            'mark on the face prints straight into the copper.',
+  grip='her right hand holds the hammer loosely near the end of the handle and lets it bounce, her left '
+       'hand grips the rim of the bowl and turns it against the stake, holding it up at chest height',
+  single_motion='she taps the bowl against the stake in fast light overlapping blows, turning it '
+                'steadily so the planished area spirals outward',
+  first='a rough raised copper bowl covered in coarse dents and irregular hammer marks, dull and uneven',
+  final='a smooth even bowl covered in a regular jewelled pattern of tiny facets, catching the light in '
+        'hundreds of small highlights, every coarse dent gone',
+  byproduct='nothing comes off; the copper brightens where it is worked and a fine ring sounds at each '
+            'blow',
+  ppe='ear defenders over her head with the band flat across her hair',
+  work_height='the bowl held against a stake standing at her chest height, standing square to it',
+  payoff='the camera eases back to reveal the whole set of finished bowls lined up along the bench, '
+         'every one planished and glittering, far more than the single bowl she was holding',
+  banned='no polish, no lacquer, no grinder, no torch',
+  mechanics='held, contact, sound, coverage',
+  note='⭐ The facet pattern spreading across the bowl is a beautiful, unusual and unmistakable change. '
+       'Bright copper on warm skin. ⚠ The blows must land where the bowl touches the stake — that is '
+       'the contact mechanic.')
+
+J(key='knife-sharpen', family='metalwork', grade='A',
+  trade='sharpening a knife on a whetstone',
+  job_context='a knife maker paid to put a finished edge on a run of chef knives before they go out '
+              'to a restaurant supplier',
+  tool_name='A WATER WHETSTONE',
+  tool_geometry='a flat rectangular grey stone about the size of a paperback, sitting in a wooden '
+                'cradle, its surface wet and gleaming with grey slurry',
+  technique='Real sharpening practice. She holds a constant low angle for every single stroke — the '
+            'angle is the whole skill and any wobble rounds the edge. She pushes the blade along the '
+            'stone edge-first as if slicing a thin layer off it, sweeping from heel to tip so the '
+            'curve of the belly gets the same treatment as the flat. The grey slurry that builds on '
+            'the stone is doing the cutting and is never rinsed away mid-session.',
+  grip='her right hand holds the handle with the index finger extended along the spine, her LEFT '
+       'THREE FINGERTIPS PRESS THE BLADE FLAT ONTO THE STONE, both hands visible against the steel',
+  single_motion='she draws the blade edge-first along the wet stone from heel to tip at a constant '
+                'angle, stroke after stroke',
+  first='a dull grey blade with a visibly rounded nicked edge that catches no light along its length',
+  final='a bright polished bevel running the whole length of the blade with a keen edge that throws a '
+        'hard white line of light',
+  byproduct='grey metal slurry builds on the stone and runs off the cradle onto the bench, and water '
+            'drips and stays',
+  ppe='none; hands bare and wet',
+  work_height='a stone in a cradle on a bench at her chest height, standing square to it',
+  payoff='the camera eases back to reveal the whole roll of finished knives laid out on the bench, '
+         'every edge bright, far more than the single blade she was sharpening',
+  banned='no electric grinder, no belt sander, no honing steel, no strop',
+  mechanics='held, wet, contact, gesture',
+  note='⭐ The bright bevel line appearing along a dull blade is superb in raking light. ⚠ Wet job: '
+       'the stone stays wet and the slurry stays on it — that is correct, unlike the car panel fault.')
+
+J(key='gold-leaf', family='restoration', grade='A',
+  trade='laying gold leaf on a picture frame',
+  job_context='a gilder paid to re-gild a carved picture frame for a gallery, laying loose leaf over '
+              'the red bole ground',
+  tool_name='A GILDERS TIP',
+  tool_geometry='a wide flat brush of long fine hair set in a thin card handle, held between two '
+                'fingers, so light it moves in a breath of air',
+  technique='Real water gilding practice. She draws the tip across her forearm to pick up a static '
+            'charge, which is the only thing holding the leaf, lifts one leaf of gold and lays it onto '
+            'the wetted bole. The leaf is never touched with a finger — it would tear and stick '
+            'instantly. It is laid, not pressed, and it takes up the moment it meets the wet ground.',
+  grip='the tip is held lightly between the index and middle finger of her right hand with the thumb '
+       'steadying it, her left hand turns the frame section up at chest height',
+  single_motion='she lifts a leaf of gold on the tip and lays it onto the wet red ground, leaf '
+                'overlapping leaf along the moulding',
+  first='a carved frame in deep matt red bole, dull and chalky, with no shine anywhere on it',
+  final='a fully gilded frame in brilliant water-gold, the carving catching the light along every '
+        'curve, the red completely covered',
+  byproduct='torn fragments of gold leaf drift down and settle on the bench and on the front of her '
+            'bralette and stay',
+  ppe='none; hands bare — a gilder works bare-handed',
+  work_height='a frame section held up on a turntable at her chest, standing square to it',
+  payoff='the camera eases back to reveal the whole frame gilded on all four sides, every carved leaf '
+         'and bead bright gold, far more than the short section she was laying',
+  banned='no burnisher, no varnish, no brush of paint, no size being applied',
+  mechanics='held, coverage, gesture',
+  note='⭐⭐ Red to brilliant gold is enormous, and the leaf floating on the tip is genuinely magical '
+       'on camera. ⚠ Gold leaf is fragile — the "never touched with a finger" line is the realism tell.')
+
+J(key='saddle-stitch', family='leather', grade='A',
+  trade='saddle-stitching a leather strap',
+  job_context='a leatherworker paid to hand-stitch a run of bridle-leather bag straps for a shop, the '
+              'stitching being the part the customer pays for',
+  tool_name='TWO HARNESS NEEDLES ON ONE WAXED THREAD',
+  tool_geometry='two blunt short needles, one at each end of a single length of thick waxed linen '
+                'thread, the thread dark and slightly tacky',
+  technique='Real saddle stitching. Both needles pass through the SAME hole from opposite sides on '
+            'every stitch, which is what makes the seam self-locking — if one thread breaks the rest '
+            'does not unravel, unlike a machine lockstitch. The second needle always goes in behind '
+            'the first thread, never in front, or the stitch leans the wrong way and the whole seam '
+            'reads crooked. Both hands pull the thread taut together with the same tension every time.',
+  grip='a needle held between the thumb and first two fingers of EACH hand, the strap clamped upright '
+       'in a stitching pony gripped between her knees so the work stands at her chest',
+  single_motion='she passes both needles through the same hole from opposite sides and pulls both '
+                'threads taut together, stitch after stitch down the strap',
+  first='two loose leather layers with a bare pricked line of empty holes running down them and no '
+        'thread anywhere',
+  final='a tight even row of slanted stitches running the whole length of the strap, the two layers '
+        'pulled into one solid piece',
+  byproduct='beeswax flakes off the thread and gathers on the leather surface and on her fingers and '
+            'stays',
+  ppe='none; hands bare',
+  work_height='a strap held upright in a stitching pony at her chest height, standing square to it',
+  payoff='the camera eases back to reveal the whole run of finished straps hanging along the bench '
+         'rail, every one stitched end to end, far more than the section she was working',
+  banned='no sewing machine, no pricking iron in use, no dye, no buckle',
+  mechanics='held, gesture',
+  note='⭐ Both hands working in opposition at chest height is visually distinctive and reads as real '
+       'craft immediately. Empty holes filling with a locked row of stitches is a clean change.')
+
+J(key='sole-trim', family='leather', grade='A',
+  trade='trimming a new sole on a boot',
+  job_context='a cobbler paid to resole a pair of welted boots for a customer, cutting the oversized '
+              'new sole back flush to the welt',
+  tool_name='A CURVED COBBLERS KNIFE',
+  tool_geometry='a short heavy blade with a deep curved cutting edge and a squat wooden handle worn '
+                'smooth and dark, the edge honed bright',
+  technique='Real trimming practice. The knife is drawn TOWARD herself in short controlled pulls with '
+            'the blade angled to follow the welt exactly, taking a thin ribbon each pass rather than '
+            'trying to cut the full waste in one. Her thumb rides the boot as a fence so the blade '
+            'cannot run in past the welt line. Cutting away from the body would be safer but would '
+            'lose the angle, which is why cobblers cut toward themselves and control it with the thumb.',
+  grip='her right hand wraps the wooden handle with the thumb braced against the sole edge as a fence, '
+       'her left hand grips the boot by the last and holds it up at chest height',
+  single_motion='she draws the curved knife toward herself along the sole edge, taking a thin ribbon '
+                'of leather off each pass, working round the boot',
+  first='a boot with a new sole glued on and standing proud all the way round, oversized and ragged '
+        'with a rough overhanging edge',
+  final='a sole cut perfectly flush to the welt all the way round, a clean continuous curve with a '
+        'crisp bright cut edge, the boot reading as finished',
+  byproduct='long thin ribbons of pale leather curl off the blade and drop onto the bench, building a '
+            'nest that stays',
+  ppe='none; hands bare',
+  work_height='a boot held up on a last in her left hand at chest height, standing square',
+  payoff='the camera eases back to reveal the finished pair standing side by side on the bench, both '
+         'soles trimmed and edged, the complete pair rather than the one boot',
+  banned='no glue pot, no hammer, no polish, no laces',
+  mechanics='held, contact, gesture',
+  note='⭐ Ragged overhang to a crisp continuous curve is a clean form change, and the curling ribbons '
+       'are excellent. Same workshop world as the bootmaker clip that Bob liked.')
+
+J(key='blade-grind', family='metalwork', grade='B',
+  trade='grinding a bevel on a knife blade',
+  job_context='a knife maker paid to make a batch of chef knives, grinding the primary bevel on each '
+              'blank before heat treatment',
+  tool_name='A BELT GRINDER WITH A CERAMIC BELT',
+  tool_geometry='a bench machine with a long abrasive belt running vertically over two wheels, a flat '
+                'steel platen behind the belt, the belt dark and the wheels bright',
+  technique='Real grinding practice. The blank is held flat against the platen and moved steadily '
+            'across the belt from heel to tip with even pressure, dipped in water between passes so '
+            'the steel never blues — a blued edge has lost its temper and the blank is scrap. She '
+            'grinds one side, flips, and matches the other by eye against the light on the edge.',
+  grip='both hands hold the blank flat, fingertips of both hands pressed along its spine, thumbs '
+       'underneath, the work raised against the belt at chest height',
+  single_motion='she draws the blank across the belt from heel to tip under even pressure, pass after '
+                'pass, the bright bevel widening',
+  first='a flat dull grey knife blank with square edges and no bevel at all',
+  final='a clean even bright bevel running the whole length of the blade, symmetrical and mirror '
+        'scratched, the blank now unmistakably a knife',
+  byproduct='a hard fan of orange sparks streams down and away from the belt into the tray below and '
+            'dies there, leaving grey dust that stays',
+  ppe='a clear face shield down over her face, ear defenders, and a dust mask',
+  work_height='a belt grinder standing at her chest height, standing square to it',
+  payoff='the camera eases back to reveal the whole batch of blades racked along the bench, every '
+         'bevel ground and matching, far more than the single blank she was grinding',
+  banned='no handle scales, no polish, no etching, no sharpening stone',
+  mechanics='held, contact, coverage',
+  note='Grade B: the face shield hides her, which is exactly the bootmaker quality we are chasing. '
+       'Shoot with the shield UP for the open and the payoff, or drop this one.')
+
+J(key='dough-shape', family='food-trade', grade='A',
+  trade='shaping a sourdough boule',
+  job_context='a baker paid to produce the day\'s sourdough for a bakery counter, shaping each loaf '
+              'before it goes into the banneton to prove overnight',
+  tool_name='HER TWO BARE HANDS AND A PLASTIC DOUGH SCRAPER',
+  tool_geometry='a flexible curved plastic scraper about the size of her palm with one straight edge '
+                'and one curved edge, dusted white with flour',
+  technique='Real shaping practice. She drags the slack dough toward herself across an UNFLOURED patch '
+            'of bench — the friction against bare bench is what builds the skin, and flour there would '
+            'stop it working. She turns the dough a quarter and drags again, each pull tightening the '
+            'surface into a taut drum. She works fast and lightly because a warm over-handled dough '
+            'tears its own skin.',
+  grip='both hands cupped behind the dough with the little fingers under its base and the scraper held '
+       'in her right hand, the dough lifted and turned up at chest height between drags',
+  single_motion='she drags the dough toward herself to tighten its skin and turns it a quarter, over '
+                'and over, the ball pulling tighter each time',
+  first='a slack shapeless spread of pale wet dough sitting flat and formless on the bench',
+  final='a taut round high-domed boule with a smooth tight skin and a visible seam underneath, holding '
+        'its own shape',
+  byproduct='flour dusts off the dough onto the bench and onto her forearms and the front of her '
+            'bralette and stays',
+  ppe='none; hands bare and floured',
+  work_height='a bench at her waist with the dough lifted to her chest as she turns it, standing square',
+  payoff='the camera eases back to reveal the whole bench of shaped loaves lined up in their bannetons '
+         'ready to prove, far more than the single boule she was shaping',
+  banned='no oven, no baked bread, no scoring lame, no mixer',
+  mechanics='held, contact, gesture',
+  note='⭐ Slack formless to taut and domed is a big form change, the hands are the tool, and flour on '
+       'skin lights beautifully. ⚠ Keep the bench patch UNFLOURED where she drags — that is the tell.')
+
+J(key='brass-bell', family='restoration', grade='A',
+  trade='polishing a tarnished brass ship\'s bell',
+  job_context='a marine restorer paid to bring back the brass fittings of a classic yacht before it '
+              'goes back to its owner, the bell being the piece everyone looks at',
+  tool_name='A WADDING POLISH HELD IN THE BARE HAND',
+  tool_geometry='a torn handful of pink impregnated wadding, already blackening at the working face, '
+                'and a folded yellow duster tucked into her waistband for the buff',
+  technique='Real brass practice. The wadding is worked in tight circles until the tarnish lifts and '
+            'blackens the wad, then it is left to haze for a moment and buffed off with the DRY duster '
+            'in straight strokes. The blackening of the wadding is the progress indicator. Lacquered '
+            'brass must be stripped first or nothing happens at all, which is the mistake an amateur '
+            'makes before wondering why the piece will not come up.',
+  grip='her right hand closes round the wadding with the fingers pressing it to the curve of the bell, '
+       'her left hand hooks inside the bell mouth and turns it steadily against the wadding, the whole '
+       'bell held up in front of her chest',
+  single_motion='she works the wadding in tight circles over the curve of the bell, turning it against '
+                'her hand as the bright region spreads round it',
+  first='a bell gone dull brown-green with tarnish, flat and dead, with no reflection in it at all',
+  final='a mirror-bright gold bell with the sky, the rigging and her own face curved and sharp in its '
+        'surface, the brown completely gone',
+  byproduct='the wadding blackens visibly in her hand and black smears mark her fingers and the front '
+            'of her bralette and stay',
+  ppe='none; hands bare',
+  work_height='the bell held up in both hands in front of her chest, standing square',
+  payoff='the camera eases back to reveal the whole yacht\'s brasswork finished — bell, portholes, '
+         'cleats and binnacle all mirror gold along the deck, far more than the single piece she was '
+         'holding',
+  banned='no lacquer, no spray, no wire wool, no machine buffer',
+  mechanics='held, coverage, gesture',
+  note='⭐ Same mechanic as silver-polish and just as strong: brown to mirror gold, her reflection '
+       'appearing in a CURVED surface, and the wadding blackening in her hand. Held at chest.')
+
+J(key='hat-block', family='upholstery', grade='A',
+  trade='blocking a felt hat over a wooden block',
+  job_context='a milliner paid to make a run of felt hats for a shop, blocking each hood over the '
+              'wooden form before it is wired and trimmed',
+  tool_name='HER TWO BARE HANDS AND A LENGTH OF BLOCKING CORD',
+  tool_geometry='a soft cotton cord about a finger thick, and a smooth pale wooden hat block on a '
+                'stand, the block worn honey-coloured and shiny at the crown',
+  technique='Real millinery practice. The felt hood is steamed until it is soft and slightly damp, '
+            'then pulled down over the block and worked with the heels of both hands from the crown '
+            'DOWNWARD, stretching it a little at a time all the way round rather than forcing it down '
+            'one side. The cord is tied into the brim line to hold the shape while it dries. Felt '
+            'stretches when warm and sets where it cools, which is why she works fast.',
+  grip='both hands cupped over the crown with the heels of the palms pressing down and outward, '
+       'fingers splayed over the felt, the block held up on its stand at her chest',
+  single_motion='she works the warm felt down over the block with the heels of both hands, turning '
+                'the block steadily so the felt draws down evenly all the way round',
+  first='a shapeless floppy cone of grey felt with no form at all, soft and slumped',
+  final='a crisp fully-formed hat with a sharp crown and an even brim line, holding its own shape '
+        'exactly to the block',
+  byproduct='steam rises off the warm felt and drifts away, and fine felt fibres come away on her '
+            'palms and stay on her forearms',
+  ppe='none; hands bare and damp',
+  work_height='a hat block on a stand at her chest height, standing square to it',
+  payoff='the camera eases back to reveal the whole run of blocked hats standing along the shelf, '
+         'every one crisp and formed, far more than the single hood she was working',
+  banned='no ribbon, no wire, no needle, no scissors, no steamer in shot',
+  mechanics='held, contact, gesture',
+  note='⭐ Shapeless to sharply formed is a huge form change, both bare hands are the tool, the steam '
+       'lights beautifully and her face is completely clear. Bootmaker framing exactly.')
+
+J(key='spoon-carve', family='carpentry', grade='A',
+  trade='hollowing a wooden spoon bowl',
+  job_context='a green woodworker paid to make a run of hand-carved cherry serving spoons for a shop, '
+              'hollowing the bowl of each one',
+  tool_name='A HOOK KNIFE',
+  tool_geometry='a short curved steel blade bent into a tight hook at the tip, bright along its inside '
+                'edge, on a stubby oval wooden handle worn dark',
+  technique='Real green-woodworking practice. She cuts ACROSS the grain in a scooping arc, never along '
+            'it, because along the grain the hook dives and tears out the bottom of the bowl. The cut '
+            'is driven by the thumb of the holding hand pushing against the back of the blade — a '
+            'short, controlled, powerful stroke rather than a long sweep, so the blade can never run. '
+            'Green wood cuts like cheese; seasoned wood fights back and splits.',
+  grip='her right hand wraps the wooden handle with the blade hooked inward, her LEFT THUMB PRESSES '
+       'AGAINST THE BACK OF THE BLADE to drive each cut while her left fingers hold the blank, both '
+       'hands up in front of her chest',
+  single_motion='she drives the hook knife across the grain in a short scooping arc with her thumb '
+                'behind the blade, lifting a curl of wood each time, cut after cut',
+  first='a flat solid cherry spoon blank with a plain unhollowed bowl end, pale and featureless',
+  final='a deeply hollowed smooth bowl cut into the blank with clean tooled facets inside it and the '
+        'dark red heartwood revealed, the blank now unmistakably a spoon',
+  byproduct='pale curls of green cherry lift off the blade and drop onto the bench and the floor, '
+            'building a heap that stays',
+  ppe='none; hands bare — a carver reads the wood through the blade',
+  work_height='the spoon blank held up in both hands in front of her chest, standing square',
+  payoff='the camera eases back to reveal the whole run of finished spoons laid out along the bench, '
+         'every bowl hollowed and smooth, far more than the single blank she was holding',
+  banned='no sandpaper, no oil, no axe, no band saw',
+  mechanics='held, contact, gesture',
+  note='⭐ TRUE held-work: both hands and the piece are up at chest with nothing between her and the '
+       'lens. Flat blank to deep hollowed bowl is a big form change and the curls are beautiful. '
+       'Replaced dough-shape in v14 — dough NEEDS bench friction to build skin, so it would have '
+       'rendered as the lean-over-a-bench framing this batch exists to avoid.')
