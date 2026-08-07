@@ -93,6 +93,7 @@ J(key='pointing-repoint', family='masonry', grade='A',
   payoff='the camera eases back to show the whole elevation repointed, course after course of crisp pale '
          'joints running the full width of the wall, many times the area of the small patch she was on',
   banned='no tiles, no paint tins, no plasterboard — this is the pointing stage and nothing later exists',
+  place='a residential street: traffic passing at the end of the road, a scaffold pole ringing when knocked, a radio on another scaffold lift, and the distant overlapping murmur of the crew above with no word ever clear',
   note='STRONG. Grey-on-red is a big colour change and the joint grid makes progress legible frame to '
        'frame. This is the reference masonry job.')
 
@@ -123,6 +124,7 @@ J(key='render-float', family='masonry', grade='A',
   payoff='the camera eases back to reveal the whole gable rendered flat and even from corner to corner, '
          'the entire wall finished rather than the one panel she was working',
   banned='no paint, no roller, no scaffolding boards stacked, no plasterboard',
+  place='an open site: a mixer turning steadily, a wheelbarrow over rough ground, wind across scaffold sheeting, and far-off unintelligible shouting between trades',
   note='Big flat area, obvious texture change. Keep the float circles small — a long sweeping arm reads '
        'as plastering, which is a different job.')
 
@@ -182,6 +184,7 @@ J(key='screed-level', family='masonry', grade='A',
   payoff='the camera eases back to reveal the entire extension floor screeded flat and level wall to '
          'wall, a whole room of finished floor rather than one bay',
   banned='no tiles, no adhesive, no notched trowel, no underlay',
+  place='a bare new-build interior with a hard concrete echo: a mixer running in the next bay, boots on grit, and voices two rooms away with no word ever clear',
   note='PROVEN — H3_SCREEDER_0043 is one of the best clips shot. ⚠ It is also the clip that produced the '
        'SCALE rule: the camera pulled back down the bay until she was unreadable. Keep her close.')
 
@@ -244,6 +247,7 @@ J(key='plaster-skim', family='plaster', grade='A',
   payoff='the camera eases back to reveal the entire room skimmed, all four walls wet and silver and '
          'reflecting the light, a whole room finished rather than one section',
   banned='no paint, no roller, no filler tubs, no sandpaper',
+  place='an empty house stripped back: a very live room echo, a radio playing low in another room, and a bucket set down on bare boards',
   note='PROVEN in v8. The wet-silver sheen is one of the strongest state changes available — the light '
        'does the work. Keep the sweeps upward.')
 
@@ -625,6 +629,7 @@ J(key='rust-strip', family='automotive', grade='A',
   payoff='the camera eases back to reveal the whole car shell stripped to bare bright metal, every panel '
          'clean, the complete body rather than the one wing',
   banned='no primer, no paint, no filler, no polish',
+  place='a restoration workshop: an air compressor cycling, a hammer working on another car somewhere behind, and a radio between the two',
   note='PROVEN in v10. Orange to silver is one of the biggest colour flips available. The rust plume is '
        'genuinely cinematic. Strong candidate for the restoration series.')
 
@@ -827,6 +832,7 @@ J(key='floor-sand', family='flooring', grade='A',
   payoff='the camera eases back to reveal the whole room of boards sanded pale and even from wall to '
          'wall, an entire floor finished',
   banned='no varnish, no brush, no edging sander, no carpet',
+  place="an emptied Victorian front room: a hard bright echo off bare walls, the drum machine's rising and falling load, and traffic through a sash window",
   note='⭐ STRONG. Dark to pale across a whole floor is an enormous change and the machine is worked '
        'standing upright. One of the best law-4-compatible floor jobs.')
 
@@ -889,6 +895,7 @@ J(key='lead-dress', family='roofing', grade='A',
   payoff='the camera eases back to reveal the whole stack flashed all the way round and the finished '
          'roof running away from it, the complete job',
   banned='no mortar, no sealant gun, no tiles being laid',
+  place="a rooftop: wind across the slates, pigeons, a distant siren, the whole town's traffic as a soft floor of sound far below",
   note='⭐ UNDERRATED. Lead going from a stiff flat sheet to something that follows every contour is a '
        'genuinely remarkable transformation, and the boxwood tool is visually unusual.')
 
@@ -1007,6 +1014,7 @@ J(key='hedge-trim', family='groundwork', grade='A',
   payoff='the camera eases back to reveal the entire hedge run cut flat and square from one end to the '
          'other, hundreds of feet of it finished',
   banned='no rake, no barrow, no shears, no ladder',
+  place='a country garden: birdsong under the machine, wind in the hedge itself, a dog barking two fields away, and gravel underfoot',
   note='PROVEN in v8. Ragged-to-geometric is a strong form change and the flying clippings read '
        'beautifully in backlight.')
 
@@ -1242,6 +1250,7 @@ J(key='patina-brass', family='restoration', grade='A',
   payoff='the camera eases back to reveal the whole bar front gleaming, every rail and fitting polished '
          'gold along its full length',
   banned='no lacquer, no spray, no wire wool, no grinder',
+  place='a pub being refitted before opening: chairs being stacked, a drill somewhere in the back, and two people talking at the far end with no word ever clear',
   note='⭐ Dull brown to mirror gold, plus her reflection appearing in the metal. Small, contained, '
        'waist height, cheap set. Excellent.')
 
@@ -1382,6 +1391,7 @@ J(key='upholstery-tack', family='upholstery', grade='A',
   payoff='the camera eases back to reveal the full set of chairs recovered and lined up, every seat '
          'drum-tight, the complete set',
   banned='no staple gun, no foam being cut, no sewing machine',
+  place='a small upholstery shop: a sewing machine running in bursts behind her, a radio, and the street door going now and then',
   note='⭐ Slack-to-taut is a real, satisfying form change and the strain in the pulling hand sells the '
        'physical effort. Standing, close, cheap set.')
 
