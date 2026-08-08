@@ -52,7 +52,8 @@ TOPS_PALE = ["a cream", "an ivory", "a pale oatmeal", "a soft blush", "a bone-wh
 TOPS_DEEP = ["a deep forest-green", "a burgundy", "a deep teal", "a rust-orange", "a deep plum",
              "a dark olive", "a deep navy", "a deep rust", "a dark emerald", "a deep indigo"]
 TOPS = list(range(10))                                        # index into whichever list fits her skin
-TRADES = [j for j in JC.JOBS if j.get('tool_name') and j.get('tool_geometry')]  # all of them
+TRADES = [j for j in JC.JOBS if j.get('tool_name') and j.get('tool_geometry')
+          and j.get('grade') in ('A', 'B')]   # ⚠ grade C is graded C for a reason
 
 # ⚠ NOT portraits. Every entry is an ACTION or a candid moment with the tool involved.
 POSES = [
@@ -172,7 +173,7 @@ EXPRESSIONS = [
 ]
 
 CAMERAS = [
- "shot from slightly below at chest height, phone held low, lens tilted up",
+ "shot from slightly below, phone held at waist height and angled up, her whole head still well inside the top of the frame",
  "shot straight on at eye level from a couple of steps away",
  "shot from just above, phone held high, looking down across her shoulder",
  "a tight three-quarter from her working side, shallow depth of field",
@@ -180,8 +181,8 @@ CAMERAS = [
  "shot past a foreground object on the bench, slightly obscured, very candid",
  "a wide-ish frame that takes in the whole workshop with her large in the middle of it",
  "shot from the far side of the bench looking across the work at her",
- "close, phone almost at arm's length, an intimate snapshot distance",
- "from low at hip level looking steeply up, the tool crossing the top of frame",
+ "close but not cropped, about two paces away, an intimate snapshot distance with her head and the work both fully in frame",
+ "from low at hip level looking up, the tool crossing the lower frame and her whole head still inside the picture",
  "over the shoulder of the work, her face beyond it in focus",
  "a slightly crooked handheld frame, horizon off, as if grabbed in a hurry",
  "shot one-handed while whoever is filming keeps working, the frame drifting as they move",
@@ -191,11 +192,11 @@ CAMERAS = [
  "shot from a seated position on a crate, low and looking up, phone braced on a knee",
  "framed loose and off-centre, one shoulder nearly out of frame, never corrected",
  "another worker's back blurred across one edge, her sharp in the gap beyond",
- "pinched in with the digital zoom, slightly soft the way phone crops go",
+ "slightly soft the way a phone crop goes, framed loose enough to keep her whole head and the bench in shot",
  "grabbed as she turns, faint motion blur across her hands, her face still sharp",
  "phone laid flat on the bench then lifted, a very low angle skimming the work surface",
  "a three-quarter from behind her, her face just visible past her own shoulder",
- "taken one step too close, mild wide-angle stretch at the edges of the frame",
+ "a step closer than is polite, mild wide-angle stretch at the edges, still framing her from above the head to below the work",
 ]
 
 LIGHT = [
@@ -346,13 +347,19 @@ f"A single photorealistic still photograph, {r['aspect']}. "
 f"integrated_multimodal_description: {r['skin']} {SS.BUILD_DEFAULTS[0]} {SS.NOT_CURVY} {SS.BUST} "
 f"{r['hair']} {SS.FACE} "
 f"SHE WEARS: {r['top']}, {r['bottom']}, bare legs. {SS.NO_PANTS} "
-f"SHE IS A {r['trade'].upper()}. THE TOOL IN HER HANDS: {r['tool_name']} — {r['tool_geometry']} "
+f"SHE IS A {r['trade'].upper()} AND SHE IS DOING THAT EXACT JOB IN THIS PICTURE. "
+f"THE TOOL IN HER HANDS IS {r['tool_name']}, and it is the only tool in shot: {r['tool_geometry']}. "
+f"It is unmistakably that tool, with those named parts and those proportions — not a generic object "
+f"of roughly that shape, and not a tool from a different trade. "
 f"WHERE: {r['place']} "
 f"THE MOMENT: {r['pose']}. Her face carries {r['expression']}. "
 f"FRAMING: {r['camera']}. Her upper body is prominent in the frame AND the tool is clearly in her "
 f"hands AND the room around her reads as a real working place — all three are present in the same "
 f"picture. Never a crop of her chest alone with no tool and no room in it. "
-f"{SS.HEAD_IN_FRAME} "
+f"HEAD ROOM, non-negotiable and more important than any framing note above: there is a "
+f"clear hand's width of empty space between the top of her hair and the top edge of the "
+f"picture. The top of her head is NEVER touched or cut by the frame edge. If the framing "
+f"note and this rule disagree, this rule wins and the camera pulls back until it is true. "
 f"ENOUGH OF THE PLACE IS IN SHOT that a stranger could name where she is and what job this is. "
 f"THE TOOL IS THE REAL TOOL NAMED ABOVE, drawn with its named parts and correct proportions, "
 f"unmistakably that tool and not a vague object of roughly that shape. "

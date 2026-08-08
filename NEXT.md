@@ -6,12 +6,12 @@ needed a human/agent in the loop.
 ## 1. The 20 remaining images (gated on the CORRECTED 5 looking right)
 The first 5 (indices 0-4) were rendered and REJECTED — head cropped, a disembodied gloved hand,
 same woman in the same top twice. All fixed; a corrected set of 5 (indices 25-29) is queued as
-jobs 518-532. Look at those first. If they are good:
+jobs 565-579 (indices 40-44). Look at those first. If they are good:
 
     cd /root/workspace/minimax-h3
-    python3 queue_images.py 30 20 img3
+    python3 queue_images.py 45 20 img4
 
-⚠ Use index 30+, not 5 — 25-29 are the corrected test set.
+⚠ Use index 45+ — 0-4, 25-29 and 40-44 are all spent test sets.
 
 That queues indices 5..24 — the bijection guarantees they cannot repeat 0..4 or each other.
 To look at the first five without re-rendering anything:
@@ -22,7 +22,7 @@ To look at the first five without re-rendering anything:
     U=CFG['url'].rstrip('/'); ADMIN=CFG['admin_token']
     UA='Mozilla/5.0 Chrome/131.0'
     os.makedirs('/tmp/stills', exist_ok=True)
-    for jid in range(519, 533, 3):          # the 'still' job of each corrected image
+    for jid in range(566, 580, 3):          # the 'still' job of each test image
         job=json.load(urllib.request.urlopen(urllib.request.Request(
             f'{U}/api/job/{jid}', headers={'x-admin-token':ADMIN,'User-Agent':UA}),timeout=60)).get('job')
         m=re.search(r'SHEET_B64:([a-z0-9_]+):([A-Za-z0-9+/=]+)', job.get('stdout') or '')
@@ -31,7 +31,11 @@ To look at the first five without re-rendering anything:
             open(p,'wb').write(base64.b64decode(m.group(2))); print(p)
     PY
 
-## 2. v16 videos — BUILT, AUDITED AND ALREADY QUEUED behind the images
+## 2. v16 videos — BUILT AND AUDITED, but CANCELLED and needing a re-queue
+It was sitting in front of the image test and images are the priority. Nothing had rendered.
+
+    python3 queue_v16.py
+
 pointing-repoint · render-float · screed-level · plaster-skim · rust-strip · floor-sand ·
 lead-dress · hedge-trim · patina-brass · upholstery-tack. Nothing to do.
 
