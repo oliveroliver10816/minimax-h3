@@ -55,6 +55,53 @@ TOPS = list(range(10))                                        # index into which
 TRADES = [j for j in JC.JOBS if j.get('tool_name') and j.get('tool_geometry')
           and j.get('grade') in ('A', 'B')]   # ⚠ grade C is graded C for a reason
 
+# ⭐ Bob, 2026-08-08, on a cutter resting on her bicep while she ties her bun:
+#   "Instead, we can let her hold the wire with her mouth and the cutter is suspended in air with the
+#    wire, and she's tying her bun ... that's something more appealing"
+# The insight generalises. When both hands leave the tool, the tool must go somewhere a real object
+# could actually be. A tool balanced on a shoulder or a bicep with nothing holding it is the single
+# clearest tell that a picture was generated.
+REALISM = (
+    "SHOT ON A CURRENT FLAGSHIP PHONE, MAIN CAMERA, HANDHELD — this is a photograph a co-worker "
+    "actually took, not a render and not a studio shoot.\n"
+    "OPTICS: roughly a 24mm-equivalent lens wide open, so ONE plane is genuinely sharp — her eyes "
+    "and the tool in her hands — and everything falls off gently from there. The far wall is softer "
+    "than her face. The background is separated but NOT creamy: a small sensor gives shallow-ish, "
+    "busy, slightly nervous bokeh with recognisable shapes still in it, never a smooth wash. Mild "
+    "softness and slight stretching in the extreme corners. Faint vignetting. A trace of purple-green "
+    "fringing on the hardest highlight edges — a chrome rim, a window frame.\n"
+    "SENSOR AND PROCESSING: computational HDR, so the window blows to near-white with a little halo "
+    "of glow around it while the shadows are lifted and slightly flat. Real luminance noise in the "
+    "dark corners and in the shadow side of her body, finer in the bright areas. Colour is straight "
+    "out of the phone and very slightly cool, not graded, not teal-and-orange. Highlights on wet or "
+    "metal surfaces clip to pure white in small hard patches.\n"
+    "SKIN, AND THIS IS THE PART THAT USUALLY GIVES IT AWAY: visible pores across her nose and "
+    "cheeks, fine downy hair catching the light along her forearms and jaw, uneven natural tone with "
+    "faint redness at the nose, chin and the points of her shoulders, a few real freckles or small "
+    "blemishes left in, sweat shine on the forehead, collarbone and upper chest that breaks up "
+    "rather than glowing evenly. Where skin is out of the focal plane it is SOFT — not a smooth "
+    "surface, an out-of-focus one.\n"
+    "MOTION: if her hands are moving they carry a small amount of real motion blur while her face "
+    "stays sharp, because the shutter was around 1/120.\n"
+    "🛑 WHAT THIS MUST NOT LOOK LIKE — these are the tells to avoid, all of them: NOT hyperreal, NOT "
+    "ultra-detailed, NOT 8K, NOT 'high clarity'. No uniform edge-to-edge sharpness. No micro-contrast "
+    "or clarity slider pushed up. No HDR halos around her outline. No airbrushed, waxy, poreless or "
+    "plastic skin. No beauty smoothing or slimming. No glowing rim light tracing her shoulders. No "
+    "perfectly even studio fill. No exaggerated specular highlights on the skin. No overly saturated "
+    "or cinematically graded colour. No perfect symmetry, no perfectly tidy background, no "
+    "impossibly clean tools. If a detail would be too fine for a phone to resolve at this distance, "
+    "IT IS NOT RESOLVED.")
+
+TOOL_HOME = (
+    "THE TOOL ALWAYS HAS A PHYSICALLY REAL HOME. If both her hands are busy with something other "
+    "than the tool — tying her hair up, drinking, pushing hair off her face, carrying the work — "
+    "then the tool is NOT floating and NOT balanced on her arm, her shoulder or her bicep with "
+    "nothing holding it. It is doing one of these, and the picture makes clear which: hanging under "
+    "its own weight from the cord, wire or material it is still attached to; gripped in her teeth; "
+    "clamped under one arm against her ribs; hooked through a belt loop or dropped into a pocket; "
+    "hung on a nail or a rack within reach; or set down on the bench beside the work. Every object "
+    "in the picture is supported by something, and gravity is pulling on all of it.")
+
 # ⚠ NOT portraits. Every entry is an ACTION or a candid moment with the tool involved.
 POSES = [
  "caught mid-stride carrying the tool over one shoulder, glancing back toward the lens",
@@ -62,7 +109,7 @@ POSES = [
  "leaning back against the bench with the tool resting across her hips, one ankle crossed",
  "crouched low beside the work with the tool balanced across her knees, looking up at the lens",
  "half-turned away, looking back over her shoulder with the tool still in her working hand",
- "both arms raised, tying her hair back up, the tool tucked under one arm",
+ "both arms raised behind her head tying her bun, the work gripped in her TEETH and the tool hanging in mid-air from the wire or cord it is still attached to, swinging free below her chin",
  "wiping her forearm across her brow, the tool hanging loose from her other hand",
  "sat on the edge of the bench, one boot up on a crate, the tool across her thigh",
  "mid-laugh at something off camera, the tool paused in her hands",
@@ -73,8 +120,9 @@ POSES = [
  "kneeling on one knee to reach the low end of the work, tool extended",
  "arms folded over the tool held horizontally across her chest, chin lifted",
  "reaching across her body for a second tool on the bench, torso twisted",
- "drinking water from a bottle, head tipped back, tool still gripped in the other hand",
- "blowing a loose strand of hair off her face, both hands occupied with the tool",
+ "drinking from a bottle with her head tipped back, the tool clamped under her other arm against her ribs",
+ "blowing a loose strand of hair off her face because both hands are still gripping the tool "
+ "against the work",
  "pressing her whole weight down through the tool onto the work, shoulders forward",
  "stood square to the lens with the tool held out toward it, presenting it",
  "peeling the damp bralette away from her sternum with the tool tucked under her arm",
@@ -84,7 +132,7 @@ POSES = [
  "sat backwards on a chair, arms folded over its back, tool propped against her leg",
  "reaching down into a toolbox at her feet, looking up mid-reach",
  "holding the tool up beside her face, examining its edge closely",
- "pushing damp hair back with the heel of her hand, tool balanced on her shoulder",
+ "pushing damp hair back with the heel of one hand, the tool hooked over a nail on the wall beside her with her other hand still on the work",
  "mid-turn toward the lens as if just noticing the camera, tool still working",
  "one arm braced high on the wall above her, tool loose in the low hand",
  "carrying the work and the tool together across the room, both arms full",
@@ -134,7 +182,7 @@ POSES = [
  "feet planted wide, tool held low in both hands, chest rising before the next go",
  "hooking a thumb under the damp strap on her shoulder to lift it off the skin, tool in the other hand",
  "reaching for a mug on the bench without looking away from the work, tool in her other hand",
- "tucking her phone back into her waistband and picking the tool straight back up",
+ "lifting the tool back off the bench where she set it down a moment ago, her other hand still flat on the work",
  "turning her head sharply toward a shout off frame, the tool stopped mid-stroke",
  "wringing a rag out over a bucket one-handed, the tool leaning against her shin",
 ]
@@ -248,9 +296,12 @@ BOTTOMS = [
  "very short washed-indigo shorts",
 ]
 
-ASPECTS = [("1:1", 768, 768), ("9:16", 768, 1344)]
+# Bob, 2026-08-08: "we'll only generate 1:1 images! not 9:16!"
+SQUARE = (768, 768)
+MOMENTS = ["mid-action, the work actually happening under her hands right now",
+           "in the pause between two goes at it, the work half done in front of her"]
 
-POOLS = [WOMEN, TOPS, TRADES, POSES, EXPRESSIONS, CAMERAS, LIGHT, TIME_AIR, BOTTOMS, ASPECTS]
+POOLS = [WOMEN, TOPS, TRADES, POSES, EXPRESSIONS, CAMERAS, LIGHT, TIME_AIR, BOTTOMS, MOMENTS]
 RADIX = [len(p) for p in POOLS]
 SPACE = 1
 for r in RADIX:
@@ -322,14 +373,14 @@ def recipe(i: int) -> dict:
     # combination before repeating, and 47 keeps consecutive images far apart in the roster.
     cyc = (i * 47) % (len(WOMEN) * len(TOPS))
     picks[0], picks[1] = cyc // len(TOPS), cyc % len(TOPS)
-    woman, topi, trade, pose, expr, cam, light, air, bottom, aspect = (
+    woman, topi, trade, pose, expr, cam, light, air, bottom, moment = (
         POOLS[k][picks[k]] for k in range(len(POOLS)))
     skin, hair = woman
     warm = any(w in skin.lower() for w in ('olive', 'golden', 'brown', 'tan'))
     top = (TOPS_PALE if warm else TOPS_DEEP)[topi] + " bralette"
-    label, w, h = aspect
+    w, h = SQUARE
     return {
-        "i": i, "aspect": label, "width": w, "height": h,
+        "i": i, "aspect": "1:1", "width": w, "height": h, "moment": moment,
         "seed": int(hashlib.sha256(f"still:{i}".encode()).hexdigest()[:16], 16) % (2 ** 32),
         "skin": skin, "hair": hair, "top": top, "bottom": bottom,
         "trade": trade["trade"], "trade_key": trade["key"],
@@ -352,7 +403,8 @@ f"THE TOOL IN HER HANDS IS {r['tool_name']}, and it is the only tool in shot: {r
 f"It is unmistakably that tool, with those named parts and those proportions — not a generic object "
 f"of roughly that shape, and not a tool from a different trade. "
 f"WHERE: {r['place']} "
-f"THE MOMENT: {r['pose']}. Her face carries {r['expression']}. "
+f"THE MOMENT: {r['pose']}. She is {r['moment']}. Her face carries {r['expression']}. "
+f"{TOOL_HOME} "
 f"FRAMING: {r['camera']}. Her upper body is prominent in the frame AND the tool is clearly in her "
 f"hands AND the room around her reads as a real working place — all three are present in the same "
 f"picture. Never a crop of her chest alone with no tool and no room in it. "
@@ -371,10 +423,9 @@ f"unmistakably that tool and not a vague object of roughly that shape. "
 f"NOBODY ELSE IS IN THE PICTURE: no second person, no extra pair of hands, no disembodied arm, "
 f"limb or gloved hand entering the frame from any edge. "
 f"LIGHT: {r['light']}, {r['air']}. "
-f"LOOK: a real photograph taken by a co-worker on a phone — not a studio shoot, not a render. "
-f"Natural skin texture with pores and shine, stray hairs, a slightly imperfect handheld frame, "
-f"real dirt and wear on her hands and on the tool, depth of field from a phone lens, colour "
-f"straight out of the camera. {SS.NO_TEXT} "
+f"{REALISM} "
+f"Real dirt and wear on her hands, her forearms and the tool itself; stray hairs escaping; a "
+f"slightly imperfect handheld frame. {SS.NO_TEXT} "
 f"HER WAIST AND HIPS: the hip bones stand proud above the waistband and the stomach is a flat hard "
 f"plane with a vertical line of muscle down its centre — narrow and straight-sided, never soft, "
 f"never wide, never rounded. Full bust, lean everywhere below it. "
