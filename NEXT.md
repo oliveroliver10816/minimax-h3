@@ -3,7 +3,11 @@
 The bridge queue is server-side and keeps running without me. These are the only things that
 needed a human/agent in the loop.
 
-## 1. The 20 remaining images (gated on the CORRECTED 5 looking right)
+## 1. The 20 images ARE QUEUED (jobs 612-671, indices 45-64) — nothing to do
+Three test rounds were run and read; the third passed 3/5. Pull the finished stills with the
+snippet below, changing the job range to 613..670 step 3.
+
+## 1b. (historic) how the gating went
 The first 5 (indices 0-4) were rendered and REJECTED — head cropped, a disembodied gloved hand,
 same woman in the same top twice. All fixed; a corrected set of 5 (indices 25-29) is queued as
 jobs 565-579 (indices 40-44). Look at those first. If they are good:

@@ -361,6 +361,11 @@ f"clear hand's width of empty space between the top of her hair and the top edge
 f"picture. The top of her head is NEVER touched or cut by the frame edge. If the framing "
 f"note and this rule disagree, this rule wins and the camera pulls back until it is true. "
 f"ENOUGH OF THE PLACE IS IN SHOT that a stranger could name where she is and what job this is. "
++ ("A SQUARE FRAME CROPS TIGHT, so the camera stands FURTHER BACK than it otherwise would: her "
+   "whole head and shoulders, the tool, the bench or surface she is working on, and a clear read "
+   "of the room behind her are ALL inside the square. Never so close that the background becomes "
+   "an anonymous blur. " if r['aspect'] == '1:1' else "")
++ 
 f"THE TOOL IS THE REAL TOOL NAMED ABOVE, drawn with its named parts and correct proportions, "
 f"unmistakably that tool and not a vague object of roughly that shape. "
 f"NOBODY ELSE IS IN THE PICTURE: no second person, no extra pair of hands, no disembodied arm, "
@@ -374,6 +379,9 @@ f"HER WAIST AND HIPS: the hip bones stand proud above the waistband and the stom
 f"plane with a vertical line of muscle down its centre — narrow and straight-sided, never soft, "
 f"never wide, never rounded. Full bust, lean everywhere below it. "
 f"She is an adult woman at work. {SS.EXPERT}"
+f" LAST AND ABOVE EVERYTHING ELSE: the top of her head is fully inside the picture with a clear "
+f"hand's width of empty space above her hair. If anything above would crop her crown, the camera "
+f"steps back until it does not."
 f" || overall_soundscape: room tone of the place only, no voices, no speech"
 f" || non_diegetic_music: none"
     )
