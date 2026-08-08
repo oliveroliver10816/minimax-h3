@@ -113,6 +113,12 @@ def main(start, count, tag):
             f"& $fm -y -v error -ss 2.6 -i $src -frames:v 1 "
             f"-vf \"scale={w2}:{h2}:flags=lanczos\" -q:v 2 $dst\n"
             f"if ($LASTEXITCODE -ne 0) {{ 'FFMPEG FAILED'; exit 1 }}\n"
+            # ⚠ 1:1 ONLY. 13 leftover 9:16 stills sat in this folder and, because the uploader's
+            # listing sorts by size, the BIGGER portrait files crowded every square one out of the
+            # gallery. Assert the shape here rather than trust the recipe.
+            f"Add-Type -AssemblyName System.Drawing\n"
+            f"$chk=[System.Drawing.Image]::FromFile($dst); $cw=$chk.Width; $ch=$chk.Height; $chk.Dispose()\n"
+            f"if ($cw -ne $ch) {{ Remove-Item -Force $dst; \"REFUSED ${{cw}}x${{ch}} - not 1:1\"; exit 1 }}\n"
             f"Remove-Item -Force $src\n"
             f"'STILL {name}.jpg ' + [math]::Round((Get-Item $dst).Length/1KB,0) + 'KB'\n"
             # hand the picture straight back in stdout so it can be read without a second trip
