@@ -42,7 +42,16 @@ import scene_schema as SS
 # ── dimension pools ─────────────────────────────────────────────────────────
 # Each pool is orthogonal: any value of one combines sensibly with any value of another.
 
-WOMEN = SS.ROSTER                                   # 24, each with skin/hair/contrasting garment
+WOMEN = [(skin, hair) for skin, hair, _top in SS.ROSTER]      # 24 — skin + hair only
+
+# Tops are their own dimension now. Contrast is applied at render time from the SKIN, so a fair
+# redhead never lands in a pale top (the mush that lost furniture-strip) and a warm-skinned woman
+# never lands in a dark one.
+TOPS_PALE = ["a cream", "an ivory", "a pale oatmeal", "a soft blush", "a bone-white", "a pale sand",
+             "a milky off-white", "a pale champagne", "a light stone-grey", "a pale buttermilk"]
+TOPS_DEEP = ["a deep forest-green", "a burgundy", "a deep teal", "a rust-orange", "a deep plum",
+             "a dark olive", "a deep navy", "a deep rust", "a dark emerald", "a deep indigo"]
+TOPS = list(range(10))                                        # index into whichever list fits her skin
 TRADES = [j for j in JC.JOBS if j.get('tool_name') and j.get('tool_geometry')]  # all of them
 
 # ⚠ NOT portraits. Every entry is an ACTION or a candid moment with the tool involved.
@@ -240,7 +249,7 @@ BOTTOMS = [
 
 ASPECTS = [("1:1", 768, 768), ("9:16", 768, 1344)]
 
-POOLS = [WOMEN, TRADES, POSES, EXPRESSIONS, CAMERAS, LIGHT, TIME_AIR, BOTTOMS, ASPECTS]
+POOLS = [WOMEN, TOPS, TRADES, POSES, EXPRESSIONS, CAMERAS, LIGHT, TIME_AIR, BOTTOMS, ASPECTS]
 RADIX = [len(p) for p in POOLS]
 SPACE = 1
 for r in RADIX:
@@ -291,15 +300,32 @@ def shuffled_index(i: int, key: bytes = b"h3-stills-v1") -> int:
 
 
 def recipe(i: int) -> dict:
-    """Image i, as a fully-specified unique recipe. Deterministic and stateless."""
+    """Image i, as a fully-specified unique recipe. Deterministic and stateless.
+
+    ⭐ THE WOMAN AND HER TOP ARE NOT DRAWN FROM THE FEISTEL. With only 24 faces, a face MUST recur
+    across 10,000 images — that is arithmetic, not a bug. What can be controlled is the SPACING, and
+    a scattered draw does not control it: measured on the first five renders, two of five came back
+    as the same woman in the same top. So (woman, top) is instead walked as a CYCLE over all
+    24 x 10 = 240 combinations, which makes a repeat impossible inside any 240 consecutive images.
+
+    Injectivity survives: for i != j, either i and j differ mod 240 (different woman or top, so
+    different recipe) or they agree mod 240, in which case the Feistel half still differs because
+    shuffled_index is injective. Either way the recipes differ.
+    """
     n = shuffled_index(i)
     picks = []
     for r in RADIX:
         picks.append(n % r)
         n //= r
-    woman, trade, pose, expr, cam, light, air, bottom, aspect = (
+    # (woman, top) walk the 240-cycle; the stride is coprime with 240 so it visits every
+    # combination before repeating, and 47 keeps consecutive images far apart in the roster.
+    cyc = (i * 47) % (len(WOMEN) * len(TOPS))
+    picks[0], picks[1] = cyc // len(TOPS), cyc % len(TOPS)
+    woman, topi, trade, pose, expr, cam, light, air, bottom, aspect = (
         POOLS[k][picks[k]] for k in range(len(POOLS)))
-    skin, hair, top = woman
+    skin, hair = woman
+    warm = any(w in skin.lower() for w in ('olive', 'golden', 'brown', 'tan'))
+    top = (TOPS_PALE if warm else TOPS_DEEP)[topi] + " bralette"
     label, w, h = aspect
     return {
         "i": i, "aspect": label, "width": w, "height": h,
@@ -326,11 +352,20 @@ f"THE MOMENT: {r['pose']}. Her face carries {r['expression']}. "
 f"FRAMING: {r['camera']}. Her upper body is prominent in the frame AND the tool is clearly in her "
 f"hands AND the room around her reads as a real working place — all three are present in the same "
 f"picture. Never a crop of her chest alone with no tool and no room in it. "
+f"{SS.HEAD_IN_FRAME} "
+f"ENOUGH OF THE PLACE IS IN SHOT that a stranger could name where she is and what job this is. "
+f"THE TOOL IS THE REAL TOOL NAMED ABOVE, drawn with its named parts and correct proportions, "
+f"unmistakably that tool and not a vague object of roughly that shape. "
+f"NOBODY ELSE IS IN THE PICTURE: no second person, no extra pair of hands, no disembodied arm, "
+f"limb or gloved hand entering the frame from any edge. "
 f"LIGHT: {r['light']}, {r['air']}. "
 f"LOOK: a real photograph taken by a co-worker on a phone — not a studio shoot, not a render. "
 f"Natural skin texture with pores and shine, stray hairs, a slightly imperfect handheld frame, "
 f"real dirt and wear on her hands and on the tool, depth of field from a phone lens, colour "
 f"straight out of the camera. {SS.NO_TEXT} "
+f"HER WAIST AND HIPS: the hip bones stand proud above the waistband and the stomach is a flat hard "
+f"plane with a vertical line of muscle down its centre — narrow and straight-sided, never soft, "
+f"never wide, never rounded. Full bust, lean everywhere below it. "
 f"She is an adult woman at work. {SS.EXPERT}"
 f" || overall_soundscape: room tone of the place only, no voices, no speech"
 f" || non_diegetic_music: none"

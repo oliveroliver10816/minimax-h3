@@ -3,12 +3,15 @@
 The bridge queue is server-side and keeps running without me. These are the only things that
 needed a human/agent in the loop.
 
-## 1. The 20 remaining images (gated on the first 5 looking right)
-Bob's instruction was: 5 images -> verify -> if perfect, 20 more (25 total).
-The first 5 are indices 0-4. If they look good:
+## 1. The 20 remaining images (gated on the CORRECTED 5 looking right)
+The first 5 (indices 0-4) were rendered and REJECTED — head cropped, a disembodied gloved hand,
+same woman in the same top twice. All fixed; a corrected set of 5 (indices 25-29) is queued as
+jobs 518-532. Look at those first. If they are good:
 
     cd /root/workspace/minimax-h3
-    python3 queue_images.py 5 20 img2
+    python3 queue_images.py 30 20 img3
+
+⚠ Use index 30+, not 5 — 25-29 are the corrected test set.
 
 That queues indices 5..24 — the bijection guarantees they cannot repeat 0..4 or each other.
 To look at the first five without re-rendering anything:
@@ -19,7 +22,7 @@ To look at the first five without re-rendering anything:
     U=CFG['url'].rstrip('/'); ADMIN=CFG['admin_token']
     UA='Mozilla/5.0 Chrome/131.0'
     os.makedirs('/tmp/stills', exist_ok=True)
-    for jid in range(504, 517, 3):          # the 'still' job of each image
+    for jid in range(519, 533, 3):          # the 'still' job of each corrected image
         job=json.load(urllib.request.urlopen(urllib.request.Request(
             f'{U}/api/job/{jid}', headers={'x-admin-token':ADMIN,'User-Agent':UA}),timeout=60)).get('job')
         m=re.search(r'SHEET_B64:([a-z0-9_]+):([A-Za-z0-9+/=]+)', job.get('stdout') or '')
@@ -28,11 +31,9 @@ To look at the first five without re-rendering anything:
             open(p,'wb').write(base64.b64decode(m.group(2))); print(p)
     PY
 
-## 2. Another video batch, only if the GPU would otherwise idle
-`build_v16.py` is NOT written yet — v13/v14/v15 are the pattern to copy. The 10 unused grade-A
-trades already have a `place` written for them in `jobs_catalogue.py`:
+## 2. v16 videos — BUILT, AUDITED AND ALREADY QUEUED behind the images
 pointing-repoint · render-float · screed-level · plaster-skim · rust-strip · floor-sand ·
-lead-dress · hedge-trim · patina-brass · upholstery-tack
+lead-dress · hedge-trim · patina-brass · upholstery-tack. Nothing to do.
 
 ## 3. Things that are DONE and need nothing
 - gallery + thumbnails: deployed, backfill queued as job 487
