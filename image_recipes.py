@@ -52,8 +52,19 @@ TOPS_PALE = ["a cream", "an ivory", "a pale oatmeal", "a soft blush", "a bone-wh
 TOPS_DEEP = ["a deep forest-green", "a burgundy", "a deep teal", "a rust-orange", "a deep plum",
              "a dark olive", "a deep navy", "a deep rust", "a dark emerald", "a deep indigo"]
 TOPS = list(range(10))                                        # index into whichever list fits her skin
-TRADES = [j for j in JC.JOBS if j.get('tool_name') and j.get('tool_geometry')
-          and j.get('grade') in ('A', 'B')]   # ⚠ grade C is graded C for a reason
+# ⚠ ONLY_FAMILY restricts the trade pool to one family. Without it, asking for "10 technical
+# images" drew from all 74 trades and delivered 3 — sourdough and leather turned up instead.
+# Set it before calling recipe(); it changes the radix, so a batch built with it is its own space.
+ONLY_FAMILY = None
+
+def _trades():
+    t = [j for j in JC.JOBS if j.get('tool_name') and j.get('tool_geometry')
+         and j.get('grade') in ('A', 'B')]      # ⚠ grade C is graded C for a reason
+    if ONLY_FAMILY:
+        t = [j for j in t if j.get('family') == ONLY_FAMILY]
+    return t
+
+TRADES = _trades()
 
 # ⭐ Bob, 2026-08-08, on a cutter resting on her bicep while she ties her bun:
 #   "Instead, we can let her hold the wire with her mouth and the cutter is suspended in air with the
@@ -298,8 +309,23 @@ BOTTOMS = [
 
 # Bob, 2026-08-08: "we'll only generate 1:1 images! not 9:16!"
 SQUARE = (1152, 1152)   # native, never upscaled — see the resolution test
-MOMENTS = ["mid-action, the work actually happening under her hands right now",
-           "in the pause between two goes at it, the work half done in front of her"]
+MOMENTS = ["mid-action, the work actually happening under her hands right now, the tool engaged "
+           "with the material and visibly doing its job this instant",
+           "a half-second pause inside the work — the tool still against the material and her hands "
+           "still on it, she has simply stopped moving for a moment. NOT resting, NOT posing, NOT "
+           "sat down, and never holding the tool up for the camera"]
+
+def set_family(fam):
+    """Restrict every later recipe() to one trade family, and rebuild the radix to match."""
+    global ONLY_FAMILY, TRADES, POOLS, RADIX, SPACE
+    ONLY_FAMILY = fam
+    TRADES = _trades()
+    POOLS = [WOMEN, TOPS, TRADES, POSES, EXPRESSIONS, CAMERAS, LIGHT, TIME_AIR, BOTTOMS, MOMENTS]
+    RADIX = [len(p) for p in POOLS]
+    SPACE = 1
+    for r in RADIX:
+        SPACE *= r
+    return len(TRADES)
 
 POOLS = [WOMEN, TOPS, TRADES, POSES, EXPRESSIONS, CAMERAS, LIGHT, TIME_AIR, BOTTOMS, MOMENTS]
 RADIX = [len(p) for p in POOLS]
@@ -398,6 +424,12 @@ f"A single photorealistic still photograph, {r['aspect']}. "
 f"integrated_multimodal_description: {r['skin']} {SS.BUILD_DEFAULTS[0]} {SS.NOT_CURVY} {SS.BUST} "
 f"{r['hair']} {SS.FACE} "
 f"SHE WEARS: {r['top']}, {r['bottom']}, bare legs. {SS.NO_PANTS} "
+f"HER LEGS ARE BARE SKIN from the hem of the shorts all the way down to her boots — the shorts end "
+f"high on the thigh and there is nothing at all between the hem and her footwear: no leggings, no "
+f"tights, no jeans, no trousers, no thermals, no long johns and no fabric of any kind on her legs. "
+f"The bare skin of her thighs and shins is visible in the picture. "
+f"HER SKIN CARRIES NO TATTOOS ANYWHERE — arms, shoulders, ribs, thighs and back are all unmarked "
+f"except by the dirt of the job. "
 f"SHE IS A {r['trade'].upper()} AND SHE IS DOING THAT EXACT JOB IN THIS PICTURE. "
 f"THE TOOL IN HER HANDS IS {r['tool_name']}, and it is the only tool in shot: {r['tool_geometry']}. "
 f"It is unmistakably that tool, with those named parts and those proportions — not a generic object "

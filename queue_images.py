@@ -34,6 +34,7 @@ UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like
       'Chrome/131.0 Safari/537.36')
 
 LENGTH, STEPS = 124, 14
+NAMESPACE = 'img'
 
 
 def enqueue(label, command, timeout_s):
@@ -89,11 +90,17 @@ def graph(r, prompt_text):
      # detail (sweat droplets, freckles, individual hairs), 1536 = 1043 s for a marginal gain.
      # 1152 native is the knee of the curve, and every pixel in it is real.
      "18": {"class_type": "SaveImage", "inputs": {"images": ["15", 0],
-            "filename_prefix": f"still/img_{r['i']:05d}"}},
+            "filename_prefix": f"still/{NAMESPACE}_{r['i']:05d}"}},
     }
 
 
-def main(start, count, tag):
+def main(start, count, tag, family=None):
+    global NAMESPACE
+    if family:
+        n = IR.set_family(family)
+        NAMESPACE = family[:4]          # its own filename namespace, e.g. tech_00007
+        print(f"trade pool restricted to family '{family}': {n} trades  (files: {NAMESPACE}_NNNNN)")
+
     recipes = [IR.recipe(i) for i in range(start, start + count)]
     ids = []
 
@@ -101,7 +108,7 @@ def main(start, count, tag):
     for r in recipes:
         wf = json.dumps(graph(r, IR.prompt(r)), ensure_ascii=False)
         b64 = __import__('base64').b64encode(wf.encode()).decode()
-        name = f"img_{r['i']:05d}"
+        name = f"{NAMESPACE}_{r['i']:05d}"
 
         # write the graph on the machine, then drive it with the same driver the videos use
         render = (
@@ -163,4 +170,5 @@ if __name__ == '__main__':
     start = int(sys.argv[1]) if len(sys.argv) > 1 else 0
     count = int(sys.argv[2]) if len(sys.argv) > 2 else 5
     tag = sys.argv[3] if len(sys.argv) > 3 else 'img'
-    main(start, count, tag)
+    fam = sys.argv[4] if len(sys.argv) > 4 else None
+    main(start, count, tag, fam)
