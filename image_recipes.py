@@ -310,6 +310,19 @@ BOTTOMS = [
 ]
 
 # Bob, 2026-08-08: "we'll only generate 1:1 images! not 9:16!"
+# ⭐ Bob, 2026-08-08: "I told you to make a mixture of placement of character ... maybe 3 ft to 10 ft
+# away from current position ... STEP A LITTLE BACKWARD, MAYBE 5FT, SO THAT MORE ROOM IS DISPLAYED".
+# Distance is now an explicit dimension in feet AND as a share of frame height, because "wide" as an
+# adjective lost to "prominent" every time.
+DISTANCES = [
+ ("about four feet from her, close enough to talk without raising your voice.", "two thirds"),
+ ("about six feet back, the width of a small room between you and her.", "half"),
+ ("about eight feet back, most of the bay visible either side of her.", "two fifths"),
+ ("about ten feet back, across the room, the whole working area in shot.", "one third"),
+ ("about twelve feet back from the doorway, the room reading end to end.", "one quarter"),
+ ("about fifteen feet back at the far side of the space, her small in a large room.", "one fifth"),
+]
+
 SQUARE = (1152, 1152)   # native, never upscaled — see the resolution test
 MOMENTS = ["mid-action, the work actually happening under her hands right now, the tool engaged "
            "with the material and visibly doing its job this instant",
@@ -323,7 +336,7 @@ def set_family(fam):
     ONLY_FAMILY = fam
     TRADES = _trades()
     
-    POOLS = [WOMEN, TOPS, TRADES, POSES, PHASES, CAMERAS2, LIGHT, SETTINGS, BOTTOMS, IMPERFECTIONS]
+    POOLS = [WOMEN, TOPS, TRADES, POSES, PHASES, CAMERAS2, DISTANCES, SETTINGS, BOTTOMS, IMPERFECTIONS]
     RADIX = [len(p) for p in POOLS]
     SPACE = 1
     for r in RADIX:
@@ -379,10 +392,10 @@ SETTINGS = [
  "the inside of a mobile van, ribbed black rubber matting underfoot, pegboard walls of hanging tools and stacked yellow plastic bins, a dome light glowing in the ceiling liner, rear doors swung open onto a wet suburban street with parked cars' tail-lights smeared in the rain.",
  "a flat rooftop in a hot dry country, bitumen felt and loose gravel underfoot, black plastic water tanks and a thicket of satellite dishes crowding behind, a washing line strung between two aerials, no shade anywhere and a hard white overhead sun bleaching the colour out of everything.",
  "a big timber barn in the american midwest, floor half hard-packed dirt and half worn plank, gaps between the board siding throwing stripes of dust-thick light across everything, chaff hanging in the air, old feed sacks and a dead tractor under a tarp at the far end.",
- "an open-sided boat shed on a tidal slipway, green-slimed timber piles holding up a sagging corrugated roof, sand-gritted concrete ramp running down into grey water, gulls lined along the ridge, coils of frayed rope and blue fish crates stacked against the seaward wall.",
+ "an open-sided boat shed on a tidal slipway, green-slimed timber piles holding up a sagging corrugated roof, sand-gritted concrete ramp running down into grey water, coils of frayed rope and blue fish crates stacked against the seaward wall, a single gull on the far rail.",
  "a narrow shophouse unit on an asian side-street, roller shutter pushed up to shoulder height, cream floor tiles gone grey at the doorway, blue tarpaulin patching the ceiling, tangled ductwork and cable bundles overhead, the street outside washing pink and green neon into the front metre of the room.",
  "a private garage-atelier behind a modern house, seamless grey epoxy floor without a single mark on it, floor-to-ceiling white cabinets, a glass wall onto a mown lawn, black track spotlights on a ceiling rail, one espresso cup on the bench as the only object out of place.",
- "a cavernous soviet-era factory hall, painted concrete columns receding into gloom, an overhead crane rail on riveted brackets, a clerestory of steel-framed windows with a third of the panes gone, teal-painted machine bases still bolted to the floor, pigeon feathers and drifted grit banked in the corners.",
+ "a cavernous soviet-era factory hall, painted concrete columns receding into gloom, an overhead crane rail on riveted brackets, a clerestory of steel-framed windows with a third of the panes gone, teal-painted machine bases still bolted to the floor, drifted grit and swept-up swarf banked in the corners.",
  "an open-sided village workspace of mud brick and tin, swept earth floor packed hard and shiny, a woven rope cot pushed against one wall, an aluminium pot and a plastic jerrycan by the post, dappled shade from a mango tree sliding across half of it.",
  "a corrugated quonset hut on a gravel pad, arched ribbed roof with every bolt head showing, floor of gravel gone black with spilt oil, a propane heater roaring on a stand, the roller door open onto flat snow and a low grey sky.",
  "a stone undercroft with a low groin-vaulted ceiling, floor of soft old brick laid herringbone and worn hollow down the middle, salt bloom furring the limestone, a single lancet window high on one wall dropping a bar of dust-filled light, wine crates and folding chairs shoved into the far bay.",
@@ -423,9 +436,9 @@ IMPERFECTIONS = [
  "clip the top of the subject's head and one raised elbow off the top edge of the frame, as if the shot was fired off quickly without checking what was inside it.",
  "tilt the whole frame about three degrees clockwise so the door frame, the worktop edge and the skirting board all run visibly downhill to the right.",
  "push the person well off-centre into the left third and leave a large dead stretch of scuffed, empty wall filling the right half of the picture.",
- "let a bystander's shoulder and out-of-focus forearm cut into the bottom-right corner, unexplained and mostly outside the frame.",
- "land the sharpest plane on the shelf of tins and boxes behind the subject, so the background clutter is crisper than the face.",
- "blur the working hand and the tool it holds into a smeared motion trail while the head and shoulders stay reasonably sharp.",
+ "let an inanimate object intrude a little way into one corner — the end of a ladder, a hanging cable, the corner of a crate — unexplained and mostly outside the frame.",
+ "let ONE small object in the near foreground fall slightly out of focus, while she and her work stay sharp.",
+ "give the working hand a small amount of motion blur while her face and the rest of the frame stay sharp.",
  "throw the nearest foreground object — a bucket rim or a stack of tiles across the bottom of the frame — badly out of focus so it reads as a soft coloured mass.",
  "blow the window behind the subject to featureless pure white and let the glare bleed a soft halo over the window frame and the wall beside it.",
  "crush the shadow under the bench and inside the open cupboard to flat black with no recoverable detail and visible grainy noise speckling the dark areas.",
@@ -444,7 +457,7 @@ IMPERFECTIONS = [
  "tape a child's felt-tip drawing and a faded school photo to the wall behind at a slight angle with yellowed, peeling tape.",
 ]
 
-POOLS = [WOMEN, TOPS, TRADES, POSES, PHASES, CAMERAS2, LIGHT, SETTINGS, BOTTOMS, IMPERFECTIONS]
+POOLS = [WOMEN, TOPS, TRADES, POSES, PHASES, CAMERAS2, DISTANCES, SETTINGS, BOTTOMS, IMPERFECTIONS]
 RADIX = [len(p) for p in POOLS]
 SPACE = 1
 for r in RADIX:
@@ -516,7 +529,7 @@ def recipe(i: int) -> dict:
     # combination before repeating, and 47 keeps consecutive images far apart in the roster.
     cyc = (i * 47) % (len(WOMEN) * len(TOPS))
     picks[0], picks[1] = cyc // len(TOPS), cyc % len(TOPS)
-    woman, topi, trade, pose, phase, cam, light, setting, bottom, flaw = (
+    woman, topi, trade, pose, phase, cam, dist, setting, bottom, flaw = (
         POOLS[k][picks[k]] for k in range(len(POOLS)))
     skin, hair = woman
     warm = any(w in skin.lower() for w in ('olive', 'golden', 'brown', 'tan'))
@@ -530,7 +543,9 @@ def recipe(i: int) -> dict:
         "trade": trade["trade"], "trade_key": trade["key"], "grime": trade.get("grime", ""),
         "tool_name": trade["tool_name"], "tool_geometry": trade["tool_geometry"],
         "place": trade.get("place") or trade.get("job_context", ""),
-        "pose": pose, "expression": phase, "camera": cam, "light": light,
+        "pose": pose, "expression": phase, "camera": cam,
+        "distance": dist[0], "fill": dist[1],
+        "light": LIGHT[(i * 7) % len(LIGHT)],
         "setting": setting, "flaw": flaw,
         "picks": picks,
     }
@@ -540,7 +555,9 @@ def prompt(r: dict) -> str:
     """Recipe -> H3 image prompt. BUST carried over verbatim from the video pipeline, as instructed."""
     return (
 f"A single photorealistic still photograph, {r['aspect']}. "
-f"integrated_multimodal_description: {r['skin']} {SS.BUILD_DEFAULTS[0]} {SS.NOT_CURVY} {SS.BUST} "
+f"integrated_multimodal_description: {r['skin']} {SS.BUILD_DEFAULTS[0]} "
++ (f"{SS.NOT_CURVY} " if r['i'] % 5 else "")
++ f"{SS.BUST} "
 f"{r['hair']} {SS.FACE} "
 f"SHE WEARS: {r['top']}, {r['bottom']}, bare legs. {SS.NO_PANTS} "
 f"HER LEGS ARE BARE SKIN from the hem of the shorts all the way down to her boots — the shorts end "
@@ -550,24 +567,54 @@ f"The bare skin of her thighs and shins is visible in the picture. "
 f"HER SKIN CARRIES NO TATTOOS ANYWHERE — arms, shoulders, ribs, thighs and back are all unmarked "
 f"except by the dirt of the job. "
 f"SHE IS A {r['trade'].upper()} AND SHE IS DOING THAT EXACT JOB IN THIS PICTURE. "
+f"THE JOB MUST BE LEGIBLE TO A STRANGER: the thing being worked on is IN SHOT and visibly part-done, "
+f"so anyone looking can say what the job is, what stage it is at, and why it is being done in this "
+f"particular place. A woman holding a tool aimed at nothing is a failure. "
 f"THE TOOL IN HER HANDS IS {r['tool_name']}, and it is the only tool in shot: {r['tool_geometry']}. "
 f"It is unmistakably that tool, with those named parts and those proportions — not a generic object "
 f"of roughly that shape, and not a tool from a different trade. "
 f"WHERE — THIS EXACT PLACE, not a generic workshop: {r['setting']} "
+f"⚠ THE PLACE AND THE JOB MUST MAKE SENSE TOGETHER. If this trade could not credibly happen in that "
+f"place, the PLACE bends to fit the job — keep its materials, its light and its era, but put the "
+f"work somewhere it belongs. Indoor jobs do not happen in the open air; a job that needs a wall, a "
+f"bench, a vehicle or a machine has one. "
 f"The job itself belongs here: {r['place']} "
+f"THE THINGS AROUND HER BELONG TO THIS TRADE: the background props, the stock, the offcuts and the "
+f"half-finished work are what THIS job leaves lying about — not generic building-site clutter. "
 f"THE MOMENT: {r['pose']}. She is {r['moment']}. Her face carries {r['expression']}. "
-+ (f"THE DIRT OF THE JOB, placed and not general — never an even coating: {r['grime']} "
-   if r.get('grime') else "")
+f"⚠ THAT EXPRESSION HAS A CAUSE AND THE PICTURE SHOWS IT: something in the frame, or something she "
+f"is plainly reacting to just outside it, explains her face — a phone wedged between her shoulder "
+f"and her ear while both hands keep working, a radio, a mistake in the work itself, someone talking "
+f"from a doorway. A smile with no reason in the picture reads as posing for the camera. "
++ (f"THE DIRT OF THE JOB, placed and not general — never an even coating: {r['grime']} " if r.get('grime') else "")
++ f"HOW THE DIRT BEHAVES, because painted-on dirt is a tell: it is thickest where the hand actually "
+f"touches and thins to nothing a few inches away. On skin it sits WET and slightly shiny in the "
+f"creases and matt where it has dried and cracked. Old marks are faded and greyed, fresh ones are "
+f"black and glossy — both are present. It has picked up dust, so it is never pure black. It has "
+f"transferred: wherever she has gripped something there is a matching mark on the thing she "
+f"gripped, and wherever she has wiped her hand there is a smear on the cloth or her shorts. "
 + f"{TOOL_HOME} "
++ f"SHE HOLDS IT THE WAY THE TRADE HOLDS IT: the working end points at the work, her wrist is "
+  f"behind the tool driving it rather than dangling it, and the hand and grip match the force the "
+  f"job needs. A tradesperson glancing at this picture must not be able to say she is holding it "
+  f"wrong. "
+f"SHE HOLDS IT THE WAY THE TRADE HOLDS IT: the working end points at the work, her wrist is behind "
+f"the tool driving it rather than dangling it, and the grip matches the force the job needs. A "
+f"tradesperson glancing at this picture must not be able to say she is holding it wrong. "
 f"SPATIAL SENSE, and this is what separates a photograph from a collage: the thing she is working "
 f"on is IN FRONT OF HER HANDS and turned to face her, at the height and angle a person would "
 f"actually stand at to work it. Controls face the operator, a keyboard or console faces the person "
 f"using it, a workpiece is square to her body. Nothing she is using is turned away from her, "
 f"upside down, on the wrong side of her, or positioned so she could not physically reach it in the "
 f"way the picture shows. Her eyeline goes to the thing her hands are on. "
-f"FRAMING: {r['camera']}. Her upper body is prominent in the frame AND the tool is clearly in her "
-f"hands AND the room around her reads as a real working place — all three are present in the same "
-f"picture. Never a crop of her chest alone with no tool and no room in it. "
+f"FRAMING: {r['camera']} "
+f"CAMERA DISTANCE, and this overrides any instinct to move closer: the photographer is standing "
+f"{r['distance']} She occupies roughly {r['fill']} of the frame height and NO MORE. The rest of the "
+f"picture is the room she is working in — floor, walls, ceiling, the stuff around her. "
+f"SHE IS NOT CENTRED: place her off to one side, roughly a third in from the left or the right "
+f"edge, and let the working space fill the larger part of the frame. "
+f"The tool is clearly in her hands AND the room reads as a real working place. Never a crop of her "
+f"chest alone with no tool and no room in it. "
 f"HEAD ROOM, non-negotiable and more important than any framing note above: there is a "
 f"clear hand's width of empty space between the top of her hair and the top edge of the "
 f"picture. The top of her head is NEVER touched or cut by the frame edge. If the framing "
@@ -583,13 +630,25 @@ f"unmistakably that tool and not a vague object of roughly that shape. "
 f"NOBODY ELSE IS IN THE PICTURE: no second person, no extra pair of hands, no disembodied arm, "
 f"limb or gloved hand entering the frame from any edge. "
 f"LIGHT: {r['light']}. "
+f"WEAR AND MESS SPREAD THE WAY REAL WEAR SPREADS: footprints, dust, scuffs, spills and offcuts "
+f"cover the whole floor and every surface, thinning toward the edges of the room but never stopping "
+f"at a neat boundary. Nothing is arranged in a tidy patch in the middle of the frame. "
 f"{REALISM} "
 f"Real dirt and wear on her hands, her forearms and the tool itself; stray hairs escaping. "
-f"ONE DELIBERATE IMPERFECTION, because a real snapshot always has one — apply this and let it "
-f"genuinely spoil the tidiness of the picture: {r['flaw']} {SS.NO_TEXT} "
-f"HER WAIST AND HIPS: the hip bones stand proud above the waistband and the stomach is a flat hard "
-f"plane with a vertical line of muscle down its centre — narrow and straight-sided, never soft, "
-f"never wide, never rounded. Full bust, lean everywhere below it. "
+f"TEXT: keep writing out of the picture wherever possible. Where a label, a newspaper or a packet "
+f"is unavoidable it carries REAL, correctly spelled words in a LATIN alphabet — English or a "
+f"European language — never invented glyphs, never scrambled letters, and never an Asian script. "
+f"If real words cannot be rendered, the text is turned away, folded over, or thrown out of focus. "
+f"ONE DELIBERATE IMPERFECTION, because a real snapshot always has one: {r['flaw']} "
+f"⚠ APPLY IT NARROWLY. It affects only the small part of the picture it names. It must NEVER blur "
+f"or obscure her face, never soften the whole frame, and never add a person, a limb or a face that "
+f"is not hers. There is exactly ONE human being in this picture. "
++ (f"HER WAIST AND HIPS: the hip bones stand proud above the waistband and the stomach is a flat "
+   f"hard plane with a vertical line of muscle down its centre, narrow and straight-sided. "
+   if r['i'] % 5 else
+   f"HER BUILD: softer and fuller through the waist and hips, strong arms and shoulders underneath — "
+   f"a working body, not a gym body. ")
++ 
 f"She is an adult woman at work. {SS.EXPERT}"
 f" LAST AND ABOVE EVERYTHING ELSE: the top of her head is fully inside the picture with a clear "
 f"hand's width of empty space above her hair. If anything above would crop her crown, the camera "

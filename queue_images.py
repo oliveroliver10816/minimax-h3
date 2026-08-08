@@ -125,15 +125,18 @@ def main(start, count, tag, family=None, test=False):
 
         # PNG -> delivery JPEG at FULL upscaled size. No downscale: shrinking 3072 to 2048
         # gave 0.32 MB, and the whole point of this change is file size that reflects real detail.
+        # paths resolved OUTSIDE the f-string — an f-string expression cannot contain a backslash
+        png_dir = r'D:\aifilm\out\testshots' if TEST_MODE else r'D:\aifilm\out\still'
+        jpg_dir = r'D:\aifilm\out\testshots' if TEST_MODE else r'D:\aifilm\out\stills'
         still = (
             f"$fm='D:\\aifilm\\tools\\ffmpeg\\bin\\ffmpeg.exe'; if (-not (Test-Path $fm)) {{ $fm='ffmpeg' }}\n"
-            f"$src=(Get-ChildItem 'D:\\aifilm\\out\\still' -Filter '{name}_*.png' "
+            f"$src=(Get-ChildItem '{png_dir}' -Filter '{name}_*.png' "
             f"-ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | "
             f"Select-Object -First 1).FullName\n"
-            f"$dir='D:\\aifilm\\out\\stills'; New-Item -ItemType Directory -Path $dir -Force | Out-Null\n"
+            f"$dir='{jpg_dir}'; New-Item -ItemType Directory -Path $dir -Force | Out-Null\n"
             f"if (-not $src) {{ 'MISSING {name} — no PNG produced'; exit 1 }}\n"
             f"$dst=\"$dir\\{name}.jpg\"\n"
-            f"& $fm -y -v error -i $src -filter_complex_script '{PROJ}\\phone_look.fc' "
+            f"& $fm -y -v error -i $src -/filter_complex '{PROJ}\\phone_look.fc' "
             f"-map '[out]' -q:v 3 -pix_fmt yuvj420p $dst\n"
             f"if ($LASTEXITCODE -ne 0) {{ 'FFMPEG FAILED'; exit 1 }}\n"
             f"Add-Type -AssemblyName System.Drawing\n"
@@ -145,12 +148,13 @@ def main(start, count, tag, family=None, test=False):
             f"& $fm -y -v error -i $dst -vf \"scale=430:-2\" -q:v 6 $tmp\n"
             f"'SHEET_B64:{name}:' + [Convert]::ToBase64String([IO.File]::ReadAllBytes($tmp))\n"
             f"Remove-Item -Force $tmp\n"
+            + ("" if TEST_MODE else
             f"$idx = Get-ChildItem $dir -Filter *.jpg | ForEach-Object {{"
             f" @{{ name = $_.Name; bytes = [int]$_.Length;"
             f" mtime = [int][double]::Parse((Get-Date $_.LastWriteTimeUtc -UFormat %s)) }} }}\n"
             f"@{{ stills = @($idx) }} | ConvertTo-Json -Depth 4 -Compress | "
             f"Set-Content -Encoding UTF8 \"$dir\\_index.json\"\n"
-            f"'MANIFEST ' + @($idx).Count + ' stills'\n")
+            f"'MANIFEST ' + @($idx).Count + ' stills'\n"))
         ids.append((enqueue(f'{tag}-still-{r["i"]:05d}', still, 600), f'still-{name}'))
 
         # the card runs at 93-95 C and throttles on back-to-back work; an image is a third of a clip
