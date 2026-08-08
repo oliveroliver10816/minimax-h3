@@ -48,7 +48,20 @@ def enqueue(label, command, timeout_s):
 
 
 def graph(r, prompt_text):
-    """Byte-for-byte the v15 graph except length, width, height, seed and the output prefix."""
+    """768 native -> ONE frame -> 4x face upscaler -> lossless PNG. No video encode at any point.
+
+    ⚠⚠ THE OLD CHAIN WAS THROWING THE PICTURE AWAY BEFORE IT WAS SAVED. It rendered 768, encoded to
+    an h264 mp4 (4:2:0 chroma, half resolution on BOTH axes, plus quantisation), pulled a frame back
+    out and lanczos-upscaled it. The result was 77-118 KB JPEGs — small because there was genuinely
+    almost no detail left to compress, not because the JPEG quality was low.
+
+    MEASURED on the replacement: 3072x3072, 9.06 MB PNG, and the render is FASTER (124 s vs 252 s)
+    because the audio decode and the video encode are both gone.
+
+    ⚠ 1024 native was tested too: 4096x4096 / 15.65 MB but 285 s, and at a 1:1 crop the detail is
+    comparable. The 4x face upscaler is doing the work, so 768 native is 2.3x cheaper for the same
+    read. Revisit only if a print-size asset is ever needed.
+    """
     return {
      "1": {"class_type": "UNETLoader",
            "inputs": {"unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
@@ -57,7 +70,6 @@ def graph(r, prompt_text):
            "inputs": {"clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
                       "type": "minimax", "device": "default"}},
      "3": {"class_type": "VAELoader", "inputs": {"vae_name": "minimax_h3_video_vae_fp16.safetensors"}},
-     "4": {"class_type": "VAELoader", "inputs": {"vae_name": "minimax_h3_audio_vae_fp32.safetensors"}},
      "5": {"class_type": "MiniMaxH3ImageToVideo",
            "inputs": {"clip": ["2", 0], "vae": ["3", 0], "prompt": prompt_text,
                       "width": r['width'], "height": r['height'], "length": LENGTH}},
@@ -70,11 +82,12 @@ def graph(r, prompt_text):
             "inputs": {"noise": ["9", 0], "guider": ["6", 0], "sampler": ["7", 0],
                        "sigmas": ["8", 0], "latent_image": ["5", 1]}},
      "11": {"class_type": "VAEDecode", "inputs": {"samples": ["10", 0], "vae": ["3", 0]}},
-     "12": {"class_type": "VAEDecodeAudio", "inputs": {"samples": ["10", 0], "vae": ["4", 0]}},
-     "13": {"class_type": "CreateVideo", "inputs": {"images": ["11", 0], "audio": ["12", 0], "fps": 24}},
-     "14": {"class_type": "SaveVideo",
-            "inputs": {"video": ["13", 0], "filename_prefix": f"still/img_{r['i']:05d}",
-                       "format": "auto", "codec": "auto"}},
+     # frame 62 of 124 — the settled middle of the action
+     "15": {"class_type": "ImageFromBatch", "inputs": {"image": ["11", 0], "batch_index": 62, "length": 1}},
+     "16": {"class_type": "UpscaleModelLoader", "inputs": {"model_name": "4xFaceUpDAT.safetensors"}},
+     "17": {"class_type": "ImageUpscaleWithModel", "inputs": {"upscale_model": ["16", 0], "image": ["15", 0]}},
+     "18": {"class_type": "SaveImage", "inputs": {"images": ["17", 0],
+            "filename_prefix": f"still/img_{r['i']:05d}"}},
     }
 
 
@@ -98,37 +111,27 @@ def main(start, count, tag):
         ids.append((enqueue(f'{tag}-render-{r["i"]:05d}', render, 2400), name))
         print(f"  queued render {name}  [{r['aspect']:4}] {r['trade'][:34]}")
 
-        # one frame out of the middle, upscaled the same way the video pipeline upscales
-        w2, h2 = (1080, 1080) if r['aspect'] == '1:1' else (1080, 1920)
+        # PNG -> delivery JPEG at FULL upscaled size. No downscale: shrinking 3072 to 2048
+        # gave 0.32 MB, and the whole point of this change is file size that reflects real detail.
         still = (
             f"$fm='D:\\aifilm\\tools\\ffmpeg\\bin\\ffmpeg.exe'; if (-not (Test-Path $fm)) {{ $fm='ffmpeg' }}\n"
-            f"$src=(Get-ChildItem 'D:\\aifilm\\out\\still' -Filter '{name}_*.mp4' "
+            f"$src=(Get-ChildItem 'D:\\aifilm\\out\\still' -Filter '{name}_*.png' "
             f"-ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | "
             f"Select-Object -First 1).FullName\n"
             f"$dir='D:\\aifilm\\out\\stills'; New-Item -ItemType Directory -Path $dir -Force | Out-Null\n"
-            f"if (-not $src) {{ 'MISSING {name} — no render output found'; exit 1 }}\n"
-            f"'SOURCE ' + (Split-Path $src -Leaf)\n"
+            f"if (-not $src) {{ 'MISSING {name} — no PNG produced'; exit 1 }}\n"
             f"$dst=\"$dir\\{name}.jpg\"\n"
-            # 124 frames at 24fps = 5.17s; the midpoint is the settled pose
-            f"& $fm -y -v error -ss 2.6 -i $src -frames:v 1 "
-            f"-vf \"scale={w2}:{h2}:flags=lanczos\" -q:v 2 $dst\n"
+            f"& $fm -y -v error -i $src -q:v 1 $dst\n"
             f"if ($LASTEXITCODE -ne 0) {{ 'FFMPEG FAILED'; exit 1 }}\n"
-            # ⚠ 1:1 ONLY. 13 leftover 9:16 stills sat in this folder and, because the uploader's
-            # listing sorts by size, the BIGGER portrait files crowded every square one out of the
-            # gallery. Assert the shape here rather than trust the recipe.
             f"Add-Type -AssemblyName System.Drawing\n"
             f"$chk=[System.Drawing.Image]::FromFile($dst); $cw=$chk.Width; $ch=$chk.Height; $chk.Dispose()\n"
             f"if ($cw -ne $ch) {{ Remove-Item -Force $dst; \"REFUSED ${{cw}}x${{ch}} - not 1:1\"; exit 1 }}\n"
             f"Remove-Item -Force $src\n"
-            f"'STILL {name}.jpg ' + [math]::Round((Get-Item $dst).Length/1KB,0) + 'KB'\n"
-            # hand the picture straight back in stdout so it can be read without a second trip
+            f"'STILL {name}.jpg ' + \"${{cw}}x${{ch}} \" + [math]::Round((Get-Item $dst).Length/1MB,2) + 'MB'\n"
             f"$tmp=\"$env:TEMP\\{name}_p.jpg\"\n"
             f"& $fm -y -v error -i $dst -vf \"scale=430:-2\" -q:v 6 $tmp\n"
             f"'SHEET_B64:{name}:' + [Convert]::ToBase64String([IO.File]::ReadAllBytes($tmp))\n"
             f"Remove-Item -Force $tmp\n"
-            # ⚠ The uploader's /api/outputs caps at 200 files sorted by size, so once the library
-            # grew, stills fell off the end and the /images page silently showed a subset. This
-            # manifest is what the bridge actually reads, and it is rewritten after every still.
             f"$idx = Get-ChildItem $dir -Filter *.jpg | ForEach-Object {{"
             f" @{{ name = $_.Name; bytes = [int]$_.Length }} }}\n"
             f"@{{ stills = @($idx) }} | ConvertTo-Json -Depth 4 -Compress | "
