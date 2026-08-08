@@ -297,7 +297,7 @@ BOTTOMS = [
 ]
 
 # Bob, 2026-08-08: "we'll only generate 1:1 images! not 9:16!"
-SQUARE = (768, 768)
+SQUARE = (1152, 1152)   # native, never upscaled — see the resolution test
 MOMENTS = ["mid-action, the work actually happening under her hands right now",
            "in the pause between two goes at it, the work half done in front of her"]
 
@@ -383,7 +383,7 @@ def recipe(i: int) -> dict:
         "i": i, "aspect": "1:1", "width": w, "height": h, "moment": moment,
         "seed": int(hashlib.sha256(f"still:{i}".encode()).hexdigest()[:16], 16) % (2 ** 32),
         "skin": skin, "hair": hair, "top": top, "bottom": bottom,
-        "trade": trade["trade"], "trade_key": trade["key"],
+        "trade": trade["trade"], "trade_key": trade["key"], "grime": trade.get("grime", ""),
         "tool_name": trade["tool_name"], "tool_geometry": trade["tool_geometry"],
         "place": trade.get("place") or trade.get("job_context", ""),
         "pose": pose, "expression": expr, "camera": cam, "light": light, "air": air,
@@ -404,7 +404,9 @@ f"It is unmistakably that tool, with those named parts and those proportions —
 f"of roughly that shape, and not a tool from a different trade. "
 f"WHERE: {r['place']} "
 f"THE MOMENT: {r['pose']}. She is {r['moment']}. Her face carries {r['expression']}. "
-f"{TOOL_HOME} "
++ (f"THE DIRT OF THE JOB, placed and not general — never an even coating: {r['grime']} "
+   if r.get('grime') else "")
++ f"{TOOL_HOME} "
 f"FRAMING: {r['camera']}. Her upper body is prominent in the frame AND the tool is clearly in her "
 f"hands AND the room around her reads as a real working place — all three are present in the same "
 f"picture. Never a crop of her chest alone with no tool and no room in it. "

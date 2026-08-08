@@ -84,9 +84,11 @@ def graph(r, prompt_text):
      "11": {"class_type": "VAEDecode", "inputs": {"samples": ["10", 0], "vae": ["3", 0]}},
      # frame 62 of 124 — the settled middle of the action
      "15": {"class_type": "ImageFromBatch", "inputs": {"image": ["11", 0], "batch_index": 62, "length": 1}},
-     "16": {"class_type": "UpscaleModelLoader", "inputs": {"model_name": "4xFaceUpDAT.safetensors"}},
-     "17": {"class_type": "ImageUpscaleWithModel", "inputs": {"upscale_model": ["16", 0], "image": ["15", 0]}},
-     "18": {"class_type": "SaveImage", "inputs": {"images": ["17", 0],
+     # ⚠ NO UPSCALER. 4x interpolation added pixels, not detail, and broke up under zoom. Measured
+     # natively at the same seed and prompt: 768 = 115 s and visibly soft, 1152 = 389 s with real
+     # detail (sweat droplets, freckles, individual hairs), 1536 = 1043 s for a marginal gain.
+     # 1152 native is the knee of the curve, and every pixel in it is real.
+     "18": {"class_type": "SaveImage", "inputs": {"images": ["15", 0],
             "filename_prefix": f"still/img_{r['i']:05d}"}},
     }
 
@@ -133,7 +135,8 @@ def main(start, count, tag):
             f"'SHEET_B64:{name}:' + [Convert]::ToBase64String([IO.File]::ReadAllBytes($tmp))\n"
             f"Remove-Item -Force $tmp\n"
             f"$idx = Get-ChildItem $dir -Filter *.jpg | ForEach-Object {{"
-            f" @{{ name = $_.Name; bytes = [int]$_.Length }} }}\n"
+            f" @{{ name = $_.Name; bytes = [int]$_.Length;"
+            f" mtime = [int][double]::Parse((Get-Date $_.LastWriteTimeUtc -UFormat %s)) }} }}\n"
             f"@{{ stills = @($idx) }} | ConvertTo-Json -Depth 4 -Compress | "
             f"Set-Content -Encoding UTF8 \"$dir\\_index.json\"\n"
             f"'MANIFEST ' + @($idx).Count + ' stills'\n")
@@ -141,7 +144,14 @@ def main(start, count, tag):
 
         # the card runs at 93-95 C and throttles on back-to-back work; an image is a third of a clip
         # so the cooldown is a third of the video one
-        ids.append((enqueue(f'{tag}-cool-{r["i"]:05d}', 'Start-Sleep -Seconds 120', 300), 'cool'))
+        ids.append((enqueue(f'{tag}-cool-{r["i"]:05d}',
+            # temperature-gated instead of a flat sleep: it only waits if the card is
+            # actually hot. Measured 51-77 C on these renders, well under the 93-95 C
+            # throttle point, so a fixed 2-minute sleep was mostly wasted wall time.
+            'for ($i=0; $i -lt 20; $i++) { '
+            '$t=[int](nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader); '
+            'if ($t -lt 80) { "gpu ${t}C - ok"; break }; Start-Sleep -Seconds 15 }',
+            420), 'cool'))
         time.sleep(4)
 
     json.dump([{'id': i, 'label': l} for i, l in ids], open(f'{tag}_jobs.json', 'w'), indent=1)
