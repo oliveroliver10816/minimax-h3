@@ -75,12 +75,13 @@ TRADES = _trades()
 REALISM = (
     "SHOT ON A CURRENT FLAGSHIP PHONE, MAIN CAMERA, HANDHELD — this is a photograph a co-worker "
     "actually took, not a render and not a studio shoot.\n"
-    "OPTICS: roughly a 24mm-equivalent lens wide open, so ONE plane is genuinely sharp — her eyes "
-    "and the tool in her hands — and everything falls off gently from there. The far wall is softer "
-    "than her face. The background is separated but NOT creamy: a small sensor gives shallow-ish, "
-    "busy, slightly nervous bokeh with recognisable shapes still in it, never a smooth wash. Mild "
-    "softness and slight stretching in the extreme corners. Faint vignetting. A trace of purple-green "
-    "fringing on the hardest highlight edges — a chrome rim, a window frame.\n"
+    "OPTICS: a 24mm-equivalent phone main camera at f/1.8 — which, because the sensor is tiny, "
+    "behaves like f/6.3 on a full-frame camera. THE DEPTH OF FIELD IS DEEP. She is sharp from her "
+    "nearest hand to the back of her head, and the room behind her is RECOGNISABLY SHARP too: the "
+    "far wall reads clearly, only marginally softer than her face. It is never blurred into a wash, "
+    "never creamy, and never separated from her — nothing in this picture is thrown out of focus. "
+    "The lens is at its physical limit even in the centre, so no detail anywhere is razor sharp at "
+    "the pixel level. The corners are additionally soft and slightly smeared, and slightly darker.\n"
     "SENSOR AND PROCESSING: computational HDR, so the window blows to near-white with a little halo "
     "of glow around it while the shadows are lifted and slightly flat. Real luminance noise in the "
     "dark corners and in the shadow side of her body, finer in the bright areas. Colour is straight "
@@ -92,8 +93,9 @@ REALISM = (
     "blemishes left in, sweat shine on the forehead, collarbone and upper chest that breaks up "
     "rather than glowing evenly. Where skin is out of the focal plane it is SOFT — not a smooth "
     "surface, an out-of-focus one.\n"
-    "MOTION: if her hands are moving they carry a small amount of real motion blur while her face "
-    "stays sharp, because the shutter was around 1/120.\n"
+    "MOTION: a phone raises ISO and stacks several exposures rather than letting the shutter drag, "
+    "so moving hands come out mostly frozen with a faint doubled or torn edge where the frames did "
+    "not quite align — not a smooth cinematic motion blur.\n"
     "🛑 WHAT THIS MUST NOT LOOK LIKE — these are the tells to avoid, all of them: NOT hyperreal, NOT "
     "ultra-detailed, NOT 8K, NOT 'high clarity'. No uniform edge-to-edge sharpness. No micro-contrast "
     "or clarity slider pushed up. No HDR halos around her outline. No airbrushed, waxy, poreless or "
@@ -320,14 +322,129 @@ def set_family(fam):
     global ONLY_FAMILY, TRADES, POOLS, RADIX, SPACE
     ONLY_FAMILY = fam
     TRADES = _trades()
-    POOLS = [WOMEN, TOPS, TRADES, POSES, EXPRESSIONS, CAMERAS, LIGHT, TIME_AIR, BOTTOMS, MOMENTS]
+    
+    POOLS = [WOMEN, TOPS, TRADES, POSES, PHASES, CAMERAS2, LIGHT, SETTINGS, BOTTOMS, IMPERFECTIONS]
     RADIX = [len(p) for p in POOLS]
     SPACE = 1
     for r in RADIX:
         SPACE *= r
     return len(TRADES)
 
-POOLS = [WOMEN, TOPS, TRADES, POSES, EXPRESSIONS, CAMERAS, LIGHT, TIME_AIR, BOTTOMS, MOMENTS]
+# ═══════════════════════════════════════════════════════════════════════════════
+# ⭐⭐ REALISM POOLS — 2026-08-08. Bob: "THESE ARE WAY TOO PERFECT TO BE CALLED AND IDENTIFIED AS AI
+# ON FIRST SIGHT ... ADD SOME NATURAL ERRORS, SOME OTHER ELEMENTS IN THE IMAGE THAT APPEAR IN NORMAL
+# DAY TO DAY LIFE" · "WHEREVER THERE IS WORK IN WORKSHOPS, EACH WORKSHOP LOOKS EXACTLY 100% SAME"
+# · "the only game is about EXPRESSIONS" · "TOO MUCH CLOSEUP IS ALSO BAD".
+# ═══════════════════════════════════════════════════════════════════════════════
+
+PHASES = [
+ "chin lifted and eyes travelling slowly along the whole job from one end to the other, mouth closed, one hand flat on her hip and nothing touched yet",
+ "a long breath drawn in through the nose with the shoulders rising and dropping, eyes fixed on the first fixing she will have to break, jaw loose",
+ "eyebrows pulled together and lips pressed thin at the size of what is in front of her, weight settled back onto one heel, both arms hanging",
+ "half a smile at one corner only and eyes narrowed on the work as if she already knows how it goes, thumb turning the tool over once in her palm before she starts",
+ "eyes running along a rack of stock at head height, lips parted and moving faintly as she counts lengths, one arm already reaching for the third from the left",
+ "brow furrowed and head tipped back, squinting up at a top shelf just out of reach, one heel lifting off the floor before she commits to it",
+ "mouth pulled hard to one side at a bent length half drawn out of the pile, eyes flicking down it to the far end, elbow braced to slide it back",
+ "both eyebrows up and eyes wide for half a second at how heavy the bundle comes off the rack, shoulders hitched, mouth open on the intake of breath",
+ "eyes locked at a hand's distance on the line she is marking, lower lip caught between her teeth, the whole face still while only the pencil hand moves",
+ "one eye almost shut and the other sighting down the edge she has just trued, mouth open a crack, head turned side-on to the material",
+ "brow smooth and eyes down, an unhurried steady blink between passes, shoulders dropped low and loose as the blade goes over the stone again",
+ "cheeks blown out on a long exhale as she straightens up from the layout, eyes sweeping the set-out one more time, both hands going to the small of her back",
+ "jaw set and eyes narrowed to slits, breath held, both shoulders driving forward through the tool at the hard part of the cut",
+ "mouth open and chest rising fast between goes, eyes never leaving the same spot on the work, sweat running down at the temple",
+ "brow drawn low and the tip of her tongue at the corner of her mouth, head tilted in close, hands moving in small deliberate increments",
+ "her face gone slack and unwatched, eyes soft on the work, mouth slightly open, so far inside the job that nothing else is registering",
+ "one eye shut and the other running flat along the finished surface at a grazing angle, mouth firm, her cheek almost touching it",
+ "eyebrows up and head drawn back a full pace, eyes moving left to right across the whole job, arms folded, chin tucked down",
+ "lips moving without sound as she reads the figure off the tape a second time, eyes flicking between the tape and the work, brow tight",
+ "eyes down on a phone screen held in one filthy hand while the other hovers over the work, brow furrowed and mouth pursed, comparing the two",
+ "both hands lifting clear of the work and hanging in the air, eyes wide and fixed on what she has done, mouth open with nothing coming out of it",
+ "eyes closed and head tipped back, a slow grin spreading as her shoulders finally come down off her ears",
+ "the smile falling off her face in stages as she sees the flaw, eyes fixed on it, mouth going flat, one hand still resting where it was",
+ "jaw clenched and nostrils flared at the split she has just made, eyes shut hard for a second, fist tightening on the tool",
+ "head snapping around toward a shout off frame, eyebrows up, mouth open mid-word, the tool stopped dead against the work",
+ "chin lifting and a slow grin breaking at something said from the doorway behind the camera, eyes following the voice as it moves, hands still on the work",
+ "eyes rolling once and the mouth dragged hard to one side, shoulders sagging, head turned away toward whoever is talking off frame",
+ "one eyebrow raised and the head tipped a fraction, a flat unimpressed stare held on empty space past the edge of the picture, mouth closed",
+]
+
+# Every place must be unmistakable from every other — different fabric, floor, light, mess, era.
+SETTINGS = [
+ "a victorian railway arch in east london, blue engineering brick curving overhead and going soot-black at the crown, floor of oil-stained concrete with a filled-in inspection pit still showing as a rectangle, the roller shutter half up letting in a wedge of orange street-sodium, broken pallets and a pyramid of dented paint tins along the back wall.",
+ "a lean-to tacked onto the back of a red-brick terrace, roof of yellowed corrugated polycarbonate letting the light down grey and shadowless, floor of mismatched cracked paving slabs with moss in the joints, a humming chest freezer and a bicycle hung on hooks eating half the width, a bag of bird seed split on the step.",
+ "a rusted forty-foot shipping container standing on a gravel yard, ribbed steel walls beaded with condensation, plywood-over-steel floor gone spongy near the threshold, one long led strip cable-tied to the ceiling and run off a car battery, both doors swung wide onto flat white daylight and a wall of stacked tyres.",
+ "a stone farm outbuilding with flagstones worn into shallow dips, whitewash flaking off rubble walls in palm-sized sheets, swallow nests and their streaks on the tie beam, feed sacks and coiled blue baler twine heaped in the corner, one small deep-set window dropping a single hard slab of light onto the floor.",
+ "a college teaching workshop with polished sealed concrete and yellow walkway lines painted across it, grey steel benches at identical spacing, ranks of suspended fluorescent tubes in wire guards, numbered lockers and laminated safety posters on painted blockwork, everything swept and nothing left standing out of place.",
+ "a basement under a 1930s apartment block with the ceiling barely clearing her head, painted-over brick, lagged pipes sweating overhead, cracked terrazzo floor sloping to a rusted drain, one caged bulb, and a tide line of damp climbing the wall behind stacked plastic crates.",
+ "the inside of a mobile van, ribbed black rubber matting underfoot, pegboard walls of hanging tools and stacked yellow plastic bins, a dome light glowing in the ceiling liner, rear doors swung open onto a wet suburban street with parked cars' tail-lights smeared in the rain.",
+ "a flat rooftop in a hot dry country, bitumen felt and loose gravel underfoot, black plastic water tanks and a thicket of satellite dishes crowding behind, a washing line strung between two aerials, no shade anywhere and a hard white overhead sun bleaching the colour out of everything.",
+ "a big timber barn in the american midwest, floor half hard-packed dirt and half worn plank, gaps between the board siding throwing stripes of dust-thick light across everything, chaff hanging in the air, old feed sacks and a dead tractor under a tarp at the far end.",
+ "an open-sided boat shed on a tidal slipway, green-slimed timber piles holding up a sagging corrugated roof, sand-gritted concrete ramp running down into grey water, gulls lined along the ridge, coils of frayed rope and blue fish crates stacked against the seaward wall.",
+ "a narrow shophouse unit on an asian side-street, roller shutter pushed up to shoulder height, cream floor tiles gone grey at the doorway, blue tarpaulin patching the ceiling, tangled ductwork and cable bundles overhead, the street outside washing pink and green neon into the front metre of the room.",
+ "a private garage-atelier behind a modern house, seamless grey epoxy floor without a single mark on it, floor-to-ceiling white cabinets, a glass wall onto a mown lawn, black track spotlights on a ceiling rail, one espresso cup on the bench as the only object out of place.",
+ "a cavernous soviet-era factory hall, painted concrete columns receding into gloom, an overhead crane rail on riveted brackets, a clerestory of steel-framed windows with a third of the panes gone, teal-painted machine bases still bolted to the floor, pigeon feathers and drifted grit banked in the corners.",
+ "an open-sided village workspace of mud brick and tin, swept earth floor packed hard and shiny, a woven rope cot pushed against one wall, an aluminium pot and a plastic jerrycan by the post, dappled shade from a mango tree sliding across half of it.",
+ "a corrugated quonset hut on a gravel pad, arched ribbed roof with every bolt head showing, floor of gravel gone black with spilt oil, a propane heater roaring on a stand, the roller door open onto flat snow and a low grey sky.",
+ "a stone undercroft with a low groin-vaulted ceiling, floor of soft old brick laid herringbone and worn hollow down the middle, salt bloom furring the limestone, a single lancet window high on one wall dropping a bar of dust-filled light, wine crates and folding chairs shoved into the far bay.",
+ "a suburban double garage nobody has cleared in twenty years, cracked oil-blotched concrete, pegboard with the outlines of missing tools drawn on in marker, children's bikes and christmas boxes stacked to the rafters, one flickering fluorescent batten, the up-and-over door tilted open onto a driveway.",
+ "a clean modern bay with pale grey seamless vinyl coved up the walls, white composite panelling, flush led ceiling panels giving shadowless light, clear stacking bins on a rail, one blue trolley and a laminated card in a holder by the door, no dust anywhere at all.",
+ "a 1970s municipal depot room, brown quarry-tile floor, mustard glazed brick to waist height and cream gloss above, wired-glass windows in steel frames, an enamelled gas heater bracketed to the wall, a wooden key cabinet with a yellowed rota pinned beside it.",
+ "the shell of a half-built house, bare sand-cement screed printed with footsteps in the dust, taped and unpainted plasterboard, window openings still open to the weather with polythene flapping in them, a festoon of caged bulbs strung along the joists, bags of adhesive stacked in the doorway.",
+ "an attic room above a shop, sloping rafters forcing her to stand off-centre, wide bare floorboards with old nail heads standing proud, a dormer window of wavy glass looking onto wet slate roofs, water-stained cardboard stock boxes packed to the eaves, one bulb on a twisted flex.",
+ "an open-sided shade structure at a desert roadside, sand floor scuffed into ridges, shade cloth lashed to scaffold poles and snapping in the wind, cut-down oil drums and a stack of bald tyres, heat shimmer over the tarmac beyond, the light coming through the mesh as a moving grid.",
+ "a converted horsebox parked on grass, aluminium walls with the original rubber matting still glued to them, a folding step down into churned mud, a small perspex roof hatch propped open for light, a kettle and a mug on a shelf held in by a bungee cord.",
+ "a former tram depot with cast-iron columns marching in rows, rails still set into a granite-sett floor, north-facing sawtooth roof lights glazed in wired glass, whitewash flaking off the brick to shoulder height, a heap of swept grit and a stack of steel drums under the nearest column.",
+]
+
+# A THIRD close, a THIRD medium, a THIRD wide. Even the widest keeps her head in frame.
+CAMERAS2 = [
+ "one pace off her right shoulder, head and the top of her chest filling the frame, phone at her own eye height and turned three-quarters onto her face — at that range the wide phone lens crushes the bay to two thin slivers of wall either side of her shoulders, so the room behind her reads only as colour.",
+ "two paces back, framed from the crown of her head down to the elastic band under her bust, phone at her chin height and tilted up two or three degrees, dead side-on so her profile crosses the frame — the far wall sits behind her as one flat continuous plane with no depth cue at all.",
+ "a pace and a half in front of her and low, phone at her sternum height angled up under her jaw, three-quarters to her front — ceiling, roof beam and the top of the work light take over the whole background and the floor leaves the picture entirely.",
+ "two paces off her left and a little behind her, head and chest with her cheekbone read past the line of her shoulder, phone at her forehead height angled slightly down, three-quarter behind — the only background left is the work surface itself, cropped down to a plain field of colour.",
+ "one pace directly over her shoulder, the back of her shoulder blocking the near corner and her face turned back to the lens across the top half of the frame, phone at her ear height — her hands and the tool sit soft and unfocused in the far half, so the picture is her face against her own work.",
+ "two paces away and high, phone held a hand's width above the top of her head looking down at her upturned face, head and chest only — the floor and the debris scattered on it become the entire background and every vertical in the room drops out of frame.",
+ "three paces back, waist up with both hands and the whole tool inside the same frame, phone at her chest height and square onto her working line — the near half of the bay opens up behind her, bench and window and the wall she is working on all legible.",
+ "four paces off her right side, full body from her shoes to a hand's width of clear air above her hair, phone at her hip height so the lens looks slightly up at her, dead side-on — the far wall and the opening beyond it both fall into frame and give the room real depth behind her.",
+ "three and a half paces behind her left shoulder, from the back of her knee to above her bun with her face in quarter profile past her cheek, phone at her shoulder height, three-quarter behind — the work surface runs away from her into the top third so the frame reads as the job she is facing.",
+ "four paces in front of her and low, phone at knee height angled up, her full body with clear space above her hair at the top edge, three-quarters to her front — the wall falls away below her and the roof structure fills everything above, which makes her read tall against the building.",
+ "three paces away with the phone held above the photographer's own head and angled down, waist up with the work spread out below her, three-quarters from her front — the floor and the work become the whole background and there is no horizon line anywhere in the frame.",
+ "a pace and a half behind and to one side, waist up over her shoulder with her head turned far enough that the lens gets her eye, phone at the height of her shoulder — her back and upper arm hold the left third and the rest of the bay opens out past her into the depth of the room.",
+ "six paces back, the whole bay in frame with her standing at the work a third in from the left and still filling the middle third of the frame height, phone at her eye height, three-quarters to her front — racking, floor and far wall all read as real context while her whole head stays clear of the top edge with the light on her face.",
+ "six paces off her working side, dead side-on, the full length of the bench in frame with her upright at the middle of it and her whole body head to boots, phone at her chest height — the room reads as one long plane left to right, and the light comes across her rather than behind her so her face still resolves at that distance.",
+ "five paces away and low, phone set almost at floor height and tilted up, the room from floor to roof with her standing at the work in the near third and her head high in the frame, three-quarters to her front — the low line replaces the clutter behind her with clean ceiling, and she breaks the roof line with her whole head and shoulders.",
+ "six paces away and high, phone at the top of a step ladder looking down across the room, the whole floor plan visible with her at the work in the lower third, three-quarter behind — the floor becomes the background and the layout of the job is fully legible, and her chin stays lifted so her whole face is inside the picture and not just the top of her head.",
+ "five paces away through an open doorway with the camera out in the corridor and her three paces inside the room, her whole body standing in the opening, phone at her eye height, three-quarters to her front — the dark doorframe brackets all four sides and kills everything outside the room, and her head sits well inside the opening with clear air above it.",
+ "six paces back from the far corner, the entire room in one frame with her at the work diagonally opposite and still taking up half the frame height, phone at chest height angled slightly up, three-quarters onto her — the whole depth of the space reads at once and she holds as the subject because she is the only figure in it and the only thing the light is on, her whole head clear of the top edge.",
+]
+
+# Framing accidents, focus accidents, exposure accidents, and REAL-WORLD CLUTTER.
+IMPERFECTIONS = [
+ "clip the top of the subject's head and one raised elbow off the top edge of the frame, as if the shot was fired off quickly without checking what was inside it.",
+ "tilt the whole frame about three degrees clockwise so the door frame, the worktop edge and the skirting board all run visibly downhill to the right.",
+ "push the person well off-centre into the left third and leave a large dead stretch of scuffed, empty wall filling the right half of the picture.",
+ "let a bystander's shoulder and out-of-focus forearm cut into the bottom-right corner, unexplained and mostly outside the frame.",
+ "land the sharpest plane on the shelf of tins and boxes behind the subject, so the background clutter is crisper than the face.",
+ "blur the working hand and the tool it holds into a smeared motion trail while the head and shoulders stay reasonably sharp.",
+ "throw the nearest foreground object — a bucket rim or a stack of tiles across the bottom of the frame — badly out of focus so it reads as a soft coloured mass.",
+ "blow the window behind the subject to featureless pure white and let the glare bleed a soft halo over the window frame and the wall beside it.",
+ "crush the shadow under the bench and inside the open cupboard to flat black with no recoverable detail and visible grainy noise speckling the dark areas.",
+ "mix colour temperatures with no correction — warm orange tungsten on one side of the face, cold green-blue fluorescent from the ceiling on the other — so skin tone is inconsistent across the picture.",
+ "smear one corner of the image with greasy-fingerprint lens haze that lifts the blacks and kills contrast in that part of the frame only.",
+ "add a chain of small green and magenta polygonal flare ghosts running diagonally from the ceiling light across the frame.",
+ "use wide-angle phone lens distortion so vertical lines near the edges lean inwards and the hand closest to the camera looks unnaturally large.",
+ "leave a half-drunk mug of tea with a brown tannin ring inside it on the nearest flat surface, handle turned the wrong way.",
+ "drape a dark coat and a jumper over the back of a chair in the background with the sleeves hanging unevenly towards the floor.",
+ "run a white phone charging cable from a wall socket across the floor to a phone lying face down on an upturned crate.",
+ "leave a crumpled supermarket carrier bag, half full and slumped over, on the floor at the very edge of the frame.",
+ "put a flattened dog bed with hair matted into it and a chewed rubber toy in the corner, nothing to do with the work being done.",
+ "leave a half-eaten sandwich on its unfolded wrapper beside an open crisp packet on the windowsill.",
+ "stand a paint-spattered portable radio with its aerial extended on a shelf, plugged into a daisy-chained extension lead.",
+ "pile unrelated household paperwork, an opened envelope and a curled free newspaper on the side, weighed down by a roll of tape.",
+ "tape a child's felt-tip drawing and a faded school photo to the wall behind at a slight angle with yellowed, peeling tape.",
+]
+
+POOLS = [WOMEN, TOPS, TRADES, POSES, PHASES, CAMERAS2, LIGHT, SETTINGS, BOTTOMS, IMPERFECTIONS]
 RADIX = [len(p) for p in POOLS]
 SPACE = 1
 for r in RADIX:
@@ -399,20 +516,22 @@ def recipe(i: int) -> dict:
     # combination before repeating, and 47 keeps consecutive images far apart in the roster.
     cyc = (i * 47) % (len(WOMEN) * len(TOPS))
     picks[0], picks[1] = cyc // len(TOPS), cyc % len(TOPS)
-    woman, topi, trade, pose, expr, cam, light, air, bottom, moment = (
+    woman, topi, trade, pose, phase, cam, light, setting, bottom, flaw = (
         POOLS[k][picks[k]] for k in range(len(POOLS)))
     skin, hair = woman
     warm = any(w in skin.lower() for w in ('olive', 'golden', 'brown', 'tan'))
     top = (TOPS_PALE if warm else TOPS_DEEP)[topi] + " bralette"
     w, h = SQUARE
     return {
-        "i": i, "aspect": "1:1", "width": w, "height": h, "moment": moment,
+        "i": i, "aspect": "1:1", "width": w, "height": h,
+        "moment": MOMENTS[i % len(MOMENTS)],
         "seed": int(hashlib.sha256(f"still:{i}".encode()).hexdigest()[:16], 16) % (2 ** 32),
         "skin": skin, "hair": hair, "top": top, "bottom": bottom,
         "trade": trade["trade"], "trade_key": trade["key"], "grime": trade.get("grime", ""),
         "tool_name": trade["tool_name"], "tool_geometry": trade["tool_geometry"],
         "place": trade.get("place") or trade.get("job_context", ""),
-        "pose": pose, "expression": expr, "camera": cam, "light": light, "air": air,
+        "pose": pose, "expression": phase, "camera": cam, "light": light,
+        "setting": setting, "flaw": flaw,
         "picks": picks,
     }
 
@@ -434,11 +553,18 @@ f"SHE IS A {r['trade'].upper()} AND SHE IS DOING THAT EXACT JOB IN THIS PICTURE.
 f"THE TOOL IN HER HANDS IS {r['tool_name']}, and it is the only tool in shot: {r['tool_geometry']}. "
 f"It is unmistakably that tool, with those named parts and those proportions — not a generic object "
 f"of roughly that shape, and not a tool from a different trade. "
-f"WHERE: {r['place']} "
+f"WHERE — THIS EXACT PLACE, not a generic workshop: {r['setting']} "
+f"The job itself belongs here: {r['place']} "
 f"THE MOMENT: {r['pose']}. She is {r['moment']}. Her face carries {r['expression']}. "
 + (f"THE DIRT OF THE JOB, placed and not general — never an even coating: {r['grime']} "
    if r.get('grime') else "")
 + f"{TOOL_HOME} "
+f"SPATIAL SENSE, and this is what separates a photograph from a collage: the thing she is working "
+f"on is IN FRONT OF HER HANDS and turned to face her, at the height and angle a person would "
+f"actually stand at to work it. Controls face the operator, a keyboard or console faces the person "
+f"using it, a workpiece is square to her body. Nothing she is using is turned away from her, "
+f"upside down, on the wrong side of her, or positioned so she could not physically reach it in the "
+f"way the picture shows. Her eyeline goes to the thing her hands are on. "
 f"FRAMING: {r['camera']}. Her upper body is prominent in the frame AND the tool is clearly in her "
 f"hands AND the room around her reads as a real working place — all three are present in the same "
 f"picture. Never a crop of her chest alone with no tool and no room in it. "
@@ -456,10 +582,11 @@ f"THE TOOL IS THE REAL TOOL NAMED ABOVE, drawn with its named parts and correct 
 f"unmistakably that tool and not a vague object of roughly that shape. "
 f"NOBODY ELSE IS IN THE PICTURE: no second person, no extra pair of hands, no disembodied arm, "
 f"limb or gloved hand entering the frame from any edge. "
-f"LIGHT: {r['light']}, {r['air']}. "
+f"LIGHT: {r['light']}. "
 f"{REALISM} "
-f"Real dirt and wear on her hands, her forearms and the tool itself; stray hairs escaping; a "
-f"slightly imperfect handheld frame. {SS.NO_TEXT} "
+f"Real dirt and wear on her hands, her forearms and the tool itself; stray hairs escaping. "
+f"ONE DELIBERATE IMPERFECTION, because a real snapshot always has one — apply this and let it "
+f"genuinely spoil the tidiness of the picture: {r['flaw']} {SS.NO_TEXT} "
 f"HER WAIST AND HIPS: the hip bones stand proud above the waistband and the stomach is a flat hard "
 f"plane with a vertical line of muscle down its centre — narrow and straight-sided, never soft, "
 f"never wide, never rounded. Full bust, lean everywhere below it. "

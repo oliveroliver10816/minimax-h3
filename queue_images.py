@@ -35,6 +35,7 @@ UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like
 
 LENGTH, STEPS = 124, 14
 NAMESPACE = 'img'
+TEST_MODE = False
 
 
 def enqueue(label, command, timeout_s):
@@ -90,12 +91,14 @@ def graph(r, prompt_text):
      # detail (sweat droplets, freckles, individual hairs), 1536 = 1043 s for a marginal gain.
      # 1152 native is the knee of the curve, and every pixel in it is real.
      "18": {"class_type": "SaveImage", "inputs": {"images": ["15", 0],
-            "filename_prefix": f"still/{NAMESPACE}_{r['i']:05d}"}},
+            "filename_prefix": (f"testshots/{NAMESPACE}_{r['i']:05d}" if TEST_MODE
+                                else f"still/{NAMESPACE}_{r['i']:05d}")}},
     }
 
 
-def main(start, count, tag, family=None):
-    global NAMESPACE
+def main(start, count, tag, family=None, test=False):
+    global NAMESPACE, TEST_MODE
+    TEST_MODE = test
     if family:
         n = IR.set_family(family)
         NAMESPACE = family[:4]          # its own filename namespace, e.g. tech_00007
@@ -130,7 +133,8 @@ def main(start, count, tag, family=None):
             f"$dir='D:\\aifilm\\out\\stills'; New-Item -ItemType Directory -Path $dir -Force | Out-Null\n"
             f"if (-not $src) {{ 'MISSING {name} — no PNG produced'; exit 1 }}\n"
             f"$dst=\"$dir\\{name}.jpg\"\n"
-            f"& $fm -y -v error -i $src -q:v 1 $dst\n"
+            f"& $fm -y -v error -i $src -filter_complex_script '{PROJ}\\phone_look.fc' "
+            f"-map '[out]' -q:v 3 -pix_fmt yuvj420p $dst\n"
             f"if ($LASTEXITCODE -ne 0) {{ 'FFMPEG FAILED'; exit 1 }}\n"
             f"Add-Type -AssemblyName System.Drawing\n"
             f"$chk=[System.Drawing.Image]::FromFile($dst); $cw=$chk.Width; $ch=$chk.Height; $chk.Dispose()\n"
@@ -171,4 +175,5 @@ if __name__ == '__main__':
     count = int(sys.argv[2]) if len(sys.argv) > 2 else 5
     tag = sys.argv[3] if len(sys.argv) > 3 else 'img'
     fam = sys.argv[4] if len(sys.argv) > 4 else None
-    main(start, count, tag, fam)
+    test = '--test' in sys.argv
+    main(start, count, tag, None if fam == '--test' else fam, test)
