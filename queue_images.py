@@ -119,7 +119,15 @@ def main(start, count, tag):
             f"$tmp=\"$env:TEMP\\{name}_p.jpg\"\n"
             f"& $fm -y -v error -i $dst -vf \"scale=430:-2\" -q:v 6 $tmp\n"
             f"'SHEET_B64:{name}:' + [Convert]::ToBase64String([IO.File]::ReadAllBytes($tmp))\n"
-            f"Remove-Item -Force $tmp\n")
+            f"Remove-Item -Force $tmp\n"
+            # ⚠ The uploader's /api/outputs caps at 200 files sorted by size, so once the library
+            # grew, stills fell off the end and the /images page silently showed a subset. This
+            # manifest is what the bridge actually reads, and it is rewritten after every still.
+            f"$idx = Get-ChildItem $dir -Filter *.jpg | ForEach-Object {{"
+            f" @{{ name = $_.Name; bytes = [int]$_.Length }} }}\n"
+            f"@{{ stills = @($idx) }} | ConvertTo-Json -Depth 4 -Compress | "
+            f"Set-Content -Encoding UTF8 \"$dir\\_index.json\"\n"
+            f"'MANIFEST ' + @($idx).Count + ' stills'\n")
         ids.append((enqueue(f'{tag}-still-{r["i"]:05d}', still, 600), f'still-{name}'))
 
         # the card runs at 93-95 C and throttles on back-to-back work; an image is a third of a clip

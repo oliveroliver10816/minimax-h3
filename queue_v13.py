@@ -116,6 +116,16 @@ foreach ($pair in @({pairs})) {{
   if ($LASTEXITCODE -eq 0) {{ Remove-Item -Force $src; "OK  " + (Split-Path $dst -Leaf) }} else {{ "FAIL $($pair[0])" }}
 }}
 "leftover masters: " + (Get-ChildItem $out -Filter *.mp4 -ErrorAction SilentlyContinue).Count
+$th='D:\\aifilm\\out\\thumbs'; New-Item -ItemType Directory -Path $th -Force | Out-Null
+$tm=0
+Get-ChildItem $vid -Filter *.mp4 | ForEach-Object {{
+  $d = Join-Path $th ($_.BaseName + '.jpg')
+  if (-not (Test-Path $d)) {{
+    & $fm -y -v error -ss 5 -i $_.FullName -frames:v 1 -vf "scale=540:-2" -q:v 4 $d
+    if ($LASTEXITCODE -eq 0) {{ $tm++ }}
+  }}
+}}
+"thumbs made=$tm"
 """
 ids.append((enqueue('v13-process', process, 2400), 'v13-process'))
 print("  queued processing")
