@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The H3 ecosystem — what 919 repos give us</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23101216'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='bold' fill='%23e0921f' text-anchor='middle'%3EH3%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0e1014; --panel:#161920; --panel2:#1c2029; --line:#282d38; --line2:#343b48;
+    --ink:#e9ecf1; --ink2:#a7afbd; --ink3:#798594;
+    --accent:#e0921f; --good:#57b97a; --risk:#e06a5f; --cool:#5b9dd9; --pur:#9b7fd4;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{width:100%;max-width:1760px;margin:0 auto;padding:40px 40px 90px}
+  @media(max-width:900px){.wrap{padding:28px 18px 60px}}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(224,146,31,.32)}
+  a:hover{border-bottom-color:var(--accent)}
+  header{border-bottom:1px solid var(--line);padding-bottom:28px}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);font-weight:600}
+  h1{font-size:clamp(30px,4vw,52px);line-height:1.08;letter-spacing:-.025em;margin-top:12px;max-width:24ch}
+  h1 em{color:var(--accent);font-style:normal}
+  .sub{color:var(--ink2);margin-top:16px;max-width:88ch;font-size:18px}
+  .stamp{color:var(--ink3);font-size:13px;margin-top:14px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:12px;margin:26px 0 0}
+  .tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 16px}
+  .tile .n{font-size:29px;font-weight:700;letter-spacing:-.02em;font-family:ui-monospace,Menlo,Consolas,monospace}
+  .tile .n small{font-size:15px;color:var(--ink2);font-weight:500;letter-spacing:0}
+  .tile .l{color:var(--ink2);font-size:13px;margin-top:7px;line-height:1.45}
+  h2{font-size:26px;margin:64px 0 6px;letter-spacing:-.015em;scroll-margin-top:20px}
+  h2 .num{color:var(--ink3);font-family:ui-monospace,Menlo,monospace;font-size:19px;margin-right:12px}
+  .lede{color:var(--ink2);max-width:92ch;margin-bottom:20px}
+  h3{font-size:18px;margin:32px 0 10px;letter-spacing:-.01em}
+  p{margin:12px 0;max-width:96ch}
+  .tag{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;letter-spacing:.05em;vertical-align:middle;white-space:nowrap}
+  .tag.ok{background:rgba(87,185,122,.15);color:var(--good)}
+  .tag.risk{background:rgba(224,106,95,.15);color:#e8817a}
+  .tag.warn{background:rgba(224,146,31,.15);color:var(--accent)}
+  .tag.cool{background:rgba(91,157,217,.15);color:var(--cool)}
+  .tag.dim{background:rgba(140,150,165,.12);color:var(--ink2)}
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px}
+  th{text-align:left;padding:11px 14px;background:var(--panel2);border-bottom:1px solid var(--line2);font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2);font-weight:700;white-space:nowrap}
+  td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:hover td{background:rgba(255,255,255,.018)}
+  td.mono,th.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px}
+  .tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+  .tblwrap table{margin:0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:22px 24px;margin:16px 0}
+  .card.hot{border-color:rgba(224,146,31,.4);background:linear-gradient(180deg,rgba(224,146,31,.05),transparent 60%),var(--panel)}
+  .card.bad{border-color:rgba(224,106,95,.35)}
+  .card h3{margin-top:0}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(430px,100%),1fr));gap:16px}
+  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px}
+  ul,ol{margin:12px 0 12px 22px;max-width:96ch}
+  li{margin:7px 0}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;background:var(--panel2);padding:2px 6px;border-radius:4px;border:1px solid var(--line)}
+  .kbd{color:var(--accent)}
+  .rule{height:1px;background:var(--line);margin:16px 0}
+  .stepnum{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:var(--accent);color:#101216;font-weight:800;font-family:ui-monospace,monospace;font-size:15px;margin-right:10px;flex:0 0 auto}
+  .step{display:flex;gap:0;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line)}
+  .step:last-child{border-bottom:none}
+  .step .body{flex:1}
+  .step .body b{font-size:16.5px}
+  .meta{color:var(--ink3);font-size:13px;margin-top:5px}
+  .quote{border-left:3px solid var(--line2);padding:4px 0 4px 16px;color:var(--ink2);font-style:italic;margin:14px 0;max-width:92ch}
+  footer{margin-top:70px;padding-top:24px;border-top:1px solid var(--line);color:var(--ink3);font-size:13.5px}
+  .pill{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:12.5px;color:var(--ink2);margin:3px 4px 3px 0}
+  .toc{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+  .toc a{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 13px;font-size:13.5px;color:var(--ink2);border-bottom:1px solid var(--line)}
+  .toc a:hover{border-color:var(--line2);color:var(--ink)}
+  .barwrap{display:flex;align-items:center;gap:10px;margin:6px 0}
+  .bar{height:9px;border-radius:99px;background:var(--accent)}
+  .bar.dim{background:var(--line2)}
+  .barlab{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--ink2);white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">MiniMax H3 · ecosystem teardown · 2026-08-25</div>
+  <h1>919 repos grew around H3 in three weeks. <em>Five of them are worth our time.</em></h1>
+  <p class="sub">Bob asked what the new H3 repos give us. I searched the whole ecosystem, pulled metadata and READMEs on 40 projects, read the code where the claim mattered, and checked every number against a primary source. The single most valuable finding is not a repo at all &mdash; it is that <b>our ComfyUI is 21 days and 5 releases behind, and the core itself has shipped the two capabilities we have been fighting the model for.</b></p>
+  <p class="stamp">Searched 2026-08-25 · 919 repos matched <span class="mono">minimax-h3</span> · 40 shortlisted · 15 read in depth · nothing installed, nothing downloaded, nothing rendered · $0 spent</p>
+</header>
+
+<div class="tiles">
+  <div class="tile"><div class="n">919</div><div class="l">public repos matching <span class="mono">minimax-h3</span>, almost all created since 2026-07-30</div></div>
+  <div class="tile"><div class="n">9</div><div class="l">H3 fixes ComfyUI core shipped <b>after</b> our install &mdash; we have none of them</div></div>
+  <div class="tile"><div class="n">1.24<small>M</small></div><div class="l">Turbo-LoRA downloads in 30 days across the two main HF repos. Real adoption, not stars</div></div>
+  <div class="tile"><div class="n">4.52<small>×</small></div><div class="l">NVIDIA's own measured H3 speedup on an RTX 5090, Apache-2.0, config published</div></div>
+  <div class="tile"><div class="n">0</div><div class="l">of these repos change the §V.4 licence position. India-only still stands</div></div>
+</div>
+
+<div class="toc">
+  <a href="#s1">1 · The bottleneck is our own ComfyUI</a>
+  <a href="#s2">2 · Defect → fix map</a>
+  <a href="#s3">3 · Speed: three stacking levers</a>
+  <a href="#s4">4 · Control &amp; repair</a>
+  <a href="#s5">5 · Training a persona LoRA</a>
+  <a href="#s6">6 · Install order</a>
+  <a href="#s7">7 · Skip these</a>
+  <a href="#s8">8 · Method &amp; what I could not verify</a>
+</div>
+
+<!-- ============================================ -->
+<h2 id="s1"><span class="num">01</span>The bottleneck is not the ecosystem. It is our own ComfyUI.</h2>
+<p class="lede">We installed ComfyUI <b>0.30.1</b> on 2026-08-03 and have not moved since. Core is now on <b>0.33.4</b>. In between, comfyanonymous merged nine commits against the H3 files &mdash; and two of them are capabilities we have spent three batches writing prompt language to work around.</p>
+
+<div class="tblwrap">
+<table>
+<thead><tr><th class="mono">date</th><th>ComfyUI core commit</th><th>lands in</th><th>what it means for us</th></tr></thead>
+<tbody>
+<tr><td class="mono">08-06</td><td class="mono">#15334 &mdash; Support int8_convrot VAE</td><td class="mono">0.31.0</td><td>Our DiT is <span class="mono">pruned_int8_convrot</span>. This is the matching VAE path.</td></tr>
+<tr><td class="mono">08-06</td><td class="mono">#15243 &mdash; Fix sampler issues for audio, support more samplers</td><td class="mono">0.31.0</td><td><span class="tag warn">GATES TURBO</span> Video and audio denoise on two different flow schedules (shift 12 / shift 3). Without this fix a low-step sampler over-steps the audio and it comes out distorted. <b>The Turbo LoRA cannot be used properly on our build.</b></td></tr>
+<tr><td class="mono">08-07</td><td class="mono">#15390 &mdash; Fix audio carry to wrappers</td><td class="mono">0.31.0</td><td>Audio conditioning survives model wrappers.</td></tr>
+<tr><td class="mono">08-07</td><td class="mono">#15377 &mdash; Fix full offload on minimax audio vae</td><td class="mono">0.31.0</td><td>Offload correctness.</td></tr>
+<tr><td class="mono">08-09</td><td class="mono">#15446 &mdash; Optimize MiniMax-H3 VAE</td><td class="mono">0.32.0</td><td>The ~5B VAE decode is a fixed cost on every render we do.</td></tr>
+<tr><td class="mono">08-11</td><td class="mono">#15479 &mdash; Implement comfy kitchen attention</td><td class="mono">0.32.0</td><td>Core attention path; we pinned comfy-kitchen 0.2.26 by hand for this.</td></tr>
+<tr><td class="mono">08-11</td><td class="mono">#15486 &mdash; Fix peak memory issue with H3</td><td class="mono">0.32.0</td><td>Headroom for the full 1344×768 canvas we never ran.</td></tr>
+<tr><td class="mono">08-13</td><td class="mono"><b>#15439 &mdash; MiniMaxH3AddGuide: anchor image and audio guides at any frame</b></td><td class="mono">0.33.0</td><td><span class="tag ok">NEW CAPABILITY</span> See below.</td></tr>
+<tr><td class="mono">08-18</td><td class="mono"><b>#15375 &mdash; Per-token video and audio latent noise masks</b></td><td class="mono">0.33.x</td><td><span class="tag ok">NEW CAPABILITY</span> Region-level control inside a generation.</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="card hot">
+  <h3><span class="tag ok">THE ONE THAT MATTERS</span> &nbsp;<code>MiniMaxH3AddGuide</code> — read from the core source, not a README</h3>
+  <p class="quote">"Anchor an image, a short clip, audio, or a clip with its soundtrack at any frame of a MiniMax H3 video. Chain several nodes to anchor several frames."<br>— <span class="mono">comfy_extras/nodes_minimax_h3.py</span>, line 171</p>
+  <p>Our entire scene doctrine — the <b>FIRST FRAME / FINAL FRAME</b> pair, the "the final frame must not look like the first frame" clause, the anti-drift lines — exists because 0.30 accepted a keyframe <b>only at the first or last position</b>. That restriction is gone. The node takes <code>frame_idx</code> from −9999 to 9999, negative counts back from the end, a multi-frame batch is anchored as a whole clip at 17k+5 lengths, and audio anchors on the same index.</p>
+  <p>Read that against our own 2026-08-13 frame-by-frame finding — <i>"a held object does not stay in her hands… present in all nine clips"</i>. We have been trying to hold a tool in frame with <b>words</b>. This holds it with <b>pixels</b>, at any instant we choose. It does not guarantee the fix, but it is the first mechanism we have had to even attempt it.</p>
+</div>
+
+<div class="card">
+  <h3><span class="tag warn">RE-TEST, CAREFULLY</span> &nbsp;Our "never use SageAttention" rule may be conditionally out of date</h3>
+  <p>Our standing rule comes from ComfyUI issue <a href="https://github.com/comfyanonymous/ComfyUI/issues/15263">#15263</a> — sage produced pure noise above ~160k tokens on sm_120. The issue is <b>still open</b>, but the reporter edited it on 2026-08-09:</p>
+  <p class="quote">"Read this, the report below is old. <b>This works now on ComfyUI 0.31.1.</b> 1920×1088, 15 s, sage on via the KJNodes node set to <code>auto</code>, 54 min against 94 with sage off."</p>
+  <p>That is a 1.74× swing. Two cautions before we touch it: he changed <b>two</b> things (ComfyUI and his text encoder) and says so himself, and he used the <b>KJNodes per-model node</b>, not the <code>--use-sage-attention</code> CLI flag we banned. Different application path. Treat this as "worth one controlled A/B after the update", not as the rule being wrong.</p>
+</div>
+
+<!-- ============================================ -->
+<h2 id="s2"><span class="num">02</span>Our defect list, mapped to what now exists</h2>
+<p class="lede">Ranked by our own pain, not by stars. The left column is straight out of the 2026-08-13 frame-by-frame audit and the project CLAUDE.md.</p>
+
+<div class="tblwrap">
+<table>
+<thead><tr><th style="min-width:270px">our known defect</th><th style="min-width:250px">what now attacks it</th><th>mechanism, and how confident I am</th></tr></thead>
+<tbody>
+<tr>
+  <td><b>A held object does not stay in her hands.</b> Present in all 9 clips of v26. The froe, the lance, the tyre-in-tongs, the bell rope, the neon tube.</td>
+  <td><b>Core <code>MiniMaxH3AddGuide</code></b> (free, 0.33)<br><span class="meta">+ <a href="https://github.com/matlowai/ComfyUI-MAINodes">matlowai/ComfyUI-MAINodes</a> <code>H3 Repair Plan / Splice</code></span></td>
+  <td>Pin the tool's position at chosen frames instead of describing it. Repair re-renders <i>only the bad frames</i> of a finished clip and returns the same clip with just those frames different. <span class="tag cool">plausible, untested by us</span></td>
+</tr>
+<tr>
+  <td><b>The core conflict: a wide shot shows the transformation but turns her into a silhouette; a medium shot shows her but loses the change.</b></td>
+  <td><b><a href="https://github.com/Carasibana/ComfyUI-H3-FaceRefine">Carasibana/ComfyUI-H3-FaceRefine</a></b><br><span class="meta">293★ · MIT</span></td>
+  <td>Independent confirmation of our finding, in their own words: <i>"H3 renders faces poorly when the head occupies a small fraction of the frame. This is a property of head-size-in-frame, not of output resolution, so it persists at 720p and above."</i> Their fix: YOLO-track the face per frame → crop so it fills a canvas → let H3 re-generate it → composite back. FaceDetailer, moved from stills to video. <span class="tag ok">directly on point</span></td>
+</tr>
+<tr>
+  <td><b>15.08 s is a hard ceiling</b>, and a reel is several renders spliced — with visible seams and colour drift at every join.</td>
+  <td><b><a href="https://github.com/NikoDemon80/ComfyUI-H3-Motion-Context">NikoDemon80/ComfyUI-H3-Motion-Context</a></b><br><span class="meta">745★ · GPL-3.0</span></td>
+  <td>Slices the previous clip's tail <b>straight out of its latent</b> — no decode, no resize, no re-encode. That round-trip is exactly where our colour drift and softening come from. It also pins the audio window <i>ending</i> at the join and reaching backwards, so the soundtrack continues rather than restarts. Patches at runtime and re-validates against live ComfyUI source on every start, refusing to run on a mismatch — MiniMax's own index calls it <i>"the safest patching approach in this list."</i> <span class="tag ok">strong</span></td>
+</tr>
+<tr>
+  <td><b>Each clip costs 26–37 min.</b> A 10-scene batch is most of a night.</td>
+  <td><b>Turbo LoRA</b> (<a href="https://github.com/ModelTC/Minimax-H3-Turbo">ModelTC</a> / <a href="https://github.com/Larryvrh/ComfyUI-MiniMax-H3-Turbo">larryvrh</a>)<br><span class="meta">505★ · Apache-2.0 · 1.24M downloads/30d</span></td>
+  <td>Distills 20 steps to 4–8. We run 14. See §3 for the honest arithmetic. <span class="tag ok">strongest evidence in the whole ecosystem</span></td>
+</tr>
+<tr>
+  <td><b>On-screen text renders as gibberish</b> ("RAObos" for RIOBOS).</td>
+  <td>&mdash; <span class="meta">no repo fixes this</span></td>
+  <td>Nothing in 919 repos addresses it. Our existing rule stands and is the only fix: <b>big, short, few, ALL CAPS, quoted verbatim</b> — or keep text out of the scene. <span class="tag dim">unchanged</span></td>
+</tr>
+<tr>
+  <td><b>H3 cannot frame by prompt</b> — words move the framing by ~0.03 of frame width.</td>
+  <td><b>Core <code>AddGuide</code></b> + <a href="https://github.com/ethanfel/ComfyUI-MiniMaxH3-Timed-References">ethanfel/Timed-References</a></td>
+  <td>Driving a first frame was already our workaround. Now any frame can be driven. Timed-References additionally shows Qwen an image <i>at a timestamp</i> for semantic guidance without consuming a native reference slot. <span class="tag cool">promising</span></td>
+</tr>
+<tr>
+  <td><b>Fast motion smears</b> — and it gets worse under hyperlapse, which is our own house format.</td>
+  <td><b><a href="https://github.com/matlowai/ComfyUI-MAINodes">matlowai/ComfyUI-MAINodes</a></b> "Motion Lab"<br><span class="meta">112★ · 324 commits</span></td>
+  <td>A test-time <b>de-rope</b> pass built specifically for fast-motion smearing. <span class="tag ok">measured on our exact card</span> — its HARDWARE.md was written on an <b>RTX PRO 6000 Blackwell 96 GB</b>: <i>"192 frames at 1 MP in ~12 min"</i>, <i>"5 s at 1024×1024, plain pipeline: ~11.5 s/step"</i>. It also documents a 96 GB card OOM-ing on a long de-rope at 1376×768 and the streamed-blocks node that fixes it.</td>
+</tr>
+<tr>
+  <td><b>A bad clip costs a full re-render.</b></td>
+  <td><a href="https://github.com/scraed/LanPaint">scraed/LanPaint</a> <span class="meta">1360★</span> + core per-token noise masks</td>
+  <td>Training-free video <b>and audio</b> inpainting; H3 support fixed in v2.1.0. With core #15375 (per-token masks) this is the "fix the hands, keep the clip" path. <span class="tag cool">plausible</span></td>
+</tr>
+<tr>
+  <td><b>768p native ceiling</b> on local renders.</td>
+  <td><a href="https://github.com/LBH-123-AI/Comfyui_Minimax_h3_latent_Upscaler">LBH latent upscaler</a> <span class="meta">351★</span> · <a href="https://github.com/Tr1dae/ComfyUI-MiniMaxH3_LatentUpscaler">Tr1dae</a> <span class="meta">219★</span></td>
+  <td>Learned neural upscaler for H3's 24-channel latents: generate low-res → upscale <i>in latent space</i> → refine at target. Skips the 5B VAE round-trip and the ghosting that bilinear latent interpolation causes. Author is explicit: <b>this saves time, not VRAM.</b> <span class="tag warn">⚠ no licence stated on the checkpoints</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- ============================================ -->
+<h2 id="s3"><span class="num">03</span>Speed — three levers that stack, and the honest arithmetic</h2>
+<p class="lede">MiniMax's own index states the structure plainly: <i>"Two levers stack: Turbo LoRAs cut step count from ~20 to 4–8, and caching or kernel work makes each step cheaper."</i> NVIDIA combines all three and publishes the result.</p>
+
+<div class="grid3">
+  <div class="card">
+    <h3>Lever 1 — fewer steps <span class="tag ok">PROVEN</span></h3>
+    <p><b>Turbo LoRA.</b> Two independent families, both Apache-2.0:</p>
+    <ul>
+      <li><a href="https://huggingface.co/lightx2v/Minimax-h3-Turbo">lightx2v / ModelTC</a> — <b>616,495</b> downloads/30d, 705 likes. 4-step and 8-step. Includes a <b>768p</b> build trained at 1344×768, a <b>Ref2VA</b> Turbo, and a <b>v1.1 768p</b> that is newer than MiniMax's own index lists.</li>
+      <li><a href="https://huggingface.co/larryvrh/MiniMax-H3-Turbo-Lora">larryvrh</a> — <b>620,828</b> downloads/30d, 858 likes. Recommended default <code>v4_step600_ema</code> (744 MiB).</li>
+    </ul>
+    <p class="meta">1.24M downloads in 30 days is the only adoption number in this whole ecosystem I would put weight on.</p>
+  </div>
+  <div class="card">
+    <h3>Lever 2 — cheaper steps <span class="tag cool">CREDIBLE</span></h3>
+    <p><b>Sol-Attn</b> — NVIDIA's sparse-attention Triton kernel, tuned for <b>SM120</b>, which is our card's architecture.</p>
+    <ul>
+      <li><a href="https://github.com/kijai/ComfyUI-SolAttn_triton">kijai/ComfyUI-SolAttn_triton</a> — 402★, Apache-2.0. <b>Prefer this one</b>: Kijai is the most reliable author in ComfyUI video.</li>
+      <li><a href="https://github.com/Saganaki22/ComfyUI-sol-attn">Saganaki22/ComfyUI-sol-attn</a> — 113★, more H3-specific nodes, claims bit-identical output on the SM120 pointer path at 1.25× the TMA throughput.</li>
+    </ul>
+    <p>This is the replacement for the SageAttention speed we banned ourselves from.</p>
+  </div>
+  <div class="card">
+    <h3>Lever 3 — skip steps <span class="tag warn">APPROXIMATE</span></h3>
+    <p><b>Caching / forecasting.</b> <a href="https://github.com/xmarre/ComfyUI-Spectrum-MiniMax-H3">xmarre/Spectrum</a> (575★, 202 commits) fits post-transformer features with Chebyshev ridge regression and extrapolates, skipping transformer evaluations — a 20-step run typically becomes <b>11 actual + 9 forecast</b>.</p>
+    <p>The author is straight about the cost, and so am I: <b>output is not bit-identical to native, even on the same seed.</b> For a batch where we A/B prompts, that breaks the comparison. Use it for scouting, not for a graded batch.</p>
+  </div>
+</div>
+
+<div class="card hot">
+  <h3>NVIDIA measured all three together — on the closest published hardware to ours</h3>
+  <p><a href="https://github.com/NVlabs/Sana/tree/sol-engine/models/minimax_h3">NVlabs/Sana</a>, <code>sol-engine</code> branch, last commit 2026-08-23 <i>"docs: publish MiniMax-H3 super acceleration"</i>. Apache-2.0. Full-stack runtimes combining kernel optimisation, Sol-Attn, caching and memory-efficient decoding, with the config file for each GPU published.</p>
+  <div class="tblwrap" style="margin-top:14px">
+  <table>
+  <thead><tr><th>hardware</th><th class="mono">GPUs</th><th>workload</th><th class="mono">baseline</th><th class="mono">optimised</th><th class="mono">speedup</th></tr></thead>
+  <tbody>
+  <tr><td><b>RTX 5090</b> <span class="meta">— closest to our PRO 6000</span></td><td class="mono">1</td><td class="mono">768p@5s</td><td class="mono">1045.4 s</td><td class="mono">231.2 s</td><td class="mono"><b>4.52×</b></td></tr>
+  <tr><td>RTX 4090</td><td class="mono">1</td><td class="mono">768p@5s</td><td class="mono">2239.2 s</td><td class="mono">504.3 s</td><td class="mono">4.44×</td></tr>
+  <tr><td>GB200</td><td class="mono">8</td><td class="mono">768p@5s</td><td class="mono">27.2 s</td><td class="mono">6.9 s</td><td class="mono">3.95×</td></tr>
+  <tr><td>GB10 (DGX Spark)</td><td class="mono">1</td><td class="mono">480p@5s</td><td class="mono">710.6 s</td><td class="mono">181.3 s</td><td class="mono">3.92×</td></tr>
+  <tr><td>H100</td><td class="mono">4</td><td class="mono">768p@5s</td><td class="mono">81.5 s</td><td class="mono">22.9 s</td><td class="mono">3.56×</td></tr>
+  <tr><td>A100</td><td class="mono">4</td><td class="mono">768p@5s</td><td class="mono">217.3 s</td><td class="mono">61.3 s</td><td class="mono">3.55×</td></tr>
+  </tbody>
+  </table>
+  </div>
+  <p><b>⚠ The trap in that table, and why I am not quoting 4.52× as our number.</b> Their <b>baseline</b> is 1045 s for 768p@5s on a 5090. Ours is <b>80–100 s</b> for a 5 s clip at 864×480 — because we already run int8 at 20 steps, and their baseline is presumably bf16 at 50 steps on the bigger canvas. <b>The 4.52× is measured against a slow baseline we are not standing on.</b> A large part of that multiplier is optimisation we already have.</p>
+  <p>The other cost: Sol-Engine is <b>not ComfyUI</b>. Adopting it means leaving the graph world where every one of our workflow JSONs, our driver and our whole job kit lives. <b>My read: take the three levers inside ComfyUI, and treat NVIDIA's table as proof the levers are real, not as a runtime to migrate to.</b></p>
+</div>
+
+<h3>What Turbo should actually buy us</h3>
+<p>From our own measured numbers: 15.08 s at 864×480, 20 steps = <b>420.1 s</b>. Text-encode and the two VAE decodes are a fixed cost of roughly 30–40 s of that, so sampling is ≈19 s/step. Our production batches run <b>14 steps</b> (26.2 min per clip at the vertical canvas).</p>
+<div style="margin:16px 0 6px">
+  <div class="barwrap"><div class="bar dim" style="width:52%"></div><div class="barlab">14 steps — today — 26.2 min/clip</div></div>
+  <div class="barwrap"><div class="bar" style="width:26%"></div><div class="barlab">6–8 steps Turbo — expect ≈2.0–2.4× — roughly 11–13 min</div></div>
+  <div class="barwrap"><div class="bar" style="width:18%"></div><div class="barlab">4 steps Turbo — ≈3× on paper — but see the motion caveat</div></div>
+</div>
+<p>Not 3.5×, because the fixed costs do not shrink. <b>And 4 steps is the wrong target for us anyway:</b> larryvrh documents that at 4 steps with large fast motion, v4 produces <i>motion-smear / trailing ghosting</i>, and MiniMax's index says <i>"at 4 steps the audio track can degrade along with fast motion; 6–8 steps helps both."</i> Our house format is hyperlapse — the most motion-heavy thing you can ask for. <b>6–8 steps is our band, and the win is ~2×, not ~4×.</b> That is still half our render nights back.</p>
+<p>One detail in our favour: larryvrh's node <b>auto-detects a pruned base and re-injects the LoRA's time-conditioning at run time</b>, so one LoRA file covers full, <code>int8_convrot</code>, <code>pruned_int8</code> and <code>pruned_fp8</code>. Our base is <code>fl2va_pruned_int8_convrot</code> — that is the awkward one, and it is explicitly handled.</p>
+
+<!-- ============================================ -->
+<h2 id="s4"><span class="num">04</span>Control and repair — the quieter, bigger win</h2>
+<p class="lede">Speed saves nights. These change what we can make at all.</p>
+
+<div class="grid2">
+<div class="card">
+  <h3>Contact-Sheet diffusion — a character bible in ~10 seconds</h3>
+  <p><a href="https://huggingface.co/matlod/minimax-h3-turnaround">matlod/minimax-h3-turnaround</a> (60 MiB), driven by <a href="https://github.com/matlowai/ComfyUI-MAINodes">MAINodes</a>. One reference image plus one instruction produces <b>five coherent, progressively rotated views of the same subject in a single pass</b> — by using H3's timeline as a <i>slot axis rather than as time</i>. Published cost: ~10 s at 512², ~57 s at 1024².</p>
+  <p>That is the "Qwen-Edit Multiple-angles LoRA as the character bible" step from the ai-film-studio plan, done natively inside H3 in ten seconds. <span class="tag warn">obscure</span> — 4 likes, 0 recorded downloads. The mechanism is clever and cheap to test; the adoption evidence is nil.</p>
+</div>
+<div class="card">
+  <h3>Repair a few frames instead of re-rolling 26 minutes</h3>
+  <p><a href="https://github.com/matlowai/ComfyUI-MAINodes">MAINodes</a> <code>H3 Repair Plan</code> / <code>H3 Repair Splice</code> (alpha, 2026-08-24): re-render a few bad frames of a finished clip and hand back the same clip with only those frames different. Same pack ships <code>H3 Drift Control</code> and <code>H3 Delta Color Carry</code>, aimed at the two things that decay down a chain of segments — clean-conditioning error and VAE round-trip colour.</p>
+  <p>Marked alpha by the author. But it is the only thing anywhere that addresses "one bad second killed the take".</p>
+</div>
+<div class="card">
+  <h3>Ref Patch — make FL2VA behave more like Ref2VA</h3>
+  <p><a href="https://huggingface.co/lihaoyun6/MiniMax-H3-Ref-Patch">lihaoyun6/MiniMax-H3-Ref-Patch</a>, Apache-2.0, 148 MiB. Diffs the <b>112 keys shared</b> between the ref2va and fl2va weights and stores the difference as one patch, letting the lighter FL2VA checkpoint partially mimic Ref2VA behaviour.</p>
+  <p>Relevant because MiniMax's own index states the trade plainly: <i>"FL2VA, trained only with keyframes, typically yields better raw output. Ref2VA accepts more reference material but has lower base quality."</i> That is the answer to our open item #4 — a ref2va cast test was always going to cost quality. This partially buys it back. We hold both checkpoints already.</p>
+</div>
+<div class="card">
+  <h3>Reference capacity — what Ref2VA actually accepts</h3>
+  <p>Confirmed from the official index: <b>up to 9 images, 3 video clips (2–15 s each) and 3 audio clips, 12 files maximum.</b> We have never used more than a fraction of that.</p>
+  <p>Also: <i>"For reference audio, a clean, clearly spoken 10-second clip is picked up more reliably than a noisy one."</i> — which bears directly on the plumber clip coming out at −35.7 dB.</p>
+</div>
+</div>
+
+<!-- ============================================ -->
+<h2 id="s5"><span class="num">05</span>Training a persona LoRA — now possible, still expensive</h2>
+<p class="lede">MiniMax shipped weights and inference code but <b>no official trainer</b>, and the Diffusers integration is inference-only. Everything below is community work.</p>
+<div class="tblwrap">
+<table>
+<thead><tr><th>project</th><th class="mono">★</th><th>verified scale / notes</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/IAmIronMan42/MiniMax-H3-FineTuning">IAmIronMan42/MiniMax-H3-FineTuning</a></td><td class="mono">68</td><td>MiniMax's index calls it <i>"the most complete trainer currently available"</i>. Supervised rectified-flow on the official Diffusers implementation, latent caching, and a <code>FIXES.md</code> listing nine fixes needed to make it converge. Verified scale: LoRA on <b>8×A800</b>, 2000 clips of ~30 s at 448×768, ~65k tokens/sequence, <b>stereo audio inside the loss</b>. <span class="tag risk">8×A800 is not our one card</span></td></tr>
+<tr><td><a href="https://github.com/shootthesound/Fizgig">shootthesound/Fizgig</a></td><td class="mono">235</td><td>LoRA/LoKr studio with a built-in <b>"✨ MiniMax H3 Fast"</b> preset (LoKr, 8 dim / alpha 16, 60 epochs). 1,312 commits, Apache-2.0, predates H3 — a real tool that added H3, not an H3 cash-in. <b>The realistic starting point for one GPU.</b></td></tr>
+<tr><td><a href="https://github.com/ModelTC/LightX2V">ModelTC/LightX2V</a></td><td class="mono">2655</td><td>The training side of the Turbo distillation. DMD config public at <code>configs/minimax_h3/dmd</code>. Only relevant if we ever distil our own.</td></tr>
+</tbody>
+</table>
+</div>
+<p><b>Where this points.</b> The ai-persona lane is deliberately "a different woman every clip — the PAGE is the brand", so a character LoRA is <i>not</i> what that needs. Where a LoRA does earn its keep is <b>style and realism</b>: fal published a <code>realism-people</code> LoRA for exactly the "natural-looking people in everyday scenarios" problem we keep hitting — but <b>the repo returns 401 to us, so it is gated or private and I could not verify it.</b> Flagging it rather than recommending it.</p>
+
+<!-- ============================================ -->
+<h2 id="s6"><span class="num">06</span>What I would do, in order</h2>
+<p class="lede">Each step is gated on the one before it. Nothing here has been done — this is the proposal, not a report.</p>
+
+<div class="card">
+<div class="step"><span class="stepnum">1</span><div class="body">
+  <b>Update ComfyUI 0.30.1 → 0.33.4 on the Beast, and re-run our own baseline first.</b>
+  <div class="meta">Everything else is gated on this. Before touching a single new node, re-render <code>wf_test3.json</code> (15.08 s, 864×480, seed 42) on the new build and compare against our recorded 420.1 s / VRAM 45 GB / ≤77 °C. That gives us a clean before-and-after and catches any regression the update brings — the VAE optimisation and peak-memory fix should show up here on their own. ⚠ Two known hazards: the int8 quant format changed (older I8Fast tensor names need <code>convert_comfy_quant.py</code>), and our launch flags <code>--highvram --vram-headroom 2</code> may no longer be the right ones after the peak-memory fix.</div>
+</div></div>
+<div class="step"><span class="stepnum">2</span><div class="body">
+  <b>Turbo LoRA at 6 and 8 steps, A/B'd against our 14-step control on the same seeds.</b>
+  <div class="meta">larryvrh <code>v4_step600_ema</code> (744 MiB) via <a href="https://github.com/Larryvrh/ComfyUI-MiniMax-H3-Turbo">his node</a>, strength 1.0, scheduler <code>simple</code>. Skip 4 steps — our format is motion-heavy and that is exactly where it smears. Also pull <code>minimax_h3_fl2v_turbo_4step_v1.1_768p</code> from lightx2v as the second arm, since it is trained at our pixel budget. <b>The gate: does audio survive, and do hands survive?</b> Hands are our weakest area and step count is what we cut to protect them.</div>
+</div></div>
+<div class="step"><span class="stepnum">3</span><div class="body">
+  <b><code>MiniMaxH3AddGuide</code> against the tool-detachment defect.</b>
+  <div class="meta">Take one clip that failed for exactly this reason — the bell-ringer with the unconnected rope is the cleanest case — and pin the tool at three interior frames. This is the highest-value experiment on the list because it is free, it is core, and it targets the defect that has appeared in every single batch.</div>
+</div></div>
+<div class="step"><span class="stepnum">4</span><div class="body">
+  <b>FaceRefine on the wide-shot problem.</b>
+  <div class="meta">Needs <code>face_yolov8m.pt</code> in <code>models/ultralytics/bbox/</code> and it is the one file we must supply. ⚠ Its own README flags an <code>onnxruntime</code> trap: install <code>onnxruntime-gpu</code> <i>or</i> <code>onnxruntime</code>, never both, or the CPU package silently shadows the GPU one and identity matching runs on CPU with no error. If this works, the wide/medium trade-off that has shaped every scene we write stops being a trade-off.</div>
+</div></div>
+<div class="step"><span class="stepnum">5</span><div class="body">
+  <b>Sol-Attn, measured, once the above are stable.</b>
+  <div class="meta">Kijai's build. This is a pure speed lever with no creative effect if the bit-identical claim holds — so verify that claim on our card rather than assuming it. Pair it with the SageAttention re-test in the same session; they are the same question asked twice.</div>
+</div></div>
+<div class="step"><span class="stepnum">6</span><div class="body">
+  <b>Motion-Context for the chained reel, only after 1–3 are proven.</b>
+  <div class="meta">GPL-3.0 and it patches ComfyUI at runtime — the safest such pack in the index, but still a patch. Its own README carries the warning we should heed: <i>"The model renders contradictions as unions"</i> — clip N ends on a close-up of A, clip N+1's prompt opens on a two-shot of B and C, and you get all three. Chaining changes how prompts must be written, not just how clips are joined.</div>
+</div></div>
+</div>
+
+<!-- ============================================ -->
+<h2 id="s7"><span class="num">07</span>What to skip, and what is not what it looks like</h2>
+<div class="grid2">
+<div class="card bad">
+  <h3><span class="tag risk">SKIP</span> Director / timeline / prompt-builder nodes</h3>
+  <p>There are at least <b>eight</b> of them — three separately named <code>ComfyUI_MiniMaxH3_Director</code> — plus a dozen prompt builders. They wrap H3's three-field grammar in a GUI.</p>
+  <p><b>We already have this and ours is better.</b> <code>scene_schema.py</code> has 36 required fields and <code>render()</code> raises on any blank one; a GUI cannot lose a field either, but it also cannot enforce our doctrine constants. Adopting one would be a downgrade dressed as a tool.</p>
+</div>
+<div class="card bad">
+  <h3><span class="tag risk">NOT NOW</span> HarnessEval-W</h3>
+  <p><a href="https://github.com/MirroS-Lab/HarnessEval-W">265★</a>, arXiv 2608.16859. An agentified evaluator that decomposes "is this rollout physically plausible" into sub-questions with an auditable evidence tree — conceptually the automated version of Bob's <i>"geometrically correct, mechanically correct, electrically correct"</i> bar.</p>
+  <p>But it needs <b>three separate conda environments</b> and it benchmarks world models, not persona reels. Real, interesting, and far too heavy for the value right now. Revisit if we ever need to grade batches at scale.</p>
+</div>
+<div class="card">
+  <h3><span class="tag warn">READ THE LICENCE</span> before installing</h3>
+  <p>Of the 40 repos I pulled: <b>12 Apache-2.0, 10 MIT, 6 GPL-3.0, 1 LGPL, 4 "NOASSERTION", 7 with no licence file at all.</b></p>
+  <p>Two specific flags: the <b>LBH latent-upscaler checkpoints have no licence stated</b> on the HF repo, and <a href="https://github.com/tl2012tl/TE-Speed-MiniMaxH3">TE-Speed</a> <b>ships a compiled <code>nodes.pyd</code> with no licence</b> — a binary blob of unknown provenance running inside our render process. Not worth it for a caching speedup we can get from a source-available alternative.</p>
+</div>
+<div class="card">
+  <h3><span class="tag risk">UNCHANGED</span> The licence position on outputs</h3>
+  <p>None of this touches §V.4. Turbo LoRAs are Apache-2.0, but they are <b>distilled from H3 weights and applied to H3 weights</b>; what comes out is still an H3 Output, and the MiniMax H3 Community License still excludes <b>the US, EU, UK and South Korea</b> for use, reproduction, distribution or display of Outputs.</p>
+  <p>Bob's standing call — <b>H3 outputs are India-route only, design on H3 and re-render winners on Wan 2.2 for anything US/EU/UK-facing</b> — is untouched by every one of these 919 repos.</p>
+</div>
+</div>
+
+<!-- ============================================ -->
+<h2 id="s8"><span class="num">08</span>Method, and what I could not verify</h2>
+<p class="lede">So the next person can tell what is measured from what is reported.</p>
+<div class="grid2">
+<div class="card">
+<h3>What I did</h3>
+<ul>
+  <li>Four GitHub search queries (<code>minimax-h3</code>, <code>hailuo h3</code>, <code>+lora</code>, <code>+turbo lora</code>), by recency and by stars.</li>
+  <li>Pulled full metadata for <b>40</b> shortlisted repos: stars, forks, watchers, commit count, contributor count, licence, creation date.</li>
+  <li>Downloaded and read <b>40 READMEs</b>, 15 in full.</li>
+  <li>Read <b>ComfyUI core source</b> directly for the <code>MiniMaxH3AddGuide</code> schema rather than trusting a third-party description of it.</li>
+  <li>Pulled the ComfyUI commit log filtered to the H3 files, and resolved each commit to the release tag that carries it.</li>
+  <li>Queried the HuggingFace API for every model repo I name: existence, licence field, file list with byte sizes, 30-day downloads.</li>
+  <li>Confirmed NVIDIA's <code>sol-engine</code> branch and its H3 directory exist and read the benchmark table from the raw file.</li>
+</ul>
+</div>
+<div class="card">
+<h3>What I could not verify — stated plainly</h3>
+<ul>
+  <li><b>I ran none of it.</b> Nothing was installed, downloaded or rendered. Every performance figure here is the author's own or NVIDIA's, and is labelled as such.</li>
+  <li><b>GitHub stars are not a quality signal in this ecosystem.</b> I checked: watchers-per-100-stars sits between 0.0 and 2.6 across the board — including MiniMax's own repo (0.7) and antirez's (0.9). In a three-week-old hype cycle that ratio proves nothing either way, so I did not use it to accuse anyone. <b>HuggingFace download counts are the honest adoption signal</b>, which is why Turbo is the only thing here I call proven.</li>
+  <li>One oddity worth a note, not an accusation: <a href="https://github.com/huangserva/ComfyUI_MiniMaxH3_Director">huangserva's Director</a> has <b>783 stars and one commit</b>, and shares its name with <a href="https://github.com/AIMixer/ComfyUI_MiniMaxH3_Director">AIMixer's</a> (932★, 50 commits), which MiniMax's index calls "the original".</li>
+  <li><b>fal's <code>realism-people</code> LoRA returns HTTP 401</b> — gated or private. I could not read its card, licence or file list. Named only so it can be checked with an account, not recommended.</li>
+  <li>Whether Turbo holds up on our <b>vertical 768×1344</b> canvas is unknown. The 768p builds are trained at 1344×768 landscape; the 544p builds say "mixed aspect ratio". Same pixel budget, different shape. This is the first thing the A/B has to answer.</li>
+  <li>The <b>4.52×</b> figure is NVIDIA's, against NVIDIA's baseline. It is not our multiplier and I have not pretended otherwise.</li>
+</ul>
+</div>
+</div>
+
+<footer>
+  <p>Built 2026-08-25 · part of the <a href="../">minimax-h3</a> project · noindex · nothing installed, nothing downloaded, nothing rendered, $0 spent.</p>
+  <p style="margin-top:8px">Primary sources: <a href="https://github.com/MiniMax-AI/awesome-minimax-h3-integration">MiniMax-AI/awesome-minimax-h3-integration</a> · <a href="https://github.com/comfyanonymous/ComfyUI">ComfyUI core</a> · <a href="https://github.com/NVlabs/Sana/tree/sol-engine/models/minimax_h3">NVlabs/Sana sol-engine</a> · HuggingFace model API.</p>
+</footer>
+
+</div>
+</body>
+</html>
