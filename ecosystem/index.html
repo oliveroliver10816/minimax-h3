@@ -280,6 +280,12 @@
   <p>Relevant because MiniMax's own index states the trade plainly: <i>"FL2VA, trained only with keyframes, typically yields better raw output. Ref2VA accepts more reference material but has lower base quality."</i> That is the answer to our open item #4 — a ref2va cast test was always going to cost quality. This partially buys it back. We hold both checkpoints already.</p>
 </div>
 <div class="card">
+  <h3>New on the official repo since we downloaded <span class="tag cool">16&ndash;22 AUG</span></h3>
+  <p><b>Comfy-Org now hosts the Turbo LoRAs itself</b> (<code>loras/minimax_h3_fl2v_turbo_{4step_v1.0_768p, 8step_v1.0}_comfyui_bf16.safetensors</code>, 1.82&nbsp;GB each, plus a Ref2VA Turbo). That is the cleanest source &mdash; same repo we already pull weights from, no third-party HF account in the chain.</p>
+  <p>Also added 22 Aug: <b>ten official effect embeddings</b> (~1&nbsp;MB each), invoked in the prompt as <code>embedding:minimaxh3_bullet_time</code>. Most are novelty VFX and not our lane &mdash; <span class="mono">fire_breath</span>, <span class="mono">dark_magic</span>, <span class="mono">blooming_flowers</span>. But <span class="mono">bullet_time</span> and <span class="mono">spiral_ascent</span> are <b>camera moves as a trained embedding rather than as words</b>, and our standing finding is that words move framing by almost nothing. Cheap to test, low expectations.</p>
+</div>
+
+<div class="card">
   <h3>Reference capacity — what Ref2VA actually accepts</h3>
   <p>Confirmed from the official index: <b>up to 9 images, 3 video clips (2–15 s each) and 3 audio clips, 12 files maximum.</b> We have never used more than a fraction of that.</p>
   <p>Also: <i>"For reference audio, a clean, clearly spoken 10-second clip is picked up more reliably than a noisy one."</i> — which bears directly on the plumber clip coming out at −35.7 dB.</p>
@@ -308,7 +314,7 @@
 <div class="card">
 <div class="step"><span class="stepnum">1</span><div class="body">
   <b>Update ComfyUI 0.30.1 → 0.33.4 on the Beast, and re-run our own baseline first.</b>
-  <div class="meta">Everything else is gated on this. Before touching a single new node, re-render <code>wf_test3.json</code> (15.08 s, 864×480, seed 42) on the new build and compare against our recorded 420.1 s / VRAM 45 GB / ≤77 °C. That gives us a clean before-and-after and catches any regression the update brings — the VAE optimisation and peak-memory fix should show up here on their own. ⚠ Two known hazards: the int8 quant format changed (older I8Fast tensor names need <code>convert_comfy_quant.py</code>), and our launch flags <code>--highvram --vram-headroom 2</code> may no longer be the right ones after the peak-memory fix.</div>
+  <div class="meta"><b>Nothing to re-download.</b> The four weight files we pulled on 2026-08-04 are byte-for-byte what <a href="https://huggingface.co/Comfy-Org/MiniMax-H3">Comfy-Org</a> ships today — same names, same sizes, never re-uploaded (checked their full commit log: since our download the only weight uploads were the <code>pruned_bf16</code> variants we must never put on a 61.6 GB RAM box, the Turbo LoRAs, and the effect embeddings). The <i>software</i> is stale; the <i>models</i> are current. <b>The INT8 format warning does not apply to us</b> — it concerns older I8Fast third-party quants with different tensor names, not Comfy-Org's native <code>pruned_int8_convrot</code>, which is what we run.<br><br>Before touching a single new node, re-render <code>wf_test3.json</code> (15.08 s, 864×480, seed 42) on the new build and compare against our recorded 420.1 s / VRAM 45 GB / ≤77 °C. That gives a clean before-and-after and catches any regression the update brings — the VAE optimisation and peak-memory fix should show up here on their own. ⚠ One real hazard: our launch flags <code>--highvram --vram-headroom 2</code> may no longer be the right ones after the peak-memory fix.</div>
 </div></div>
 <div class="step"><span class="stepnum">2</span><div class="body">
   <b>Turbo LoRA at 6 and 8 steps, A/B'd against our 14-step control on the same seeds.</b>
