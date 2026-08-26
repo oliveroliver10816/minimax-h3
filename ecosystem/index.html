@@ -59,6 +59,8 @@
   li{margin:7px 0}
   code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;background:var(--panel2);padding:2px 6px;border-radius:4px;border:1px solid var(--line)}
   .kbd{color:var(--accent)}
+  .corr{color:#e8817a}
+  .corrbox{background:rgba(224,106,95,.07);border-left:3px solid #e8817a;padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0}
   .rule{height:1px;background:var(--line);margin:16px 0}
   .stepnum{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:var(--accent);color:#101216;font-weight:800;font-family:ui-monospace,monospace;font-size:15px;margin-right:10px;flex:0 0 auto}
   .step{display:flex;gap:0;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line)}
@@ -84,13 +86,13 @@
 <header>
   <div class="eyebrow">MiniMax H3 · ecosystem teardown · 2026-08-25</div>
   <h1>919 repos grew around H3 in three weeks. <em>Five of them are worth our time.</em></h1>
-  <p class="sub">Bob asked what the new H3 repos give us. I searched the whole ecosystem, pulled metadata and READMEs on 40 projects, read the code where the claim mattered, and checked every number against a primary source. The single most valuable finding is not a repo at all &mdash; it is that <b>our ComfyUI is 21 days and 5 releases behind, and the core itself has shipped the two capabilities we have been fighting the model for.</b></p>
+  <p class="sub">Bob asked what the new H3 repos give us. I searched the whole ecosystem, pulled metadata and READMEs on 40 projects, read the code where the claim mattered, and checked every number against a primary source. The single most valuable finding is not a repo at all &mdash; it is what ComfyUI core has done to H3 since we installed it. <b class="corr">Corrected 26 Aug against the live box:</b> we were on <b>0.31.1</b>, not 0.30.1, and the two headline capabilities turned out to be on <b>master only, in no tagged release</b>. See &sect;1.</p>
   <p class="stamp">Searched 2026-08-25 · 919 repos matched <span class="mono">minimax-h3</span> · 40 shortlisted · 15 read in depth · nothing installed, nothing downloaded, nothing rendered · $0 spent</p>
 </header>
 
 <div class="tiles">
   <div class="tile"><div class="n">919</div><div class="l">public repos matching <span class="mono">minimax-h3</span>, almost all created since 2026-07-30</div></div>
-  <div class="tile"><div class="n">9</div><div class="l">H3 fixes ComfyUI core shipped <b>after</b> our install &mdash; we have none of them</div></div>
+  <div class="tile"><div class="n">2</div><div class="l">of the 9 core H3 commits are <b>master-only</b> &mdash; including the one that matters. 7 shipped in tags</div></div>
   <div class="tile"><div class="n">1.24<small>M</small></div><div class="l">Turbo-LoRA downloads in 30 days across the two main HF repos. Real adoption, not stars</div></div>
   <div class="tile"><div class="n">4.52<small>×</small></div><div class="l">NVIDIA's own measured H3 speedup on an RTX 5090, Apache-2.0, config published</div></div>
   <div class="tile"><div class="n">0</div><div class="l">of these repos change the §V.4 licence position. India-only still stands</div></div>
@@ -109,7 +111,8 @@
 
 <!-- ============================================ -->
 <h2 id="s1"><span class="num">01</span>The bottleneck is not the ecosystem. It is our own ComfyUI.</h2>
-<p class="lede">We installed ComfyUI <b>0.30.1</b> on 2026-08-03 and have not moved since. Core is now on <b>0.33.4</b>. In between, comfyanonymous merged nine commits against the H3 files &mdash; and two of them are capabilities we have spent three batches writing prompt language to work around.</p>
+<p class="lede"><b class="corr">Corrected 26 Aug.</b> The Beast was on <b>0.31.1</b> (upgraded ~16 Aug &mdash; recorded 1,400 lines into our own 315 KB CLAUDE.md, which I had not read that far). Core is on <b>0.33.4</b>. Nine commits landed against the H3 files since 0.30.1, but <b>only seven are in any tagged release</b>. The two capabilities I wanted are on <code>master</code>, and <code>master</code> has <b>diverged</b> from the 0.33.x line (55 ahead, 23 behind). Verified on the box after updating: <code>MiniMaxH3AddGuide</code> is <b>absent from <code>/object_info</code></b>.</p>
+<p class="lede">✅ <b>Done 26 Aug:</b> Beast updated 0.31.1 &rarr; 0.33.4, clean restart in 20 s, comfy-kitchen 0.2.26 &rarr; 0.2.31, rollback anchor <code>fe4195f7</code> recorded. Gained three fixes we did not have: <b>VAE optimisation, comfy kitchen attention, peak-memory fix</b>.</p>
 
 <div class="tblwrap">
 <table>
@@ -122,8 +125,8 @@
 <tr><td class="mono">08-09</td><td class="mono">#15446 &mdash; Optimize MiniMax-H3 VAE</td><td class="mono">0.32.0</td><td>The ~5B VAE decode is a fixed cost on every render we do.</td></tr>
 <tr><td class="mono">08-11</td><td class="mono">#15479 &mdash; Implement comfy kitchen attention</td><td class="mono">0.32.0</td><td>Core attention path; we pinned comfy-kitchen 0.2.26 by hand for this.</td></tr>
 <tr><td class="mono">08-11</td><td class="mono">#15486 &mdash; Fix peak memory issue with H3</td><td class="mono">0.32.0</td><td>Headroom for the full 1344×768 canvas we never ran.</td></tr>
-<tr><td class="mono">08-13</td><td class="mono"><b>#15439 &mdash; MiniMaxH3AddGuide: anchor image and audio guides at any frame</b></td><td class="mono">0.33.0</td><td><span class="tag ok">NEW CAPABILITY</span> See below.</td></tr>
-<tr><td class="mono">08-18</td><td class="mono"><b>#15375 &mdash; Per-token video and audio latent noise masks</b></td><td class="mono">0.33.x</td><td><span class="tag ok">NEW CAPABILITY</span> Region-level control inside a generation.</td></tr>
+<tr><td class="mono">08-13</td><td class="mono"><b>#15439 &mdash; MiniMaxH3AddGuide: anchor image and audio guides at any frame</b></td><td class="mono"><span class="tag risk">MASTER ONLY</span></td><td>🛑 <b>Not in v0.33.0 or v0.33.4.</b> Confirmed absent from <code>/object_info</code> on the updated box.</td></tr>
+<tr><td class="mono">08-18</td><td class="mono"><b>#15375 &mdash; Per-token video and audio latent noise masks</b></td><td class="mono"><span class="tag risk">MASTER ONLY</span></td><td>Region-level control inside a generation &mdash; also in no tag.</td></tr>
 </tbody>
 </table>
 </div>
@@ -132,6 +135,7 @@
   <h3><span class="tag ok">THE ONE THAT MATTERS</span> &nbsp;<code>MiniMaxH3AddGuide</code> — read from the core source, not a README</h3>
   <p class="quote">"Anchor an image, a short clip, audio, or a clip with its soundtrack at any frame of a MiniMax H3 video. Chain several nodes to anchor several frames."<br>— <span class="mono">comfy_extras/nodes_minimax_h3.py</span>, line 171</p>
   <p>Our entire scene doctrine — the <b>FIRST FRAME / FINAL FRAME</b> pair, the "the final frame must not look like the first frame" clause, the anti-drift lines — exists because 0.30 accepted a keyframe <b>only at the first or last position</b>. That restriction is gone. The node takes <code>frame_idx</code> from −9999 to 9999, negative counts back from the end, a multi-frame batch is anchored as a whole clip at 17k+5 lengths, and audio anchors on the same index.</p>
+  <p class="corrbox">🛑 <b>My error, corrected 26 Aug.</b> I read this from <code>master</code> and assumed v0.33.4 carried it, because the commit is dated 13 Aug and the v0.33.0 tag is dated 13 Aug too. It does not: the sha is <b>2 ahead of v0.33.0</b> and <b>diverged</b> from v0.33.4. It is in <b>no released ComfyUI</b>. Getting it means running <code>master</code> (which would <i>lose</i> 23 release-line commits) or cherry-picking <code>e01fb4c5</code> onto v0.33.4 &mdash; dry-run locally: <b>applies with zero conflicts</b>, 3 files, +141/&minus;46, all compile, node registers. It touches <code>comfy/ldm/minimax/model.py</code> keyframe handling, not just the node file. <b>Not applied &mdash; awaiting Bob.</b></p>
   <p>Read that against our own 2026-08-13 frame-by-frame finding — <i>"a held object does not stay in her hands… present in all nine clips"</i>. We have been trying to hold a tool in frame with <b>words</b>. This holds it with <b>pixels</b>, at any instant we choose. It does not guarantee the fix, but it is the first mechanism we have had to even attempt it.</p>
 </div>
 
@@ -168,7 +172,7 @@
 <tr>
   <td><b>Each clip costs 26–37 min.</b> A 10-scene batch is most of a night.</td>
   <td><b>Turbo LoRA</b> (<a href="https://github.com/ModelTC/Minimax-H3-Turbo">ModelTC</a> / <a href="https://github.com/Larryvrh/ComfyUI-MiniMax-H3-Turbo">larryvrh</a>)<br><span class="meta">505★ · Apache-2.0 · 1.24M downloads/30d</span></td>
-  <td>Distills 20 steps to 4–8. We run 14. See §3 for the honest arithmetic. <span class="tag ok">strongest evidence in the whole ecosystem</span></td>
+  <td>Distills 20 steps to 4–8. <b class="corr">🛑 Already settled — do not re-run.</b> We A/B’d this on <b>2026-08-14</b>, same prompt/seed/canvas: <b>852 s vs 1702 s</b>, but the dialogue smeared into a garbled duplicate and <b>the face re-solved on every frame</b> (scar geometry changing between adjacent frames). Bob called it from his own eyes. <b>Standing rule: hero clips 14 steps, no LoRA; Turbo for drafts, silent clips and action inserts.</b> Only genuinely new thing is larryvrh’s <code>v4</code>, which claims that exact face/micro-detail failure is fixed — a re-test of a closed question, not a priority. <span class="tag dim">closed</span></td>
 </tr>
 <tr>
   <td><b>On-screen text renders as gibberish</b> ("RAObos" for RIOBOS).</td>
@@ -313,11 +317,11 @@
 
 <div class="card">
 <div class="step"><span class="stepnum">1</span><div class="body">
-  <b>Update ComfyUI 0.30.1 → 0.33.4 on the Beast, and re-run our own baseline first.</b>
+  <b>✅ DONE 26 Aug — updated 0.31.1 → 0.33.4.</b>
   <div class="meta"><b>Nothing to re-download.</b> The four weight files we pulled on 2026-08-04 are byte-for-byte what <a href="https://huggingface.co/Comfy-Org/MiniMax-H3">Comfy-Org</a> ships today — same names, same sizes, never re-uploaded (checked their full commit log: since our download the only weight uploads were the <code>pruned_bf16</code> variants we must never put on a 61.6 GB RAM box, the Turbo LoRAs, and the effect embeddings). The <i>software</i> is stale; the <i>models</i> are current. <b>The INT8 format warning does not apply to us</b> — it concerns older I8Fast third-party quants with different tensor names, not Comfy-Org's native <code>pruned_int8_convrot</code>, which is what we run.<br><br>Before touching a single new node, re-render <code>wf_test3.json</code> (15.08 s, 864×480, seed 42) on the new build and compare against our recorded 420.1 s / VRAM 45 GB / ≤77 °C. That gives a clean before-and-after and catches any regression the update brings — the VAE optimisation and peak-memory fix should show up here on their own. ⚠ One real hazard: our launch flags <code>--highvram --vram-headroom 2</code> may no longer be the right ones after the peak-memory fix.</div>
 </div></div>
 <div class="step"><span class="stepnum">2</span><div class="body">
-  <b>Turbo LoRA at 6 and 8 steps, A/B'd against our 14-step control on the same seeds.</b>
+  <b>🛑 CUT — already run on 2026-08-14 and already ruled on.</b>
   <div class="meta">larryvrh <code>v4_step600_ema</code> (744 MiB) via <a href="https://github.com/Larryvrh/ComfyUI-MiniMax-H3-Turbo">his node</a>, strength 1.0, scheduler <code>simple</code>. Skip 4 steps — our format is motion-heavy and that is exactly where it smears. Also pull <code>minimax_h3_fl2v_turbo_4step_v1.1_768p</code> from lightx2v as the second arm, since it is trained at our pixel budget. <b>The gate: does audio survive, and do hands survive?</b> Hands are our weakest area and step count is what we cut to protect them.</div>
 </div></div>
 <div class="step"><span class="stepnum">3</span><div class="body">
